@@ -1,0 +1,508 @@
+label,wallet,eval_label,eval_class,lifetime_markets,realized_pnl_usd,profit_gt30k,breadth_le10,inca_pass_10,inca_reason_10,breadth_le25,inca_pass_25,inca_reason_25,books_end,best_rank_end,best_rank_peak,top100_end,top100_peak,top500_end,top500_peak
+axiom_known,0x1d9af60c679cd0b577c3c4ccb4b1a4be4174426d,axiom_known_case,positive,3,410402.0003,True,True,True,pass,True,True,pass,1.0,5.0,5.0,True,True,True,True
+top_6d6affce1e,0x6d6affce1ed04a0e9611484daf1cef5cbcf3fb40,,,1,73433.65,True,True,True,pass,True,True,pass,1.0,37.0,58.0,True,True,True,True
+top_5e691969a7,0x5e691969a74194d6d6a770d3235ceec3f9c84ecd,,,4,62929.85289999999,True,True,True,pass,True,True,pass,1.0,83.0,147.0,True,False,True,True
+top_572c8005aa,0x572c8005aa033237175f16de725969b044cd0383,,,1,35741.6931,True,True,True,pass,True,True,pass,1.0,100.0,185.0,True,False,True,True
+top_ed0d43dbd0,0xed0d43dbd058832f23a867b4a99598f6c35b9716,,,10,61340.2178,True,True,True,pass,True,True,pass,2.0,962.0,429.0,False,False,False,True
+maduro_charged,0x31a56e9e690c621ed21de08cb559e9524cdb8ed9,maduro_charged,positive,4,409882.0316000001,True,True,True,pass,True,True,pass,,,,False,False,False,False
+top_054ec2f0cc,0x054ec2f0ccfdae941886a3ed306635068c716639,,,1,354165.3178,True,True,True,pass,True,True,pass,,,39.0,False,True,False,True
+top_0c0df21847,0x0c0df2184722450cc75654eadea16421ce724dd3,,,4,179848.36310000002,True,True,True,pass,True,True,pass,,,,False,False,False,False
+top_0e17fb18d0,0x0e17fb18d03cc3649d9b7d23199429754ddb33f3,,,3,33264.2197,True,True,True,pass,True,True,pass,,,,False,False,False,False
+top_3a17125d69,0x3a17125d6977d6585d96adb50bd2248c488a53f7,,,7,51352.1878,True,True,True,pass,True,True,pass,,,,False,False,False,False
+top_3d50d49bab,0x3d50d49babadb8fb3e44485fa05c2604c90e713d,,,3,41821.8669,True,True,True,pass,True,True,pass,,,,False,False,False,False
+top_5376f4a3a0,0x5376f4a3a01470da50ee8471b395a98df5dfac82,,,5,85563.0485,True,True,True,pass,True,True,pass,,,,False,False,False,False
+top_61b36d1120,0x61b36d11209b5f58a642bda3d8f3148b4b919d22,,,7,38410.1931,True,True,True,pass,True,True,pass,,,,False,False,False,False
+top_a09369c1fe,0xa09369c1feda194027125a773d01adc622947b52,,,6,34192.08839999999,True,True,True,pass,True,True,pass,,,,False,False,False,False
+top_a6da1d8c0e,0xa6da1d8c0ec366e136d58bece826d718f31c3fce,,,9,72326.09700000001,True,True,True,pass,True,True,pass,,,,False,False,False,False
+top_b2c00fef54,0xb2c00fef5413855e7832fb1177ebbdffe83adf0b,,,2,35218.0322,True,True,True,pass,True,True,pass,,,,False,False,False,False
+top_c11b34033b,0xc11b34033b8e1c590a765696df30016589947a96,,,6,69291.099,True,True,True,pass,True,True,pass,,,,False,False,False,False
+top_e31b852756,0xe31b852756937aef6a047b8de0d36196804b3fb7,,,1,39095.6616,True,True,True,pass,True,True,pass,,,7.0,False,True,False,True
+top_e56526b27b,0xe56526b27b96f009b31ddb46558a134047bfce48,,,2,160876.8381,True,True,True,pass,True,True,pass,,,8.0,False,True,False,True
+top_34b9c22d6c,0x34b9c22d6c809fa50ff927d3c07c7a49193151f6,,,14,159718.53110000002,True,False,False,14 markets > 10,True,True,pass,1.0,16.0,21.0,True,True,True,True
+top_b3c18d1a6e,0xb3c18d1a6e43c2012a48060b462f74f2aac01ef7,,,12,98776.0024,True,False,False,12 markets > 10,True,True,pass,1.0,40.0,63.0,True,True,True,True
+top_0c101db716,0x0c101db716b0d39f7b7431e7f5edbc3cc9adf96a,,,11,49528.4489,True,False,False,11 markets > 10,True,True,pass,1.0,82.0,142.0,True,False,True,True
+top_fcc6ba363f,0xfcc6ba363f61dd06309cada198bd22b910c78283,,,14,82414.928,True,False,False,14 markets > 10,True,True,pass,1.0,772.0,1626.0,False,False,False,False
+top_9f0cce072d,0x9f0cce072d75c6cdd97db6f286a527f1dd45749b,,,12,30409.684,True,False,False,12 markets > 10,True,True,pass,1.0,1500.0,2967.0,False,False,False,False
+top_a90a503be8,0xa90a503be86f5bb5e4ba91dd0d4704beb194041f,,,16,43383.41739999999,True,False,False,16 markets > 10,True,True,pass,1.0,4401.0,2658.0,False,False,False,False
+lead_google_small,0x59d59ae47618f3b340482d175dfc8cf13b2ba273,,,13,36696.752,True,False,False,13 markets > 10,True,True,pass,,,,False,False,False,False
+lead_solomon_b,0x1070ee77f3d191241ccc716d0f9c2654343c9124,,,22,556842.3583999999,True,False,False,22 markets > 10,True,True,pass,,,,False,False,False,False
+top_410338a036,0x410338a0360417802c93d2e8f1c490f0fcc5a4e7,,,11,131451.91830000002,True,False,False,11 markets > 10,True,True,pass,,,,False,False,False,False
+top_8133ab3073,0x8133ab307350461a582f966747f999c7c88b3bb4,,,11,46762.668600000005,True,False,False,11 markets > 10,True,True,pass,,,,False,False,False,False
+top_8b42553136,0x8b4255313643e1f57f3bdf0a1376765f9820063e,,,20,76983.20619999999,True,False,False,20 markets > 10,True,True,pass,,,,False,False,False,False
+top_9db7de9bbc,0x9db7de9bbc878305f55be28b24d920d755c5e0d8,,,25,30236.8344,True,False,False,25 markets > 10,True,True,pass,,,,False,False,False,False
+top_b48aaa6507,0xb48aaa65077dd7dd4b52f0b46b2ee23facd5e843,,,18,72917.53829999999,True,False,False,18 markets > 10,True,True,pass,,,113.0,False,False,False,True
+top_b6e6bc15e5,0xb6e6bc15e534d13c8104f610f21a4aa200c6389d,,,16,53335.07109999999,True,False,False,16 markets > 10,True,True,pass,,,,False,False,False,False
+top_b9fb2393f0,0xb9fb2393f0ba95f32e93ceea04888774bc20de7a,,,23,70480.1097,True,False,False,23 markets > 10,True,True,pass,,,1369.0,False,False,False,False
+top_dc5be20ac0,0xdc5be20ac0556fc2c5df79bcd46e145aac0ec677,,,15,94225.8545,True,False,False,15 markets > 10,True,True,pass,,,,False,False,False,False
+top_f97eaefa3f,0xf97eaefa3f884d713d86e0a071127997cd970034,,,17,138853.52790000002,True,False,False,17 markets > 10,True,True,pass,,,,False,False,False,False
+top_f0d9af9eff,0xf0d9af9effd0b4a039899901ba19a05ea1a3e4ee,,,241,-138997.43560000008,False,False,False,"pnl -138,997 <= 30k; 241 markets > 10",False,False,"pnl -138,997 <= 30k; 241 markets > 25",1.0,1.0,91.0,True,True,True,True
+lead_axiom_lighter,0x067f7f6e3d5363f1cf962499d1be2ca6de8be041,,,5713,200446.0356000001,True,False,False,5713 markets > 10,False,False,5713 markets > 25,3.0,2.0,1.0,True,True,True,True
+top_1191fabce7,0x1191fabce7781f4179ddd3c205ad665cba79c092,,,36,26888.117100000003,False,False,False,"pnl 26,888 <= 30k; 36 markets > 10",False,False,"pnl 26,888 <= 30k; 36 markets > 25",3.0,3.0,3.0,True,True,True,True
+top_e9d2da95c7,0xe9d2da95c70bd13b83ecd1cbce1ce540cd0dc168,,,9,-23606.4779,False,True,False,"pnl -23,606 <= 30k",True,False,"pnl -23,606 <= 30k",2.0,4.0,4.0,True,True,True,True
+top_c6dd722558,0xc6dd722558dbfbd8fa780efcbe819ed8c6604b9f,,,845,572682.4753000003,True,False,False,845 markets > 10,False,False,845 markets > 25,15.0,6.0,24.0,True,True,True,True
+top_08ce2678c9,0x08ce2678c929934de9edea698a998aea9dbc295e,,,56,384946.8676,True,False,False,56 markets > 10,False,False,56 markets > 25,1.0,7.0,10.0,True,True,True,True
+top_12f10b6266,0x12f10b626693a3a5ef9676b25021bc6f6102456f,,,14,-18026.7291,False,False,False,"pnl -18,027 <= 30k; 14 markets > 10",True,False,"pnl -18,027 <= 30k",1.0,8.0,9.0,True,True,True,True
+top_090a0d3fc9,0x090a0d3fc9d68d3e16db70e3460e3e4b510801b4,,,722,944663.9872999992,True,False,False,722 markets > 10,False,False,722 markets > 25,1.0,9.0,12.0,True,True,True,True
+top_414b394fbf,0x414b394fbf7a06d3efc58934bd1602ff08c80d3f,,,359,-24567.421499999968,False,False,False,"pnl -24,567 <= 30k; 359 markets > 10",False,False,"pnl -24,567 <= 30k; 359 markets > 25",4.0,10.0,13.0,True,True,True,True
+top_aa0f927829,0xaa0f9278293573f4f8ec1b7cdc19ba6fa480ab1c,,,5,-761.796,False,True,False,pnl -762 <= 30k,True,False,pnl -762 <= 30k,2.0,11.0,14.0,True,True,True,True
+google_charged,0xee50a31c3f5a7c77824b12a941a54388a2827ed6,google_charged,positive,92,941104.19,True,False,False,92 markets > 10,False,False,92 markets > 25,8.0,12.0,18.0,True,True,True,True
+top_993f451b6d,0x993f451b6d5c21996b1bf688493cea9c4c823ee3,,,678,121455.35699999996,True,False,False,678 markets > 10,False,False,678 markets > 25,2.0,13.0,19.0,True,True,True,True
+top_5c5f8b4e6c,0x5c5f8b4e6c0b7803cfc78cd4b304e60b55631d86,,,5,15431.868799999998,False,True,False,"pnl 15,432 <= 30k",True,False,"pnl 15,432 <= 30k",1.0,14.0,20.0,True,True,True,True
+top_5f5be56719,0x5f5be567196fe36552f79dca5dac8d7a2132b598,,,614,-4793.443200000009,False,False,False,"pnl -4,793 <= 30k; 614 markets > 10",False,False,"pnl -4,793 <= 30k; 614 markets > 25",3.0,15.0,1386.0,True,False,True,False
+top_955c9661bf,0x955c9661bf6e010beff0ba896a49f715a8c8990f,,,553,-116585.84519999988,False,False,False,"pnl -116,586 <= 30k; 553 markets > 10",False,False,"pnl -116,586 <= 30k; 553 markets > 25",18.0,17.0,23.0,True,True,True,True
+top_b9029aa369,0xb9029aa3696faa5842995feff11d06cd01a26b54,,,15,-39182.6797,False,False,False,"pnl -39,183 <= 30k; 15 markets > 10",True,False,"pnl -39,183 <= 30k",1.0,18.0,969.0,True,False,True,False
+top_5f8fe08245,0x5f8fe08245151828dc063df19ccbb3c9100d40cf,,,1163,122087.72530000003,True,False,False,1163 markets > 10,False,False,1163 markets > 25,2.0,19.0,26.0,True,True,True,True
+top_ee1706b938,0xee1706b93845d50ea60e49219be7311a2ebb6ea1,,,172,-30290.1483,False,False,False,"pnl -30,290 <= 30k; 172 markets > 10",False,False,"pnl -30,290 <= 30k; 172 markets > 25",2.0,20.0,27.0,True,True,True,True
+top_437c54031f,0x437c54031fa45db31ac75a0b7f2241bcc81edfa4,,,17,4202.9774,False,False,False,"pnl 4,203 <= 30k; 17 markets > 10",True,False,"pnl 4,203 <= 30k",1.0,21.0,31.0,True,True,True,True
+top_7b356f2168,0x7b356f2168ddda7bd36ba8455539aa7788af53c5,,,9,-246670.0919,False,True,False,"pnl -246,670 <= 30k",True,False,"pnl -246,670 <= 30k",1.0,22.0,34.0,True,True,True,True
+top_a30609b267,0xa30609b267870e3f795d93f2dbff5ed6d82a9802,,,1087,-10625.117000000002,False,False,False,"pnl -10,625 <= 30k; 1087 markets > 10",False,False,"pnl -10,625 <= 30k; 1087 markets > 25",1.0,23.0,6970.0,True,False,True,False
+top_63b10df4bf,0x63b10df4bfa6d03b909ae728ee79964a594c1676,,,445,44518.02360000013,True,False,False,445 markets > 10,False,False,445 markets > 25,1.0,24.0,36.0,True,True,True,True
+lead_solv_a,0xbacd00c9080a82ded56f504ee8810af732b0ab35,,,3562,998385.7732999997,True,False,False,3562 markets > 10,False,False,3562 markets > 25,31.0,25.0,37.0,True,True,True,True
+top_5439c45500,0x5439c455007d52f082c81f88d7c184214f4dbde5,,,2,0.0,False,True,False,pnl 0 <= 30k,True,False,pnl 0 <= 30k,1.0,26.0,40.0,True,True,True,True
+top_1f18d9aa30,0x1f18d9aa30fc89e74760e1cd5c91408627f35515,,,67,6903.255699999999,False,False,False,"pnl 6,903 <= 30k; 67 markets > 10",False,False,"pnl 6,903 <= 30k; 67 markets > 25",1.0,27.0,43.0,True,True,True,True
+top_0a2dd302e2,0x0a2dd302e2ab8bc8fd8c9130a9f2c98be127e614,,,25,4609.5499,False,False,False,"pnl 4,610 <= 30k; 25 markets > 10",True,False,"pnl 4,610 <= 30k",2.0,28.0,44.0,True,True,True,True
+top_4268978b9f,0x4268978b9f58cf6e916d9878aa990cc515b70169,,,17,-108094.29599999996,False,False,False,"pnl -108,094 <= 30k; 17 markets > 10",True,False,"pnl -108,094 <= 30k",1.0,29.0,45.0,True,True,True,True
+top_e5e6620be8,0xe5e6620be826b532728ba3ca95e51d64ea75c6db,,,135,9098.3405,False,False,False,"pnl 9,098 <= 30k; 135 markets > 10",False,False,"pnl 9,098 <= 30k; 135 markets > 25",1.0,30.0,2463.0,True,False,True,False
+top_fd22b8843a,0xfd22b8843ae03a33a8a4c5e39ef1e5ff33ebad91,,,58,-193578.40049999976,False,False,False,"pnl -193,578 <= 30k; 58 markets > 10",False,False,"pnl -193,578 <= 30k; 58 markets > 25",3.0,31.0,49.0,True,True,True,True
+top_30e443872d,0x30e443872ddf63b2908a49f92cd690c304a55102,,,2593,189140.96069999997,True,False,False,2593 markets > 10,False,False,2593 markets > 25,1.0,32.0,50.0,True,True,True,True
+top_8378e4abb2,0x8378e4abb25fb0b720cf88c173f34218d455c0f8,,,1,0.0,False,True,False,pnl 0 <= 30k,True,False,pnl 0 <= 30k,1.0,34.0,53.0,True,True,True,True
+top_c02147dee4,0xc02147dee42356b7a4edbb1c35ac4ffa95f61fa8,,,1543,704687.9667999998,True,False,False,1543 markets > 10,False,False,1543 markets > 25,6.0,35.0,29.0,True,True,True,True
+top_360d12baf4,0x360d12baf4bd54d0b2d1113d9836ef37a89b5e0f,,,124,-62701.62049999999,False,False,False,"pnl -62,702 <= 30k; 124 markets > 10",False,False,"pnl -62,702 <= 30k; 124 markets > 25",1.0,36.0,55.0,True,True,True,True
+top_c6f5838824,0xc6f5838824cf5fe6f268b5ef66ddacb6b92e8d89,,,3,-1990.6513,False,True,False,"pnl -1,991 <= 30k",True,False,"pnl -1,991 <= 30k",1.0,38.0,59.0,True,True,True,True
+top_a1ce416c7d,0xa1ce416c7d34c02784f5bca498f35a8c87a9e13e,,,5,4949.4075,False,True,False,"pnl 4,949 <= 30k",True,False,"pnl 4,949 <= 30k",1.0,39.0,61.0,True,True,True,True
+top_ecaa8806a9,0xecaa8806a9a05049d7d5260a33dc924220e377a9,,,1478,1221022.4632999997,True,False,False,1478 markets > 10,False,False,1478 markets > 25,19.0,42.0,47.0,True,True,True,True
+top_5188fa0e8a,0x5188fa0e8a77e87bc6a58e6781fdfc4e165cc804,,,1400,888520.8544,True,False,False,1400 markets > 10,False,False,1400 markets > 25,9.0,43.0,67.0,True,True,True,True
+top_78048aa26a,0x78048aa26ac1967566b8ed11910b529e5f2d7025,,,1310,166007.55539999995,True,False,False,1310 markets > 10,False,False,1310 markets > 25,7.0,44.0,69.0,True,True,True,True
+top_4763d9b4c2,0x4763d9b4c2043ff0770ff79d45dad855620d45d9,,,27,42351.1454,True,False,False,27 markets > 10,False,False,27 markets > 25,1.0,45.0,79.0,True,True,True,True
+top_b1a279adb0,0xb1a279adb096d316b1b168993e8ed976d3cd372a,,,633,713575.1563000001,True,False,False,633 markets > 10,False,False,633 markets > 25,8.0,46.0,11.0,True,True,True,True
+top_5e3e7a8a70,0x5e3e7a8a70ea656647d6d95b3177fe27d6314a75,,,9,-4775.6375,False,True,False,"pnl -4,776 <= 30k",True,False,"pnl -4,776 <= 30k",3.0,47.0,339.0,True,False,True,True
+top_9e9ad7b5ca,0x9e9ad7b5ca1c0c008b25a0fcfd7ffea62bb15d99,,,488,-48410.47920000001,False,False,False,"pnl -48,410 <= 30k; 488 markets > 10",False,False,"pnl -48,410 <= 30k; 488 markets > 25",2.0,48.0,83.0,True,True,True,True
+top_f98b622967,0xf98b622967de1bfc84585ea7abdf1f9199a3bfc5,,,3833,623884.1068999998,True,False,False,3833 markets > 10,False,False,3833 markets > 25,3.0,49.0,85.0,True,True,True,True
+top_bb8e6477bc,0xbb8e6477bcb4d0a79449507c607d36fd228fb243,,,354,263807.0695,True,False,False,354 markets > 10,False,False,354 markets > 25,2.0,50.0,77.0,True,True,True,True
+top_f8ccb567e8,0xf8ccb567e89c3240359217ebd0b5b5fe7fce5a82,,,999,211281.6723,True,False,False,999 markets > 10,False,False,999 markets > 25,5.0,51.0,86.0,True,True,True,True
+top_6adcccb0ea,0x6adcccb0ea0b93a66e67f0d7b2b625b135a8beba,,,345,-681922.7095999992,False,False,False,"pnl -681,923 <= 30k; 345 markets > 10",False,False,"pnl -681,923 <= 30k; 345 markets > 25",3.0,52.0,88.0,True,True,True,True
+top_011f2d377e,0x011f2d377e56119fb09196dffb0948ae55711122,,,4112,811632.3961999994,True,False,False,4112 markets > 10,False,False,4112 markets > 25,15.0,53.0,239.0,True,False,True,True
+top_cc5bd3dd09,0xcc5bd3dd093f5f73730501e369f8928371b91edc,,,69,390293.1908,True,False,False,69 markets > 10,False,False,69 markets > 25,2.0,54.0,48.0,True,True,True,True
+top_ea6a48e0c6,0xea6a48e0c62308e683ecdf1bdf4d87eef1ec9c96,,,3,2170.5121999999974,False,True,False,"pnl 2,171 <= 30k",True,False,"pnl 2,171 <= 30k",1.0,55.0,90.0,True,True,True,True
+top_7bb244d0c7,0x7bb244d0c70293e66dee84f3d0623fbbbf7d682c,,,473,332297.53579999995,True,False,False,473 markets > 10,False,False,473 markets > 25,4.0,56.0,92.0,True,True,True,True
+top_53757615de,0x53757615de1c42b83f893b79d4241a009dc2aeea,,,7058,-3920346.0019999994,False,False,False,"pnl -3,920,346 <= 30k; 7058 markets > 10",False,False,"pnl -3,920,346 <= 30k; 7058 markets > 25",4.0,57.0,98.0,True,True,True,True
+top_2ee1e2e823,0x2ee1e2e8236f60c95e0e4b41d6c88b2e02c1e2bb,,,1134,-24197.26420000001,False,False,False,"pnl -24,197 <= 30k; 1134 markets > 10",False,False,"pnl -24,197 <= 30k; 1134 markets > 25",1.0,58.0,450.0,True,False,True,True
+top_777d064a59,0x777d064a59ff513891eec3841e76297f060047cc,,,469,-47261.90860000001,False,False,False,"pnl -47,262 <= 30k; 469 markets > 10",False,False,"pnl -47,262 <= 30k; 469 markets > 25",13.0,59.0,101.0,True,False,True,True
+top_3b485b0f89,0x3b485b0f894b391c04399efcf4e6b0648233050c,,,111,-8485.748499999996,False,False,False,"pnl -8,486 <= 30k; 111 markets > 10",False,False,"pnl -8,486 <= 30k; 111 markets > 25",2.0,60.0,102.0,True,False,True,True
+top_fdaa33b069,0xfdaa33b0693b92be6d852997d2d620b3f2958420,,,145,-269325.07370000007,False,False,False,"pnl -269,325 <= 30k; 145 markets > 10",False,False,"pnl -269,325 <= 30k; 145 markets > 25",3.0,62.0,104.0,True,False,True,True
+top_c851cd9bee,0xc851cd9bee7d262afd78674f861f9f576a12cd2a,,,714,1091109.0253,True,False,False,714 markets > 10,False,False,714 markets > 25,9.0,65.0,16.0,True,True,True,True
+top_029fb150f1,0x029fb150f1e7f34361a3bebd9bf22ed240f84d65,,,17,446.1007999999984,False,False,False,pnl 446 <= 30k; 17 markets > 10,True,False,pnl 446 <= 30k,1.0,67.0,870.0,True,False,True,False
+top_f419573877,0xf419573877439e31131f83aba0be82e697179728,,,22,6280.1024,False,False,False,"pnl 6,280 <= 30k; 22 markets > 10",True,False,"pnl 6,280 <= 30k",1.0,71.0,124.0,True,False,True,True
+top_9db778f46b,0x9db778f46b7c9b458045764a67ff4afcae917e1f,,,126,291484.16039999994,True,False,False,126 markets > 10,False,False,126 markets > 25,3.0,73.0,158.0,True,False,True,True
+top_ff0c984ab8,0xff0c984ab8f31600bc1faa15c7c8a14ab0e49193,,,9,-9489.2162,False,True,False,"pnl -9,489 <= 30k",True,False,"pnl -9,489 <= 30k",1.0,75.0,133.0,True,False,True,True
+top_9256dc04d6,0x9256dc04d6a9af8410c253bb5c52a8ff6eb62e8b,,,293,162036.0578,True,False,False,293 markets > 10,False,False,293 markets > 25,3.0,76.0,134.0,True,False,True,True
+top_dc26d77769,0xdc26d7776929e9c84a3d9651e13260dece6f7e7d,,,113,168664.61709999997,True,False,False,113 markets > 10,False,False,113 markets > 25,1.0,77.0,177.0,True,False,True,True
+top_e7387473b0,0xe7387473b067235436884d16799777cf279edf65,,,2255,117544.79960000014,True,False,False,2255 markets > 10,False,False,2255 markets > 25,4.0,78.0,873.0,True,False,True,False
+top_6c743aafd8,0x6c743aafd813475986dcd930f380a1f50901bd4e,,,1817,698668.7662000002,True,False,False,1817 markets > 10,False,False,1817 markets > 25,1.0,81.0,141.0,True,False,True,True
+top_26a9db0464,0x26a9db0464b0223ec750d64db9c8f3b27dc2f6b7,,,1014,22353.496,False,False,False,"pnl 22,353 <= 30k; 1014 markets > 10",False,False,"pnl 22,353 <= 30k; 1014 markets > 25",8.0,86.0,135.0,True,False,True,True
+top_cd71fd5370,0xcd71fd5370880f3d92bb941e628c05840fe0d127,,,684,601131.5131,True,False,False,684 markets > 10,False,False,684 markets > 25,19.0,88.0,150.0,True,False,True,True
+top_8ee24691a7,0x8ee24691a7fe68267d0108ec8d5ebde5ea39bea6,,,191,-102836.31289999996,False,False,False,"pnl -102,836 <= 30k; 191 markets > 10",False,False,"pnl -102,836 <= 30k; 191 markets > 25",4.0,89.0,154.0,True,False,True,True
+top_4429fafc96,0x4429fafc9675b330beaa808dbcfa74aeb04c4409,,,34,16520.5963,False,False,False,"pnl 16,521 <= 30k; 34 markets > 10",False,False,"pnl 16,521 <= 30k; 34 markets > 25",1.0,90.0,168.0,True,False,True,True
+top_3257501508,0x3257501508b82c2f7aeb914088b6ed089f362f3b,,,1443,-32508.943100000262,False,False,False,"pnl -32,509 <= 30k; 1443 markets > 10",False,False,"pnl -32,509 <= 30k; 1443 markets > 25",1.0,91.0,170.0,True,False,True,True
+top_43cfb584c8,0x43cfb584c8bfa7f322ea258e251bd656b30788fa,,,358,2923.8548000000155,False,False,False,"pnl 2,924 <= 30k; 358 markets > 10",False,False,"pnl 2,924 <= 30k; 358 markets > 25",3.0,93.0,22.0,True,True,True,True
+top_9f89e46723,0x9f89e4672324f14356a028d61cda6fbbe633fae7,,,1,0.0,False,True,False,pnl 0 <= 30k,True,False,pnl 0 <= 30k,1.0,94.0,178.0,True,False,True,True
+top_ad87f6aeb9,0xad87f6aeb9ab1aafa20dd4903e7f1ea261566a86,,,656,36552.1829,True,False,False,656 markets > 10,False,False,656 markets > 25,2.0,99.0,516.0,True,False,True,False
+lead_multi_a,0x6bab41a0dc40d6dd4c1a915b8c01969479fd1292,,,1737,1549079.6985000004,True,False,False,1737 markets > 10,False,False,1737 markets > 25,13.0,102.0,187.0,False,False,True,True
+top_e25b9180f5,0xe25b9180f5687aa85bd94ee309bb72a464320f1b,,,2792,667452.0424000002,True,False,False,2792 markets > 10,False,False,2792 markets > 25,10.0,106.0,30.0,False,True,True,True
+top_04b954ec5d,0x04b954ec5d65e0a855d31b5e695083f3c4ad79e0,,,2256,692842.5656999998,True,False,False,2256 markets > 10,False,False,2256 markets > 25,6.0,107.0,194.0,False,False,True,True
+top_ef8310e2a2,0xef8310e2a2c1ea0be7c009216c5fce70ee8a96ec,,,48,-80423.21480000002,False,False,False,"pnl -80,423 <= 30k; 48 markets > 10",False,False,"pnl -80,423 <= 30k; 48 markets > 25",2.0,110.0,205.0,False,False,True,True
+top_2ef7eb70cc,0x2ef7eb70ccf721bc11fb0fed0a5931bdbb261dbd,,,30,-7125.1574,False,False,False,"pnl -7,125 <= 30k; 30 markets > 10",False,False,"pnl -7,125 <= 30k; 30 markets > 25",1.0,113.0,208.0,False,False,True,True
+top_fefb4ab20c,0xfefb4ab20c207f11278c222e5276546727f74b5d,,,13716,286742.7260999987,True,False,False,13716 markets > 10,False,False,13716 markets > 25,9.0,114.0,210.0,False,False,True,True
+top_477f156a22,0x477f156a229f1a174fdf945c778b7362dd2b19aa,,,2277,198189.84459999995,True,False,False,2277 markets > 10,False,False,2277 markets > 25,6.0,115.0,211.0,False,False,True,True
+top_b3ded0faec,0xb3ded0faecf90e19f6ebee4889f5fd4d876989f2,,,1,0.0,False,True,False,pnl 0 <= 30k,True,False,pnl 0 <= 30k,1.0,116.0,212.0,False,False,True,True
+top_07b93d962a,0x07b93d962a4c8565494c10cbce7005028ad6245e,,,1,0.0,False,True,False,pnl 0 <= 30k,True,False,pnl 0 <= 30k,1.0,117.0,213.0,False,False,True,True
+top_665b39291b,0x665b39291b0fec221c03f85d29135e3e835873ba,,,205,17521.7987,False,False,False,"pnl 17,522 <= 30k; 205 markets > 10",False,False,"pnl 17,522 <= 30k; 205 markets > 25",1.0,118.0,803.0,False,False,True,False
+top_a77105bb4d,0xa77105bb4d2d4d200b0133a2036222353831162d,,,52,74712.26929999999,True,False,False,52 markets > 10,False,False,52 markets > 25,1.0,119.0,197.0,False,False,True,True
+top_17ce7c9a7f,0x17ce7c9a7f768bfa98946caf7d64c9e051f5beec,,,444,150246.27840000018,True,False,False,444 markets > 10,False,False,444 markets > 25,6.0,127.0,232.0,False,False,True,True
+top_38e59b36aa,0x38e59b36aae31b164200d0cad7c3fe5e0ee795e7,,,5736,632531.3457000003,True,False,False,5736 markets > 10,False,False,5736 markets > 25,10.0,143.0,251.0,False,False,True,True
+top_781caf04d9,0x781caf04d98a281712caf1677877c442789fdb68,,,12732,1163166.847,True,False,False,12732 markets > 10,False,False,12732 markets > 25,4.0,157.0,285.0,False,False,True,True
+top_252d31791c,0x252d31791ca5fe5cdc40a295990fe259e2d98a71,,,20,108.90919999999988,False,False,False,pnl 109 <= 30k; 20 markets > 10,True,False,pnl 109 <= 30k,1.0,161.0,1322.0,False,False,True,False
+top_bad26fe545,0xbad26fe5458e6219cec3e40272760e275e835296,,,4064,166471.52740000025,True,False,False,4064 markets > 10,False,False,4064 markets > 25,6.0,163.0,968.0,False,False,True,False
+top_1a475c9657,0x1a475c96573121a913ae61cbc57005c6c0e4846f,,,148,189774.6929,True,False,False,148 markets > 10,False,False,148 markets > 25,2.0,170.0,42.0,False,True,True,True
+top_54b5614665,0x54b56146656e7eef9da02b3a030c18e06e924b31,,,4868,537545.1907999995,True,False,False,4868 markets > 10,False,False,4868 markets > 25,2.0,172.0,1718.0,False,False,True,False
+top_ecb14ac6e9,0xecb14ac6e9ca447ce2f2912e6217b43d7b655da3,,,2593,674005.0789999994,True,False,False,2593 markets > 10,False,False,2593 markets > 25,12.0,173.0,257.0,False,False,True,True
+top_22e4248bdb,0x22e4248bdb066f65c9f11cd66cdd3719a28eef1c,,,1012,499419.2286,True,False,False,1012 markets > 10,False,False,1012 markets > 25,14.0,175.0,1048.0,False,False,True,False
+top_9604b357e8,0x9604b357e8307b0ccc8eb5812725d2b112c6fc1d,,,172,-46836.43839999999,False,False,False,"pnl -46,836 <= 30k; 172 markets > 10",False,False,"pnl -46,836 <= 30k; 172 markets > 25",4.0,177.0,321.0,False,False,True,True
+top_f2b6d922dc,0xf2b6d922dc212c5f6ff3444350a2b9b85c5580b9,,,196,278461.2035,True,False,False,196 markets > 10,False,False,196 markets > 25,1.0,183.0,95.0,False,True,True,True
+top_2b3e111fde,0x2b3e111fdecbe01582ba9dbedad79a94ceb2b898,,,5,0.0,False,True,False,pnl 0 <= 30k,True,False,pnl 0 <= 30k,1.0,184.0,333.0,False,False,True,True
+top_b10047d6a2,0xb10047d6a254b2ebb306d7a7d13bf59171ab6461,,,6093,803783.2399999998,True,False,False,6093 markets > 10,False,False,6093 markets > 25,11.0,189.0,241.0,False,False,True,True
+top_44c1dfe432,0x44c1dfe43260c94ed4f1d00de2e1f80fb113ebc1,,,3306,3123544.2507,True,False,False,3306 markets > 10,False,False,3306 markets > 25,26.0,195.0,359.0,False,False,True,True
+top_7357ebc3c9,0x7357ebc3c99e146d20d2e48c02f7329327e422c6,,,9,3280.3606,False,True,False,"pnl 3,280 <= 30k",True,False,"pnl 3,280 <= 30k",1.0,229.0,420.0,False,False,True,True
+top_357ecb1969,0x357ecb1969b0a288d37e6a28223e620ef2082a0c,,,975,340830.4166,True,False,False,975 markets > 10,False,False,975 markets > 25,13.0,235.0,1155.0,False,False,True,False
+top_98fbafc00d,0x98fbafc00de1b8ba747047835fce1b4c0f5eb06d,,,65,-46664.699700000005,False,False,False,"pnl -46,665 <= 30k; 65 markets > 10",False,False,"pnl -46,665 <= 30k; 65 markets > 25",1.0,240.0,444.0,False,False,True,True
+top_c451017789,0xc451017789fcf171e04a0e42d5e0bf083c2f2609,,,43,104904.7348,True,False,False,43 markets > 10,False,False,43 markets > 25,4.0,257.0,110.0,False,False,True,True
+top_8432866dac,0x8432866dac9038e7a0c9bfae1635f21c695c21a3,,,4,-435.5755,False,True,False,pnl -436 <= 30k,True,False,pnl -436 <= 30k,1.0,258.0,489.0,False,False,True,True
+top_5b6331e7ff,0x5b6331e7ff0831a3fe2ed12004747db1a9c911a4,,,102563,1662404.9438000014,True,False,False,102563 markets > 10,False,False,102563 markets > 25,2.0,274.0,529.0,False,False,True,False
+top_22e645acff,0x22e645acff2bbb2cd7a74462f8779eb6f53d409f,,,1270,122115.7262,True,False,False,1270 markets > 10,False,False,1270 markets > 25,6.0,279.0,2940.0,False,False,True,False
+top_28ca4e9a04,0x28ca4e9a04531f2eac0c2770f95db4e1c6a65d19,,,5801,-11674.117200000035,False,False,False,"pnl -11,674 <= 30k; 5801 markets > 10",False,False,"pnl -11,674 <= 30k; 5801 markets > 25",4.0,294.0,561.0,False,False,True,False
+top_bd6c2a16c0,0xbd6c2a16c00ab38338b241783d454981a750a568,,,635,11465.478800000012,False,False,False,"pnl 11,465 <= 30k; 635 markets > 10",False,False,"pnl 11,465 <= 30k; 635 markets > 25",2.0,296.0,564.0,False,False,True,False
+top_197cb77ee9,0x197cb77ee9e7c1a648ac341ce52c98884c6a9b94,,,424,-22169.5242,False,False,False,"pnl -22,170 <= 30k; 424 markets > 10",False,False,"pnl -22,170 <= 30k; 424 markets > 25",1.0,300.0,1863.0,False,False,True,False
+top_9d84ce0306,0x9d84ce0306f8551e02efef1680475fc0f1dc1344,,,6264,4537180.252399998,True,False,False,6264 markets > 10,False,False,6264 markets > 25,20.0,303.0,627.0,False,False,True,False
+lead_mstr,0x98009921271623a77e967de26e9b2dc5da24532c,,,2,21645.175300000003,False,True,False,"pnl 21,645 <= 30k",True,False,"pnl 21,645 <= 30k",1.0,326.0,639.0,False,False,True,False
+top_07b8e44b90,0x07b8e44b90cc3e91b8d5fe60ea810d2534638e25,,,567,-471145.4017000012,False,False,False,"pnl -471,145 <= 30k; 567 markets > 10",False,False,"pnl -471,145 <= 30k; 567 markets > 25",2.0,332.0,651.0,False,False,True,False
+top_6eda78646f,0x6eda78646f0c61e2cf1ce808bd26dc5d854475dd,,,126,-16780.0852,False,False,False,"pnl -16,780 <= 30k; 126 markets > 10",False,False,"pnl -16,780 <= 30k; 126 markets > 25",3.0,333.0,302.0,False,False,True,True
+top_63d43bbb87,0x63d43bbb87f85af03b8f2f9e2fad7b54334fa2f1,,,16612,1015553.6836000006,True,False,False,16612 markets > 10,False,False,16612 markets > 25,3.0,351.0,686.0,False,False,True,False
+top_90ed5bffbf,0x90ed5bffbffbfc344aa1195572d89719a398b5bc,,,943,592609.8135,True,False,False,943 markets > 10,False,False,943 markets > 25,1.0,352.0,690.0,False,False,True,False
+top_84ac0af9d1,0x84ac0af9d1246863bd35078e1ec6cf705e97ebac,,,32,8581.205100000001,False,False,False,"pnl 8,581 <= 30k; 32 markets > 10",False,False,"pnl 8,581 <= 30k; 32 markets > 25",1.0,353.0,697.0,False,False,True,False
+top_bc605ab11e,0xbc605ab11e44f0b09762313f2cdfb6b25514af79,,,546,-59724.061999999976,False,False,False,"pnl -59,724 <= 30k; 546 markets > 10",False,False,"pnl -59,724 <= 30k; 546 markets > 25",3.0,354.0,699.0,False,False,True,False
+top_bf93328f8b,0xbf93328f8b69273453228a82c913207731822fd7,,,126,96717.12500000006,True,False,False,126 markets > 10,False,False,126 markets > 25,4.0,358.0,167.0,False,False,True,True
+top_7a146c5e70,0x7a146c5e70c092d06be27097a5c770b49d0bd748,,,3144,92668.48509999992,True,False,False,3144 markets > 10,False,False,3144 markets > 25,6.0,362.0,156.0,False,False,True,True
+top_0ffcad4963,0x0ffcad4963e25dc150774363f4061ebe840c8236,,,848,152801.93500000003,True,False,False,848 markets > 10,False,False,848 markets > 25,9.0,373.0,739.0,False,False,True,False
+top_0a59d97941,0x0a59d97941dff6cfbc66f982d6aece29e9633a52,,,231,1823.0061000000003,False,False,False,"pnl 1,823 <= 30k; 231 markets > 10",False,False,"pnl 1,823 <= 30k; 231 markets > 25",2.0,396.0,809.0,False,False,True,False
+top_dba78eaec1,0xdba78eaec18da2455d4b78de38828c2d91f0ae61,,,50,44276.4142,True,False,False,50 markets > 10,False,False,50 markets > 25,3.0,406.0,826.0,False,False,True,False
+top_c4843becbc,0xc4843becbc3252a6a83a698e106f29aa79164cd5,,,153,14789.40340000001,False,False,False,"pnl 14,789 <= 30k; 153 markets > 10",False,False,"pnl 14,789 <= 30k; 153 markets > 25",1.0,412.0,292.0,False,False,True,True
+top_e83cc0c82d,0xe83cc0c82d009a1c349c1a89feaadfcee9655e8f,,,8426,448088.9441999998,True,False,False,8426 markets > 10,False,False,8426 markets > 25,3.0,444.0,947.0,False,False,True,False
+top_85ad5330c4,0x85ad5330c45c510864ab5f943d8cbcea16b56849,,,15,175.8384,False,False,False,pnl 176 <= 30k; 15 markets > 10,True,False,pnl 176 <= 30k,1.0,445.0,953.0,False,False,True,False
+top_2de952ae38,0x2de952ae382faeda9816a6220af3dad524bfec18,,,2,0.0,False,True,False,pnl 0 <= 30k,True,False,pnl 0 <= 30k,1.0,449.0,960.0,False,False,True,False
+top_5ecde7348e,0x5ecde7348ea5100af4360dd7a6e0a3fb1d420787,,,4833,383569.8448999994,True,False,False,4833 markets > 10,False,False,4833 markets > 25,27.0,454.0,1072.0,False,False,True,False
+top_5666765c84,0x5666765c84b27a5b335340078472cbe4b3d1ef7b,,,11,4502.632799999999,False,False,False,"pnl 4,503 <= 30k; 11 markets > 10",True,False,"pnl 4,503 <= 30k",1.0,468.0,32.0,False,True,True,True
+top_e6caba8578,0xe6caba8578c6c2d53cf31f283601888adc92b27a,,,393,31745.2804,True,False,False,393 markets > 10,False,False,393 markets > 25,1.0,474.0,1015.0,False,False,True,False
+top_2f4ad5b6f5,0x2f4ad5b6f519118f3d968fbbdbe5c6a7b9227c9f,,,62,84270.09519999998,True,False,False,62 markets > 10,False,False,62 markets > 25,1.0,476.0,1020.0,False,False,True,False
+top_a11757938d,0xa11757938dc4dba5f7d00cbc4b8257f66052a311,,,309,-231543.896,False,False,False,"pnl -231,544 <= 30k; 309 markets > 10",False,False,"pnl -231,544 <= 30k; 309 markets > 25",3.0,481.0,1029.0,False,False,True,False
+top_8de0ee3ce9,0x8de0ee3ce923e4ae28b9745a652797eaea8887a0,,,186,88675.19600000003,True,False,False,186 markets > 10,False,False,186 markets > 25,2.0,487.0,1041.0,False,False,True,False
+top_85843ef109,0x85843ef1096cab9c0df13852a9b297581308a750,,,11,687.9687999999999,False,False,False,pnl 688 <= 30k; 11 markets > 10,True,False,pnl 688 <= 30k,1.0,496.0,1062.0,False,False,True,False
+top_4da76bbf12,0x4da76bbf120899fc10fa6e0aad4bffdd19a7355e,,,245,164454.706,True,False,False,245 markets > 10,False,False,245 markets > 25,3.0,500.0,41.0,False,True,True,True
+top_a1de3aed66,0xa1de3aed66c59442280da13d3bdb3c559114ffd8,,,49,-4769.492799999998,False,False,False,"pnl -4,769 <= 30k; 49 markets > 10",False,False,"pnl -4,769 <= 30k; 49 markets > 25",4.0,502.0,365.0,False,False,False,True
+top_39f4bc25a9,0x39f4bc25a96138eb522e511de65f8ea5b4a916f3,,,4,-320.6577,False,True,False,pnl -321 <= 30k,True,False,pnl -321 <= 30k,1.0,503.0,1075.0,False,False,False,False
+top_5a7b3328e8,0x5a7b3328e8756579bfd364ba92c5c589c7bae9eb,,,293,81823.5102,True,False,False,293 markets > 10,False,False,293 markets > 25,2.0,519.0,1105.0,False,False,False,False
+top_aeb0462736,0xaeb0462736bf3bcd10fc9cc8f30b7ca4221672fc,,,23,22816.722200000004,False,False,False,"pnl 22,817 <= 30k; 23 markets > 10",True,False,"pnl 22,817 <= 30k",1.0,533.0,1119.0,False,False,False,False
+top_9dc5f4dc0e,0x9dc5f4dc0ece70aeb116a6f75a29cc1550e75a8d,,,49,5217.741500000002,False,False,False,"pnl 5,218 <= 30k; 49 markets > 10",False,False,"pnl 5,218 <= 30k; 49 markets > 25",2.0,555.0,1166.0,False,False,False,False
+top_8795bcb2fe,0x8795bcb2fe129d1ea3e3d73bc13a3d8078047544,,,453,1209361.8907,True,False,False,453 markets > 10,False,False,453 markets > 25,2.0,576.0,628.0,False,False,False,False
+top_ce1d15f4ab,0xce1d15f4ab2e11cca6fefe4fe7d70889e6531b9b,,,257,42035.87089999998,True,False,False,257 markets > 10,False,False,257 markets > 25,2.0,603.0,1264.0,False,False,False,False
+top_06ecb7e739,0x06ecb7e739f5455922ce57e83284f132c7f0f845,,,1465,275410.15040000004,True,False,False,1465 markets > 10,False,False,1465 markets > 25,2.0,606.0,1122.0,False,False,False,False
+top_e2b1fc269d,0xe2b1fc269d0c2e27da11fadd1d9596fe28227d2a,,,1662,287424.2605999997,True,False,False,1662 markets > 10,False,False,1662 markets > 25,5.0,611.0,1278.0,False,False,False,False
+top_fa323e4063,0xfa323e40632edca701abc6c8cf1f82175909bd9a,,,1142,145486.94939999998,True,False,False,1142 markets > 10,False,False,1142 markets > 25,5.0,620.0,1300.0,False,False,False,False
+top_ce66940dfe,0xce66940dfe6dc18bc151d66d52a66eb2121bcc64,,,277,297230.0297,True,False,False,277 markets > 10,False,False,277 markets > 25,2.0,623.0,1314.0,False,False,False,False
+top_e50426e53b,0xe50426e53bc1485ee7d1ae741c606e2b679770ef,,,645,27650.236199999985,False,False,False,"pnl 27,650 <= 30k; 645 markets > 10",False,False,"pnl 27,650 <= 30k; 645 markets > 25",7.0,635.0,1400.0,False,False,False,False
+top_661daf6af6,0x661daf6af6d884012dd6db73c09d72e8be224dc6,,,7922,2218514.7562,True,False,False,7922 markets > 10,False,False,7922 markets > 25,1.0,641.0,1321.0,False,False,False,False
+lead_mstr_b,0x6bd4f813091dc404809bdcd065cc81103bdc8aca,,,167,206233.4121,True,False,False,167 markets > 10,False,False,167 markets > 25,3.0,645.0,76.0,False,True,False,True
+top_53a4f5be7d,0x53a4f5be7d64abd9c49835374b5686cb86454447,,,345,134001.0264,True,False,False,345 markets > 10,False,False,345 markets > 25,10.0,649.0,1223.0,False,False,False,False
+top_5837e724fe,0x5837e724fe69d834f8b746054ac6b62cf3ea2daf,,,23,27919.9249,False,False,False,"pnl 27,920 <= 30k; 23 markets > 10",True,False,"pnl 27,920 <= 30k",1.0,674.0,1419.0,False,False,False,False
+top_df6da574f8,0xdf6da574f8b0c0ce5e01ddb1c5a49b87993e9c5c,,,986,253979.122,True,False,False,986 markets > 10,False,False,986 markets > 25,1.0,677.0,1424.0,False,False,False,False
+top_faab37ef60,0xfaab37ef60570779bf3ac6dbf017a286b14ce6f2,,,273,-39661.35980000002,False,False,False,"pnl -39,661 <= 30k; 273 markets > 10",False,False,"pnl -39,661 <= 30k; 273 markets > 25",5.0,684.0,1440.0,False,False,False,False
+top_852308055d,0x852308055de0cd7f31d2ccce9d55116ea2741c9f,,,222,287605.6807,True,False,False,222 markets > 10,False,False,222 markets > 25,3.0,686.0,1442.0,False,False,False,False
+top_12d6cccfc7,0x12d6cccfc7470a3f4bafc53599a4779cbf2cf2a8,,,1352,1414138.7289999998,True,False,False,1352 markets > 10,False,False,1352 markets > 25,7.0,689.0,1426.0,False,False,False,False
+top_7744bfd749,0x7744bfd749a70020d16a1fcbac1d064761c9999e,,,475,841302.9741000007,True,False,False,475 markets > 10,False,False,475 markets > 25,16.0,690.0,661.0,False,False,False,False
+top_d9678c3464,0xd9678c3464d03f020f827006c324b1c349f38237,,,4,-121.4654,False,True,False,pnl -121 <= 30k,True,False,pnl -121 <= 30k,1.0,699.0,1465.0,False,False,False,False
+top_c2a37f1eb8,0xc2a37f1eb84fcc156c8aece9105dc1a73a36c3a6,,,494,137444.67039999994,True,False,False,494 markets > 10,False,False,494 markets > 25,1.0,702.0,7142.0,False,False,False,False
+top_4d3e6f8825,0x4d3e6f882536f5bde89d20a64e2198b1c1e8783b,,,1223,-11811.28839999996,False,False,False,"pnl -11,811 <= 30k; 1223 markets > 10",False,False,"pnl -11,811 <= 30k; 1223 markets > 25",1.0,703.0,1472.0,False,False,False,False
+top_16c845ac74,0x16c845ac7459250beb058e944a996acf63ece274,,,15,469.7584,False,False,False,pnl 470 <= 30k; 15 markets > 10,True,False,pnl 470 <= 30k,1.0,706.0,1480.0,False,False,False,False
+top_c9cffe09bc,0xc9cffe09bc291d375589b8f0e70aeb5df2faa08a,,,55,426.7513,False,False,False,pnl 427 <= 30k; 55 markets > 10,False,False,pnl 427 <= 30k; 55 markets > 25,1.0,714.0,1497.0,False,False,False,False
+top_6828e04b46,0x6828e04b468e17d92fa1e5d60d59290278a81056,,,4657,145649.5907,True,False,False,4657 markets > 10,False,False,4657 markets > 25,9.0,748.0,1570.0,False,False,False,False
+top_a3c262fa4d,0xa3c262fa4d8d6c00a0d287ccf231436371fda3d6,,,388,24089.378299999986,False,False,False,"pnl 24,089 <= 30k; 388 markets > 10",False,False,"pnl 24,089 <= 30k; 388 markets > 25",1.0,758.0,1908.0,False,False,False,False
+top_7fdc0f0e02,0x7fdc0f0e0205aac4ee092e7ed6bd35add9451830,,,22,26924.385999999995,False,False,False,"pnl 26,924 <= 30k; 22 markets > 10",True,False,"pnl 26,924 <= 30k",1.0,788.0,1675.0,False,False,False,False
+top_9c987f84d1,0x9c987f84d18a4dd640909409b31212fbb805f4f4,,,493,271728.5042999999,True,False,False,493 markets > 10,False,False,493 markets > 25,1.0,799.0,1690.0,False,False,False,False
+top_4337235663,0x43372356634781eea88d61bbdd7824cdce958882,,,15977,8682237.806,True,False,False,15977 markets > 10,False,False,15977 markets > 25,18.0,809.0,1710.0,False,False,False,False
+top_0b644e443a,0x0b644e443a404159a7b5ca4650cf2444b13549bd,,,1137,2639.34719999996,False,False,False,"pnl 2,639 <= 30k; 1137 markets > 10",False,False,"pnl 2,639 <= 30k; 1137 markets > 25",2.0,811.0,1709.0,False,False,False,False
+top_8563d0f3f8,0x8563d0f3f8261029f61b4dca2ce11f2ff86af21e,,,44,19800.9036,False,False,False,"pnl 19,801 <= 30k; 44 markets > 10",False,False,"pnl 19,801 <= 30k; 44 markets > 25",1.0,817.0,1724.0,False,False,False,False
+top_57e4bd0fa0,0x57e4bd0fa030e6a6fdde7ee0b58aa497b4f6835e,,,518,27206.98370000001,False,False,False,"pnl 27,207 <= 30k; 518 markets > 10",False,False,"pnl 27,207 <= 30k; 518 markets > 25",1.0,826.0,1733.0,False,False,False,False
+top_ebb4dd6cc4,0xebb4dd6cc419981351b5fa14f2fa817fda5df390,,,48,-2212.0776,False,False,False,"pnl -2,212 <= 30k; 48 markets > 10",False,False,"pnl -2,212 <= 30k; 48 markets > 25",1.0,832.0,1747.0,False,False,False,False
+top_d1acd3925d,0xd1acd3925d895de9aec98ff95f3a30c5279d08d5,,,1325,1664206.8743000005,True,False,False,1325 markets > 10,False,False,1325 markets > 25,1.0,836.0,371.0,False,False,False,True
+top_56d58f78a9,0x56d58f78a995c2c1bfc03942066749b63d62c8e2,,,18,-3134.0507,False,False,False,"pnl -3,134 <= 30k; 18 markets > 10",True,False,"pnl -3,134 <= 30k",1.0,846.0,1693.0,False,False,False,False
+top_eb6789ca6b,0xeb6789ca6b1425ff908a69a2a5469c38532cd696,,,102,325885.9385,True,False,False,102 markets > 10,False,False,102 markets > 25,1.0,861.0,948.0,False,False,False,False
+top_914745bd79,0x914745bd796cacce8ab5a2662555c4356f5a0d0a,,,58,302.5455000000002,False,False,False,pnl 303 <= 30k; 58 markets > 10,False,False,pnl 303 <= 30k; 58 markets > 25,1.0,869.0,3770.0,False,False,False,False
+top_50520fbc30,0x50520fbc307db3e13e5e714a02b9394c250a2669,,,9,0.0,False,True,False,pnl 0 <= 30k,True,False,pnl 0 <= 30k,1.0,892.0,1840.0,False,False,False,False
+top_cc3e872269,0xcc3e87226912d35893b678eaa8a39d57b6fe37ef,,,1070,224432.31530000013,True,False,False,1070 markets > 10,False,False,1070 markets > 25,3.0,904.0,1877.0,False,False,False,False
+top_ac9b386454,0xac9b386454ed02ef205e0ebd189d8864fd02d4c5,,,582,202392.1241,True,False,False,582 markets > 10,False,False,582 markets > 25,1.0,927.0,1901.0,False,False,False,False
+top_c62a4388d2,0xc62a4388d2b88dd76dc372818b799087f40bc2c7,,,271,52574.933899999945,True,False,False,271 markets > 10,False,False,271 markets > 25,11.0,939.0,1929.0,False,False,False,False
+top_805a922574,0x805a922574d7d6b158b7bbb49a6fa8925eb60635,,,4891,401944.6595000005,True,False,False,4891 markets > 10,False,False,4891 markets > 25,8.0,960.0,2222.0,False,False,False,False
+top_4851a13a61,0x4851a13a61c99688c68191e8e8a8755ea5b81e94,,,453,255339.8051,True,False,False,453 markets > 10,False,False,453 markets > 25,2.0,976.0,1998.0,False,False,False,False
+top_f2f6af4f27,0xf2f6af4f27ec2dcf4072095ab804016e14cd5817,,,2052,4504096.217999999,True,False,False,2052 markets > 10,False,False,2052 markets > 25,8.0,989.0,255.0,False,False,False,True
+lead_solomon_c,0x71fc2824003cd203a9509174a95302158466171a,,,49,162042.96700000003,True,False,False,49 markets > 10,False,False,49 markets > 25,1.0,997.0,2157.0,False,False,False,False
+top_0ababd7750,0x0ababd7750cce137dae84471b7ade3b19c87eea1,,,103,151789.08299999998,True,False,False,103 markets > 10,False,False,103 markets > 25,4.0,1018.0,2077.0,False,False,False,False
+top_614ef98a8b,0x614ef98a8be021de3a974942b2fb98794ff34f1b,,,305,39789.01070000004,True,False,False,305 markets > 10,False,False,305 markets > 25,7.0,1035.0,2109.0,False,False,False,False
+top_06dcaa14f5,0x06dcaa14f57d8a0573f5dc5940565e6de667af59,,,1261,365978.2066,True,False,False,1261 markets > 10,False,False,1261 markets > 25,2.0,1047.0,215.0,False,False,False,True
+top_02a17a92e6,0x02a17a92e6f673129b37d95359c7af628a3cdd72,,,460,46243.48049999999,True,False,False,460 markets > 10,False,False,460 markets > 25,1.0,1108.0,2228.0,False,False,False,False
+top_073a1caba3,0x073a1caba3c22e9e361ceae83aaa5405706f91e7,,,176,892.201400000049,False,False,False,pnl 892 <= 30k; 176 markets > 10,False,False,pnl 892 <= 30k; 176 markets > 25,1.0,1117.0,2249.0,False,False,False,False
+top_2a9958838e,0x2a9958838ef86cb22550eb35f5ef0e290da0a499,,,89,31992.9271,True,False,False,89 markets > 10,False,False,89 markets > 25,1.0,1125.0,2270.0,False,False,False,False
+top_d7b0032c72,0xd7b0032c7288cc0832d278b6ec520eb00b0dbd69,,,122,62026.25460000001,True,False,False,122 markets > 10,False,False,122 markets > 25,5.0,1180.0,253.0,False,False,False,True
+top_662244931c,0x662244931c392df70bd064fa91f838eea0bfd7a9,,,124,306934.95670000004,True,False,False,124 markets > 10,False,False,124 markets > 25,3.0,1200.0,2417.0,False,False,False,False
+top_8cf4d3bd0f,0x8cf4d3bd0f849bdd39ce68889259d9a584e65608,,,233,-3491.3421000000017,False,False,False,"pnl -3,491 <= 30k; 233 markets > 10",False,False,"pnl -3,491 <= 30k; 233 markets > 25",2.0,1212.0,1319.0,False,False,False,False
+top_5f45b60c29,0x5f45b60c29d6e4d55c0bfd8ddd39ad45c5e0a77a,,,567,124867.18859999988,True,False,False,567 markets > 10,False,False,567 markets > 25,3.0,1227.0,2448.0,False,False,False,False
+top_ec593b3c1a,0xec593b3c1a9a0ed15e597dc4ea09cafbffe3bb35,,,1939,-12556.12950000004,False,False,False,"pnl -12,556 <= 30k; 1939 markets > 10",False,False,"pnl -12,556 <= 30k; 1939 markets > 25",7.0,1241.0,4144.0,False,False,False,False
+top_e02c5438df,0xe02c5438dfb907d5ac4cbf3967b45d14e4ed5d08,,,599,355707.94970000006,True,False,False,599 markets > 10,False,False,599 markets > 25,3.0,1288.0,2581.0,False,False,False,False
+top_8f7a4b4144,0x8f7a4b414417911e7e9bd738399874792cdbdb40,,,2777,2520386.7473,True,False,False,2777 markets > 10,False,False,2777 markets > 25,11.0,1341.0,2679.0,False,False,False,False
+top_f0a0dd0e3c,0xf0a0dd0e3c26c5054d9c759e3393a2abcab786b2,,,142,22387.094800000003,False,False,False,"pnl 22,387 <= 30k; 142 markets > 10",False,False,"pnl 22,387 <= 30k; 142 markets > 25",1.0,1484.0,2943.0,False,False,False,False
+top_6ce22b6a99,0x6ce22b6a995836c09871cdc9242b094d9e15e868,,,367,113509.34699999997,True,False,False,367 markets > 10,False,False,367 markets > 25,7.0,1515.0,921.0,False,False,False,False
+top_368ba69507,0x368ba69507fd67972059fa178af5e459b72f2458,,,421,173259.40819999995,True,False,False,421 markets > 10,False,False,421 markets > 25,4.0,1523.0,3003.0,False,False,False,False
+top_a67209aaa0,0xa67209aaa09ba891adb7d291310e49914472f083,,,393,-120433.30329999993,False,False,False,"pnl -120,433 <= 30k; 393 markets > 10",False,False,"pnl -120,433 <= 30k; 393 markets > 25",3.0,1563.0,1543.0,False,False,False,False
+top_f559276513,0xf5592765133941c40c77e52bc56bbe7ec167f462,,,784,2402445.245,True,False,False,784 markets > 10,False,False,784 markets > 25,1.0,1626.0,1012.0,False,False,False,False
+top_a643e03c31,0xa643e03c316e1e79c38194334bfb826658ddd43d,,,108,37253.78020000001,True,False,False,108 markets > 10,False,False,108 markets > 25,1.0,1657.0,3246.0,False,False,False,False
+top_ed107a85a4,0xed107a85a4585a381e48c7f7ca4144909e7dd2e5,,,2208,2074503.9685,True,False,False,2208 markets > 10,False,False,2208 markets > 25,24.0,1665.0,2441.0,False,False,False,False
+top_5858196bbc,0x5858196bbcb5059a7f67904deb06755dc2adfbbf,,,195,96639.1218,True,False,False,195 markets > 10,False,False,195 markets > 25,3.0,1702.0,3308.0,False,False,False,False
+top_d64e1a97d4,0xd64e1a97d46f2ba860a56470ac6f47e5bcda5516,,,388,-52566.49909999996,False,False,False,"pnl -52,566 <= 30k; 388 markets > 10",False,False,"pnl -52,566 <= 30k; 388 markets > 25",1.0,1709.0,1682.0,False,False,False,False
+top_64e71eff39,0x64e71eff39f022eeb60ea2ed5047ffab9a3dfc5b,,,181,26135.8597,False,False,False,"pnl 26,136 <= 30k; 181 markets > 10",False,False,"pnl 26,136 <= 30k; 181 markets > 25",2.0,1739.0,3383.0,False,False,False,False
+top_36f4823c82,0x36f4823c8227138fbf550c269bdc5d188b913e14,,,86,97134.0157,True,False,False,86 markets > 10,False,False,86 markets > 25,1.0,1740.0,1792.0,False,False,False,False
+top_094e3e7c54,0x094e3e7c5486ca7f5efd45de09857b873c70f10b,,,1835,139301.21200000006,True,False,False,1835 markets > 10,False,False,1835 markets > 25,3.0,1809.0,3427.0,False,False,False,False
+top_78c6675579,0x78c66755790cce49927ed6269b70ef4354654710,,,106,3140.5530000000726,False,False,False,"pnl 3,141 <= 30k; 106 markets > 10",False,False,"pnl 3,141 <= 30k; 106 markets > 25",2.0,1854.0,1488.0,False,False,False,False
+top_56c5e91f0f,0x56c5e91f0ff58e9015011a18b61509b68192dbcf,,,85,93253.0547,True,False,False,85 markets > 10,False,False,85 markets > 25,1.0,1862.0,3601.0,False,False,False,False
+top_641b56cd1d,0x641b56cd1de69da37e9bfefeddc7b277341c5433,,,350,139286.2902,True,False,False,350 markets > 10,False,False,350 markets > 25,3.0,1923.0,3690.0,False,False,False,False
+top_c1b399b260,0xc1b399b26020a4f689108e9640fd3dc8ffc8501c,,,2366,687316.0587999999,True,False,False,2366 markets > 10,False,False,2366 markets > 25,3.0,1984.0,3758.0,False,False,False,False
+top_f8a72ca42a,0xf8a72ca42a0a5824cde2beee8df26faa8e1d6fa3,,,392,-14539.338999999978,False,False,False,"pnl -14,539 <= 30k; 392 markets > 10",False,False,"pnl -14,539 <= 30k; 392 markets > 25",2.0,1991.0,3799.0,False,False,False,False
+top_feeebcf1bc,0xfeeebcf1bc01c2c3b676f876cbad907ddc1fa4a9,,,297,17436.294100000006,False,False,False,"pnl 17,436 <= 30k; 297 markets > 10",False,False,"pnl 17,436 <= 30k; 297 markets > 25",8.0,2060.0,3178.0,False,False,False,False
+top_5c23dead9e,0x5c23dead9ecf271448411096f349133e0bb9c465,,,47,27700.960299999995,False,False,False,"pnl 27,701 <= 30k; 47 markets > 10",False,False,"pnl 27,701 <= 30k; 47 markets > 25",1.0,2074.0,3921.0,False,False,False,False
+top_5c14eb6a6d,0x5c14eb6a6d5083c003daa8241ed559d2dc82cc49,,,299,133964.5283,True,False,False,299 markets > 10,False,False,299 markets > 25,4.0,2096.0,3961.0,False,False,False,False
+top_0026ca70e9,0x0026ca70e996c6119f9a47a425245d227dcbaef7,,,541,-8119.457400000014,False,False,False,"pnl -8,119 <= 30k; 541 markets > 10",False,False,"pnl -8,119 <= 30k; 541 markets > 25",1.0,2118.0,3996.0,False,False,False,False
+top_3e27b4fc18,0x3e27b4fc18d61173110f6edb21e107bc34819890,,,1155,40462.24529999998,True,False,False,1155 markets > 10,False,False,1155 markets > 25,3.0,2168.0,201.0,False,False,False,True
+top_000d257d2d,0x000d257d2dc7616feaef4ae0f14600fdf50a758e,,,1303,1796176.1851999997,True,False,False,1303 markets > 10,False,False,1303 markets > 25,2.0,2208.0,3204.0,False,False,False,False
+top_dd5cc0a315,0xdd5cc0a31573fc60a279577b80f00f27a32f0c2a,,,363,-10429.772500000006,False,False,False,"pnl -10,430 <= 30k; 363 markets > 10",False,False,"pnl -10,430 <= 30k; 363 markets > 25",6.0,2240.0,2041.0,False,False,False,False
+top_869c92a279,0x869c92a279ed7416177f37cb1e84198941652483,,,40,-95382.5365,False,False,False,"pnl -95,383 <= 30k; 40 markets > 10",False,False,"pnl -95,383 <= 30k; 40 markets > 25",1.0,2251.0,4220.0,False,False,False,False
+top_73836f35d8,0x73836f35d84a6080ebe035195be41ba114d4bd0b,,,214,1727.0108999999993,False,False,False,"pnl 1,727 <= 30k; 214 markets > 10",False,False,"pnl 1,727 <= 30k; 214 markets > 25",1.0,2260.0,5499.0,False,False,False,False
+top_8f23aead02,0x8f23aead02f055b69c7f7db51a2d74187bb2c7d0,,,763,222233.5971,True,False,False,763 markets > 10,False,False,763 markets > 25,1.0,2295.0,4286.0,False,False,False,False
+top_40604cb1f9,0x40604cb1f958c03bea0b18aa43e4cb0d62f33ec3,,,2286,345305.3767000001,True,False,False,2286 markets > 10,False,False,2286 markets > 25,2.0,2355.0,4379.0,False,False,False,False
+top_f67f72df65,0xf67f72df65797a85dc9fd44d57adfe5b7b4a31cf,,,210,195306.3165,True,False,False,210 markets > 10,False,False,210 markets > 25,3.0,2408.0,4450.0,False,False,False,False
+top_a9b44dca52,0xa9b44dca52ed35e59ac2a6f49d1203b8155464ed,,,3720,327402.2333999993,True,False,False,3720 markets > 10,False,False,3720 markets > 25,7.0,2478.0,4075.0,False,False,False,False
+top_438ed5bed9,0x438ed5bed99bc6b517e9b5a22ad3ee9e21d9e08e,,,988,36531.82949999999,True,False,False,988 markets > 10,False,False,988 markets > 25,8.0,2483.0,687.0,False,False,False,False
+top_a160602da1,0xa160602da183fdce0122bc927e7fdb9d36c67b21,,,114,44204.332,True,False,False,114 markets > 10,False,False,114 markets > 25,1.0,2643.0,842.0,False,False,False,False
+top_d8cae792b3,0xd8cae792b3d84d6888080401423e973337287229,,,282,11432.104500000016,False,False,False,"pnl 11,432 <= 30k; 282 markets > 10",False,False,"pnl 11,432 <= 30k; 282 markets > 25",3.0,2761.0,5050.0,False,False,False,False
+top_62764005c3,0x62764005c3f58450d21da9984f6eab56cf3c2dd9,,,333,-200785.49619999997,False,False,False,"pnl -200,785 <= 30k; 333 markets > 10",False,False,"pnl -200,785 <= 30k; 333 markets > 25",3.0,2763.0,829.0,False,False,False,False
+top_18ce0a4550,0x18ce0a4550f214fbbe82debe27e70a968a0a07fc,,,38,-9357.0207,False,False,False,"pnl -9,357 <= 30k; 38 markets > 10",False,False,"pnl -9,357 <= 30k; 38 markets > 25",1.0,2867.0,5170.0,False,False,False,False
+top_80ebf01c29,0x80ebf01c296b12a9b8309c86991b609907e55bfc,,,1006,-82667.30979999999,False,False,False,"pnl -82,667 <= 30k; 1006 markets > 10",False,False,"pnl -82,667 <= 30k; 1006 markets > 25",3.0,3030.0,5392.0,False,False,False,False
+top_f6ea56fa38,0xf6ea56fa38789d4552b8e8a4d11d7f464e6e3ea8,,,53,404249.4833,True,False,False,53 markets > 10,False,False,53 markets > 25,3.0,3103.0,5489.0,False,False,False,False
+top_df1b70066e,0xdf1b70066e58788c7b05c53dd9cc4fd412d2b963,,,2377,16800.84759999998,False,False,False,"pnl 16,801 <= 30k; 2377 markets > 10",False,False,"pnl 16,801 <= 30k; 2377 markets > 25",2.0,3183.0,5595.0,False,False,False,False
+top_00425c692a,0x00425c692a667981118f679ef68fdc775257321e,,,376,346308.33939999994,True,False,False,376 markets > 10,False,False,376 markets > 25,1.0,3554.0,757.0,False,False,False,False
+top_0624cbab36,0x0624cbab36f51f39cd9a86133189326d7f38053f,,,210,-9854.7681,False,False,False,"pnl -9,855 <= 30k; 210 markets > 10",False,False,"pnl -9,855 <= 30k; 210 markets > 25",1.0,3590.0,553.0,False,False,False,False
+top_0a3502758e,0x0a3502758e5df134ce95212b7c3388ac64d20d46,,,73,15522.950400000012,False,False,False,"pnl 15,523 <= 30k; 73 markets > 10",False,False,"pnl 15,523 <= 30k; 73 markets > 25",1.0,3604.0,33.0,False,True,False,True
+top_0c55375783,0x0c553757831b5ea0fb8b45f95a44e16ceeb29e26,,,729,-41031.68109999999,False,False,False,"pnl -41,032 <= 30k; 729 markets > 10",False,False,"pnl -41,032 <= 30k; 729 markets > 25",1.0,3629.0,6097.0,False,False,False,False
+top_14ee0c52ca,0x14ee0c52ca1d664a2956f5f89b8faf8c7f367537,,,26,4462.505799999988,False,False,False,"pnl 4,463 <= 30k; 26 markets > 10",False,False,"pnl 4,463 <= 30k; 26 markets > 25",1.0,3659.0,277.0,False,False,False,True
+top_1a090610ae,0x1a090610aedb4f378e07c4526904b4dc91d1af0f,,,36,-229149.0911,False,False,False,"pnl -229,149 <= 30k; 36 markets > 10",False,False,"pnl -229,149 <= 30k; 36 markets > 25",2.0,3683.0,2.0,False,True,False,True
+top_47facf4193,0x47facf4193e9b7681b26a384e845033f7a848bf8,,,29,-207100.34920000003,False,False,False,"pnl -207,100 <= 30k; 29 markets > 10",False,False,"pnl -207,100 <= 30k; 29 markets > 25",2.0,3900.0,136.0,False,False,False,True
+top_716d9e45e9,0x716d9e45e96fea7715387c8240a2b43e32a64206,,,248,-162946.13569999998,False,False,False,"pnl -162,946 <= 30k; 248 markets > 10",False,False,"pnl -162,946 <= 30k; 248 markets > 25",1.0,4112.0,15.0,False,True,False,True
+top_739ce9cf6d,0x739ce9cf6dcf22dedc5d3bbd2f89f12e55ade7ab,,,37,-4922.326100000001,False,False,False,"pnl -4,922 <= 30k; 37 markets > 10",False,False,"pnl -4,922 <= 30k; 37 markets > 25",1.0,4126.0,3341.0,False,False,False,False
+top_80c5138097,0x80c5138097dfa8b2b4139baebb1507e582e965d1,,,77,-61543.1918,False,False,False,"pnl -61,543 <= 30k; 77 markets > 10",False,False,"pnl -61,543 <= 30k; 77 markets > 25",1.0,4196.0,299.0,False,False,False,True
+top_82b9942c56,0x82b9942c569fc7ac9e5f190e1ca95ff7b987c6ce,,,1252,-24798.702599999997,False,False,False,"pnl -24,799 <= 30k; 1252 markets > 10",False,False,"pnl -24,799 <= 30k; 1252 markets > 25",1.0,4206.0,6763.0,False,False,False,False
+top_87bf8c7817,0x87bf8c78178916cbc97d2970ce0eeccc2100755f,,,9,-25721.5204,False,True,False,"pnl -25,722 <= 30k",True,False,"pnl -25,722 <= 30k",1.0,4229.0,2673.0,False,False,False,False
+top_a800d978a3,0xa800d978a3ee5795d6958b21c9a4feb1e629bd7a,,,514,208007.15069999997,True,False,False,514 markets > 10,False,False,514 markets > 25,1.0,4392.0,349.0,False,False,False,True
+top_a88fa26df6,0xa88fa26df617d61e31f0ac567a6d03c48d7ea634,,,9,17780.7021,False,True,False,"pnl 17,781 <= 30k",True,False,"pnl 17,781 <= 30k",1.0,4397.0,28.0,False,True,False,True
+top_c443d3a18f,0xc443d3a18f113af8c77408318e9fbd979939bbdb,,,144,36408.1823,True,False,False,144 markets > 10,False,False,144 markets > 25,1.0,4516.0,7148.0,False,False,False,False
+top_c6ed53b711,0xc6ed53b711ee2a3af989036cebe0af4f005c6609,,,51,-19332.7922,False,False,False,"pnl -19,333 <= 30k; 51 markets > 10",False,False,"pnl -19,333 <= 30k; 51 markets > 25",1.0,4529.0,38.0,False,True,False,True
+top_cf6087abd6,0xcf6087abd66e16b59a122d45bfcdc05d4b7247ce,,,88,-215607.8353000001,False,False,False,"pnl -215,608 <= 30k; 88 markets > 10",False,False,"pnl -215,608 <= 30k; 88 markets > 25",1.0,4585.0,35.0,False,True,False,True
+top_d352f30eed,0xd352f30eed085d974d01430fc919b1702acd4ad6,,,696,66232.64759999991,True,False,False,696 markets > 10,False,False,696 markets > 25,1.0,4607.0,417.0,False,False,False,True
+top_dd528c7be0,0xdd528c7be0e1b3569ac228e5442fcae5f1130001,,,121,-120460.1921,False,False,False,"pnl -120,460 <= 30k; 121 markets > 10",False,False,"pnl -120,460 <= 30k; 121 markets > 25",2.0,4666.0,3265.0,False,False,False,False
+top_def0280dcf,0xdef0280dcf7a56aa8bacee40c86a7670647f3d06,,,129,-18941.666399999987,False,False,False,"pnl -18,942 <= 30k; 129 markets > 10",False,False,"pnl -18,942 <= 30k; 129 markets > 25",1.0,4687.0,1056.0,False,False,False,False
+top_df1f7346f3,0xdf1f7346f33f69c02242c873c43d25c056dd5317,,,56,-31904.362,False,False,False,"pnl -31,904 <= 30k; 56 markets > 10",False,False,"pnl -31,904 <= 30k; 56 markets > 25",1.0,4690.0,1290.0,False,False,False,False
+top_df417d8ee7,0xdf417d8ee71ae422bc3304f34100502e639fe809,,,19,-2190.208300000002,False,False,False,"pnl -2,190 <= 30k; 19 markets > 10",True,False,"pnl -2,190 <= 30k",1.0,4691.0,148.0,False,False,False,True
+top_e7142d1bfd,0xe7142d1bfd31dc215922a4c7b5ac613a3e01d510,,,85,44849.58260000001,True,False,False,85 markets > 10,False,False,85 markets > 25,1.0,4731.0,922.0,False,False,False,False
+top_ecefc7da07,0xecefc7da07fa0b130b6ebfbbf669861248f0558a,,,160,2810.181899999996,False,False,False,"pnl 2,810 <= 30k; 160 markets > 10",False,False,"pnl 2,810 <= 30k; 160 markets > 25",1.0,4768.0,7430.0,False,False,False,False
+lead_metadao,0x34aba0ed4a752ce76461589212696987d711840e,,,57,154355.15300000002,True,False,False,57 markets > 10,False,False,57 markets > 25,,,,False,False,False,False
+lead_mstr_c,0xa588aa3010f03d742a7b9b259970df2f08f5dad8,,,89,27986.511500000008,False,False,False,"pnl 27,987 <= 30k; 89 markets > 10",False,False,"pnl 27,987 <= 30k; 89 markets > 25",,,288.0,False,False,False,True
+top_0015c5a764,0x0015c5a76490d303e837d79dd5cf6a3825e4d5b0,,,610,7522.9788,False,False,False,"pnl 7,523 <= 30k; 610 markets > 10",False,False,"pnl 7,523 <= 30k; 610 markets > 25",,,5883.0,False,False,False,False
+top_0048f4a0bc,0x0048f4a0bc68e412e1f2d4633c9fa1c6a2f5ab1c,,,106,-1422.7851000000005,False,False,False,"pnl -1,423 <= 30k; 106 markets > 10",False,False,"pnl -1,423 <= 30k; 106 markets > 25",,,1106.0,False,False,False,False
+top_0204d791da,0x0204d791da6dddcd8a171a5a388284ffe88727dc,,,4,-659.3047,False,True,False,pnl -659 <= 30k,True,False,pnl -659 <= 30k,,,,False,False,False,False
+top_02c50d5515,0x02c50d55157cd98a6ee515a380a86472d7038356,,,34,32615.905,True,False,False,34 markets > 10,False,False,34 markets > 25,,,,False,False,False,False
+top_030602fd60,0x030602fd60446b5766940a4be32b8c015c096f12,,,84,5073.8321,False,False,False,"pnl 5,074 <= 30k; 84 markets > 10",False,False,"pnl 5,074 <= 30k; 84 markets > 25",,,,False,False,False,False
+top_030edfb2cb,0x030edfb2cb24162529520055bb325eeedb025652,,,38,46946.4718,True,False,False,38 markets > 10,False,False,38 markets > 25,,,,False,False,False,False
+top_036e3e41ee,0x036e3e41ee423583e62e2266a749de4fbdc39276,,,88,212845.3246,True,False,False,88 markets > 10,False,False,88 markets > 25,,,,False,False,False,False
+top_08020d7305,0x08020d7305a4112f1fd7ce76782076fb96460eef,,,9,108.5908,False,True,False,pnl 109 <= 30k,True,False,pnl 109 <= 30k,,,,False,False,False,False
+top_08a070ab28,0x08a070ab283d74e64e59b2d76a81e439280911f9,,,59,7515.589500000001,False,False,False,"pnl 7,516 <= 30k; 59 markets > 10",False,False,"pnl 7,516 <= 30k; 59 markets > 25",,,,False,False,False,False
+top_093f608f05,0x093f608f05d94e3daa2c77080cf1730433b1923d,,,44,-3536.6865,False,False,False,"pnl -3,537 <= 30k; 44 markets > 10",False,False,"pnl -3,537 <= 30k; 44 markets > 25",,,,False,False,False,False
+top_0bbad04ebd,0x0bbad04ebd5be2a6352020c8e39c1fccb280b1d6,,,5,8377.957900000001,False,True,False,"pnl 8,378 <= 30k",True,False,"pnl 8,378 <= 30k",,,,False,False,False,False
+top_0c4069db3d,0x0c4069db3dc1b80bc1e2e9b4abd9076a1d4610fa,,,2,-15243.1292,False,True,False,"pnl -15,243 <= 30k",True,False,"pnl -15,243 <= 30k",,,,False,False,False,False
+top_0d15e2724d,0x0d15e2724df455f9e65b15104d21d76412a2c454,,,194,-30905.182700000005,False,False,False,"pnl -30,905 <= 30k; 194 markets > 10",False,False,"pnl -30,905 <= 30k; 194 markets > 25",,,,False,False,False,False
+top_0f16b35d5e,0x0f16b35d5ee19f62158d68356488d9f3f310324d,,,7,-476.9543000000013,False,True,False,pnl -477 <= 30k,True,False,pnl -477 <= 30k,,,,False,False,False,False
+top_1154e5dbd3,0x1154e5dbd365bd2be56bd868ec4d1259eb950d31,,,59,11824.3747,False,False,False,"pnl 11,824 <= 30k; 59 markets > 10",False,False,"pnl 11,824 <= 30k; 59 markets > 25",,,,False,False,False,False
+top_13195fb71a,0x13195fb71a894748255205605aeaeb157113d7db,,,11,29691.1458,False,False,False,"pnl 29,691 <= 30k; 11 markets > 10",True,False,"pnl 29,691 <= 30k",,,,False,False,False,False
+top_148e647b88,0x148e647b880377216d41bc95accfce5f3b84bb48,,,99,27821.4646,False,False,False,"pnl 27,821 <= 30k; 99 markets > 10",False,False,"pnl 27,821 <= 30k; 99 markets > 25",,,,False,False,False,False
+top_1681006e2a,0x1681006e2a5c3ca35767f215947326591180b1c7,,,175,239824.4273,True,False,False,175 markets > 10,False,False,175 markets > 25,,,,False,False,False,False
+top_175ba50d64,0x175ba50d6407c7230b222632e4697a03f27593ae,,,323,-96717.2558,False,False,False,"pnl -96,717 <= 30k; 323 markets > 10",False,False,"pnl -96,717 <= 30k; 323 markets > 25",,,6148.0,False,False,False,False
+top_182bd8bf2f,0x182bd8bf2f11a572c4ec686aae3a0d919adcf3d3,,,84,239826.85900000003,True,False,False,84 markets > 10,False,False,84 markets > 25,,,,False,False,False,False
+top_1c3cdc2caa,0x1c3cdc2caa24eeb9434100f82ac32c22a26b1b01,,,88,221349.62140000003,True,False,False,88 markets > 10,False,False,88 markets > 25,,,,False,False,False,False
+top_1ccda4f210,0x1ccda4f2106681a86e1dc19093ccb837586f6a1d,,,23,23708.059500000003,False,False,False,"pnl 23,708 <= 30k; 23 markets > 10",True,False,"pnl 23,708 <= 30k",,,,False,False,False,False
+top_1d3e60a430,0x1d3e60a4304c7a47b73191688af7e9a057075c4e,,,22,-8609.2155,False,False,False,"pnl -8,609 <= 30k; 22 markets > 10",True,False,"pnl -8,609 <= 30k",,,,False,False,False,False
+top_1d9a2c92bf,0x1d9a2c92bf630cc92b1b20a950008e84aa56db3f,,,331,34372.676,True,False,False,331 markets > 10,False,False,331 markets > 25,,,,False,False,False,False
+top_1e0e8f5f62,0x1e0e8f5f626370cbc37e4b09a65e5452d9805001,,,369,2986.941200000001,False,False,False,"pnl 2,987 <= 30k; 369 markets > 10",False,False,"pnl 2,987 <= 30k; 369 markets > 25",,,2864.0,False,False,False,False
+top_1e5a4e6f13,0x1e5a4e6f132f15580a0fb0bc6c0cc3c243f9935f,,,479,-48966.767900000006,False,False,False,"pnl -48,967 <= 30k; 479 markets > 10",False,False,"pnl -48,967 <= 30k; 479 markets > 25",,,,False,False,False,False
+top_1e9c0e8d59,0x1e9c0e8d5921dea0a7e746e34e530373b795409c,,,7,0.0,False,True,False,pnl 0 <= 30k,True,False,pnl 0 <= 30k,,,,False,False,False,False
+top_1f254b479e,0x1f254b479e488fd5a98686aaa1ecbc89b9b721a4,,,230,33235.56080000001,True,False,False,230 markets > 10,False,False,230 markets > 25,,,,False,False,False,False
+top_2048ba14ec,0x2048ba14ec0cad6e8d308c25f6efdfde23b0f572,,,191,-6675.3986,False,False,False,"pnl -6,675 <= 30k; 191 markets > 10",False,False,"pnl -6,675 <= 30k; 191 markets > 25",,,1992.0,False,False,False,False
+top_207d3d9cbf,0x207d3d9cbff3eabec827cd8ed98c9d9c8a0ffb1b,,,15,-421.6524999999995,False,False,False,pnl -422 <= 30k; 15 markets > 10,True,False,pnl -422 <= 30k,,,1038.0,False,False,False,False
+top_2117ae94a9,0x2117ae94a97d69b78cbc81b6680a62deb1955c26,,,8364,3253.789699999616,False,False,False,"pnl 3,254 <= 30k; 8364 markets > 10",False,False,"pnl 3,254 <= 30k; 8364 markets > 25",,,,False,False,False,False
+top_223af16a2c,0x223af16a2c4d559f7b957c2fe89e4195ac5e286f,,,28,30861.9517,True,False,False,28 markets > 10,False,False,28 markets > 25,,,,False,False,False,False
+top_24aa0e5b26,0x24aa0e5b26f890e51e52708c61e11417dc84c32c,,,15,-248.0764999999999,False,False,False,pnl -248 <= 30k; 15 markets > 10,True,False,pnl -248 <= 30k,,,,False,False,False,False
+top_27cc146d5c,0x27cc146d5c63f4c25a9c1d59d00958ef27d4d883,,,5,0.0,False,True,False,pnl 0 <= 30k,True,False,pnl 0 <= 30k,,,,False,False,False,False
+top_28a65fe15a,0x28a65fe15ab61fe49b4077710c2f164d3e74ee64,,,2,-28208.5073,False,True,False,"pnl -28,209 <= 30k",True,False,"pnl -28,209 <= 30k",,,,False,False,False,False
+top_2ae7de1861,0x2ae7de186132861c228680c34957da90a62e9603,,,143,17231.843699999998,False,False,False,"pnl 17,232 <= 30k; 143 markets > 10",False,False,"pnl 17,232 <= 30k; 143 markets > 25",,,,False,False,False,False
+top_2c7ae3d28e,0x2c7ae3d28e990a0d0cdfc7c52cc5de49bcbce986,,,60,-24141.130300000004,False,False,False,"pnl -24,141 <= 30k; 60 markets > 10",False,False,"pnl -24,141 <= 30k; 60 markets > 25",,,,False,False,False,False
+top_2d4c729299,0x2d4c729299e6e261bdf61d859dbe772e00002e02,,,4607,-115729.07650000002,False,False,False,"pnl -115,729 <= 30k; 4607 markets > 10",False,False,"pnl -115,729 <= 30k; 4607 markets > 25",,,,False,False,False,False
+top_2d58182d23,0x2d58182d23f73967a9eff97a6020b73b7b891aea,,,609,171685.2859999999,True,False,False,609 markets > 10,False,False,609 markets > 25,,,,False,False,False,False
+top_2da40d4f3c,0x2da40d4f3c7c80cdc9239eda8465b348cc27d4f3,,,3,16837.5153,False,True,False,"pnl 16,838 <= 30k",True,False,"pnl 16,838 <= 30k",,,,False,False,False,False
+top_2dafcdc27b,0x2dafcdc27b783b5cf4c874b9c24ee5077ee287f0,,,1,0.0,False,True,False,pnl 0 <= 30k,True,False,pnl 0 <= 30k,,,,False,False,False,False
+top_2e01efa645,0x2e01efa64552346f3c645c9152eb09add4441453,,,13,-3551.7342,False,False,False,"pnl -3,552 <= 30k; 13 markets > 10",True,False,"pnl -3,552 <= 30k",,,,False,False,False,False
+top_32ec34e591,0x32ec34e591679c41bc43896871a59796d7f95262,,,4,6891.098,False,True,False,"pnl 6,891 <= 30k",True,False,"pnl 6,891 <= 30k",,,,False,False,False,False
+top_34026514e0,0x34026514e0bda25f0f9fbb053fe3070cdc8c9446,,,507,107651.56579999998,True,False,False,507 markets > 10,False,False,507 markets > 25,,,1226.0,False,False,False,False
+top_35311b9be6,0x35311b9be6525a71ff4bdf3a0b5a5944f9a24fb3,,,57,-110636.2333,False,False,False,"pnl -110,636 <= 30k; 57 markets > 10",False,False,"pnl -110,636 <= 30k; 57 markets > 25",,,2472.0,False,False,False,False
+top_35784d1bed,0x35784d1bed0d4392ee49c21ca581cb39a952804f,,,66,-10424.6843,False,False,False,"pnl -10,425 <= 30k; 66 markets > 10",False,False,"pnl -10,425 <= 30k; 66 markets > 25",,,,False,False,False,False
+top_37e53e4c49,0x37e53e4c491cb005f5ea6995be982f3972711d09,,,15,23093.6062,False,False,False,"pnl 23,094 <= 30k; 15 markets > 10",True,False,"pnl 23,094 <= 30k",,,,False,False,False,False
+top_38585371d7,0x38585371d72b052b5f4d2e73c5360de20451bb2c,,,13,2929.3520000000003,False,False,False,"pnl 2,929 <= 30k; 13 markets > 10",True,False,"pnl 2,929 <= 30k",,,,False,False,False,False
+top_39a352483d,0x39a352483d0ce9e38b95496a75c9c7edad9592e1,,,5,3610.8702,False,True,False,"pnl 3,611 <= 30k",True,False,"pnl 3,611 <= 30k",,,,False,False,False,False
+top_3ac812f086,0x3ac812f086d251cf86ca1755143cf02401dda414,,,9,788.5504,False,True,False,pnl 789 <= 30k,True,False,pnl 789 <= 30k,,,,False,False,False,False
+top_3b3c01782f,0x3b3c01782fb74e7ef5ec7c55e2f4b9faeba6c600,,,138,-39630.70449999999,False,False,False,"pnl -39,631 <= 30k; 138 markets > 10",False,False,"pnl -39,631 <= 30k; 138 markets > 25",,,,False,False,False,False
+top_3b832691ee,0x3b832691ee4136579f311e1f337a206b78e29318,,,62,47034.3773,True,False,False,62 markets > 10,False,False,62 markets > 25,,,526.0,False,False,False,False
+top_3d7ad5b119,0x3d7ad5b119dda8802b3bcf107d0c7ab7292bccbf,,,28,-1050.5598999999966,False,False,False,"pnl -1,051 <= 30k; 28 markets > 10",False,False,"pnl -1,051 <= 30k; 28 markets > 25",,,,False,False,False,False
+top_3dca854f14,0x3dca854f147d9b9ecc56d37800f36b347ce23c13,,,657,175505.67030000006,True,False,False,657 markets > 10,False,False,657 markets > 25,,,3567.0,False,False,False,False
+top_3df855f1ee,0x3df855f1eeda7e33841065af22ec85e5225aa696,,,89,124595.567,True,False,False,89 markets > 10,False,False,89 markets > 25,,,,False,False,False,False
+top_3e8f9b935d,0x3e8f9b935db8aa660853ce8cf340482ccc26e1eb,,,70,89878.73819999999,True,False,False,70 markets > 10,False,False,70 markets > 25,,,6.0,False,True,False,True
+top_3eae62bde2,0x3eae62bde2d83aba0fe84018921b2693ec645e6d,,,549,29625.39,False,False,False,"pnl 29,625 <= 30k; 549 markets > 10",False,False,"pnl 29,625 <= 30k; 549 markets > 25",,,,False,False,False,False
+top_3eeafdceda,0x3eeafdceda460403c8b5fc3462f06361565cff59,,,9,-1065.2502999999997,False,True,False,"pnl -1,065 <= 30k",True,False,"pnl -1,065 <= 30k",,,,False,False,False,False
+top_4012b5c97f,0x4012b5c97fdfce147c375974c7f5c8183a42020a,,,29,-20604.9859,False,False,False,"pnl -20,605 <= 30k; 29 markets > 10",False,False,"pnl -20,605 <= 30k; 29 markets > 25",,,,False,False,False,False
+top_410c934cea,0x410c934cea349d96999860f86141c7eb70b27d2f,,,76,8988.645300000002,False,False,False,"pnl 8,989 <= 30k; 76 markets > 10",False,False,"pnl 8,989 <= 30k; 76 markets > 25",,,,False,False,False,False
+top_4157a3ef74,0x4157a3ef740dc4c763cb8873e448ec5c454585e1,,,49,-4870.501499999999,False,False,False,"pnl -4,871 <= 30k; 49 markets > 10",False,False,"pnl -4,871 <= 30k; 49 markets > 25",,,,False,False,False,False
+top_4203669b86,0x4203669b867c4eb179a45aec5543a80dbbf29a38,,,5,2620.0333,False,True,False,"pnl 2,620 <= 30k",True,False,"pnl 2,620 <= 30k",,,,False,False,False,False
+top_423176b39e,0x423176b39ecb335187b698b8d8b5fa4aee7a713b,,,1,0.0,False,True,False,pnl 0 <= 30k,True,False,pnl 0 <= 30k,,,,False,False,False,False
+top_425e1cf8a7,0x425e1cf8a7a6789c2fc10a8bccfa2c2f243eb2fa,,,11,4465.9231,False,False,False,"pnl 4,466 <= 30k; 11 markets > 10",True,False,"pnl 4,466 <= 30k",,,,False,False,False,False
+top_43d4482a0a,0x43d4482a0a69d9bcfea8ce6432629b26c19a13a2,,,396,2046014.0487,True,False,False,396 markets > 10,False,False,396 markets > 25,,,17.0,False,True,False,True
+top_471b9d2e47,0x471b9d2e47c2c578ff7dafe00b596876c00db18f,,,224,-21445.256299999997,False,False,False,"pnl -21,445 <= 30k; 224 markets > 10",False,False,"pnl -21,445 <= 30k; 224 markets > 25",,,,False,False,False,False
+top_48af98c00b,0x48af98c00b96a10f4421d8c5f8ff27b349b89ad1,,,23,21321.2875,False,False,False,"pnl 21,321 <= 30k; 23 markets > 10",True,False,"pnl 21,321 <= 30k",,,,False,False,False,False
+top_493d633d0a,0x493d633d0a6e50b6ff66c339ef07261417f78d9c,,,6,6864.2907000000005,False,True,False,"pnl 6,864 <= 30k",True,False,"pnl 6,864 <= 30k",,,,False,False,False,False
+top_496f426c44,0x496f426c449474810cc41558537f4566baad6195,,,4,-37440.8036,False,True,False,"pnl -37,441 <= 30k",True,False,"pnl -37,441 <= 30k",,,3842.0,False,False,False,False
+top_4eb83f590c,0x4eb83f590cc0ae6b9f764190bad4e46aa43c82e6,,,57,-24629.8925,False,False,False,"pnl -24,630 <= 30k; 57 markets > 10",False,False,"pnl -24,630 <= 30k; 57 markets > 25",,,,False,False,False,False
+top_50af6b4086,0x50af6b408640c8014b58a15afc896f112938a7d8,,,21,-29686.112800000003,False,False,False,"pnl -29,686 <= 30k; 21 markets > 10",True,False,"pnl -29,686 <= 30k",,,,False,False,False,False
+top_510904c9a5,0x510904c9a58f5c5ad799a1b44947077564175e9c,,,2242,384546.7414,True,False,False,2242 markets > 10,False,False,2242 markets > 25,,,2543.0,False,False,False,False
+top_51f5a87fe3,0x51f5a87fe32bd9102d4cd75a6afbeb576c732e8d,,,42,-198417.5243,False,False,False,"pnl -198,418 <= 30k; 42 markets > 10",False,False,"pnl -198,418 <= 30k; 42 markets > 25",,,,False,False,False,False
+top_575a227b3d,0x575a227b3d9369b06a4aeffb3ab820b407f3bba6,,,211,229717.2406,True,False,False,211 markets > 10,False,False,211 markets > 25,,,,False,False,False,False
+top_5b4acc7e70,0x5b4acc7e7057ece00ec3c6f2c9406a317f7012f4,,,3,0.0,False,True,False,pnl 0 <= 30k,True,False,pnl 0 <= 30k,,,,False,False,False,False
+top_5e32304add,0x5e32304add72f615ced06dbe4a2c191d690a1744,,,14,-8162.239,False,False,False,"pnl -8,162 <= 30k; 14 markets > 10",True,False,"pnl -8,162 <= 30k",,,,False,False,False,False
+top_606d65fca4,0x606d65fca4f80b75926c106d0ac8d3ce90bf1aaf,,,2360,106780.82869999995,True,False,False,2360 markets > 10,False,False,2360 markets > 25,,,,False,False,False,False
+top_6138b96643,0x6138b966436f811bc0e3f0d35f1fb14b869b97a0,,,670,84179.5857,True,False,False,670 markets > 10,False,False,670 markets > 25,,,,False,False,False,False
+top_644ad36932,0x644ad36932f964c5d4ca3884e2d095b9230eefce,,,28,-10540.270600000002,False,False,False,"pnl -10,540 <= 30k; 28 markets > 10",False,False,"pnl -10,540 <= 30k; 28 markets > 25",,,,False,False,False,False
+top_64d9c4c999,0x64d9c4c9994321dc660efe7ddbf457c49f7846e6,,,112,58883.9048,True,False,False,112 markets > 10,False,False,112 markets > 25,,,,False,False,False,False
+top_656f948b41,0x656f948b41402d394d43acc9cce05e3f202cb5b4,,,8,-14630.115999999998,False,True,False,"pnl -14,630 <= 30k",True,False,"pnl -14,630 <= 30k",,,2620.0,False,False,False,False
+top_658957e70e,0x658957e70e3d8fa988fbf8ea4b0f7263297339e2,,,58,-2840.0078000000008,False,False,False,"pnl -2,840 <= 30k; 58 markets > 10",False,False,"pnl -2,840 <= 30k; 58 markets > 25",,,,False,False,False,False
+top_65eac13b54,0x65eac13b5443b440b35509eb40b800929dc1476c,,,79,2574.1481,False,False,False,"pnl 2,574 <= 30k; 79 markets > 10",False,False,"pnl 2,574 <= 30k; 79 markets > 25",,,,False,False,False,False
+top_662a00b700,0x662a00b70022c45ee80f6f753baa60f1c85f77b7,,,722,49587.36680000002,True,False,False,722 markets > 10,False,False,722 markets > 25,,,720.0,False,False,False,False
+top_68c9623b82,0x68c9623b8224c66632aded8159b7111614404c60,,,444,71213.3877,True,False,False,444 markets > 10,False,False,444 markets > 25,,,,False,False,False,False
+top_6b0c1ced67,0x6b0c1ced67fb4a20ef5b53ce2bad71a0a3ac7923,,,20,21020.125300000007,False,False,False,"pnl 21,020 <= 30k; 20 markets > 10",True,False,"pnl 21,020 <= 30k",,,,False,False,False,False
+top_6beada2f5d,0x6beada2f5d8bba056afac34acbf281ae592b3ffb,,,10,17757.526100000003,False,True,False,"pnl 17,758 <= 30k",True,False,"pnl 17,758 <= 30k",,,,False,False,False,False
+top_6e1b8fa9d9,0x6e1b8fa9d92a605d6aab6bfc1f3ebdc57e55f717,,,31,-20728.1854,False,False,False,"pnl -20,728 <= 30k; 31 markets > 10",False,False,"pnl -20,728 <= 30k; 31 markets > 25",,,,False,False,False,False
+top_6eb1d5aa8b,0x6eb1d5aa8bb66ec76e61cd0ca6ba01eab310e39a,,,3,25134.2561,False,True,False,"pnl 25,134 <= 30k",True,False,"pnl 25,134 <= 30k",,,,False,False,False,False
+top_70a795a52d,0x70a795a52d0d6c5d6b5b670a9eca300c66d1b884,,,22,9391.257,False,False,False,"pnl 9,391 <= 30k; 22 markets > 10",True,False,"pnl 9,391 <= 30k",,,363.0,False,False,False,True
+top_724b8ac837,0x724b8ac8370922102adeeeb93c34376e68bbe780,,,112,20109.438299999994,False,False,False,"pnl 20,109 <= 30k; 112 markets > 10",False,False,"pnl 20,109 <= 30k; 112 markets > 25",,,,False,False,False,False
+top_72a1477fc0,0x72a1477fc0e47331c2992a5b3b0ff27fa3081616,,,5,-676.9357,False,True,False,pnl -677 <= 30k,True,False,pnl -677 <= 30k,,,,False,False,False,False
+top_72f267fd2a,0x72f267fd2af549154388d26eeed2d67fa6fd4497,,,3,0.0,False,True,False,pnl 0 <= 30k,True,False,pnl 0 <= 30k,,,,False,False,False,False
+top_741b093012,0x741b0930126c5e1853cd5b685d24db5b3491d021,,,80,4021.5182,False,False,False,"pnl 4,022 <= 30k; 80 markets > 10",False,False,"pnl 4,022 <= 30k; 80 markets > 25",,,,False,False,False,False
+top_75c723329b,0x75c723329b1b3b971130cb39af0570facb3eaaae,,,49,-20348.98670000001,False,False,False,"pnl -20,349 <= 30k; 49 markets > 10",False,False,"pnl -20,349 <= 30k; 49 markets > 25",,,,False,False,False,False
+top_76c0502e0c,0x76c0502e0cb94acacaeee8ec2ed2ddb54cb117b5,,,206,-18182.7026,False,False,False,"pnl -18,183 <= 30k; 206 markets > 10",False,False,"pnl -18,183 <= 30k; 206 markets > 25",,,,False,False,False,False
+top_79a88fc030,0x79a88fc030e2c6c7f0e911e917c450dffe190567,,,6,2399.3692,False,True,False,"pnl 2,399 <= 30k",True,False,"pnl 2,399 <= 30k",,,,False,False,False,False
+top_7ac70e4700,0x7ac70e470049650997a2ba801adcbdc054bde0ef,,,97,173785.58729999998,True,False,False,97 markets > 10,False,False,97 markets > 25,,,,False,False,False,False
+top_7b17619aaa,0x7b17619aaad110ed09bf998858bf7602a7f2abcd,,,269,156111.84320000006,True,False,False,269 markets > 10,False,False,269 markets > 25,,,,False,False,False,False
+top_7bdeab151b,0x7bdeab151b9265a89f9c2a3261e68c6a1c948c91,,,392,1122288.2928,True,False,False,392 markets > 10,False,False,392 markets > 25,,,,False,False,False,False
+top_7cb681119d,0x7cb681119d843e40be54e12cd55b259778cac6b0,,,22,10308.138900000002,False,False,False,"pnl 10,308 <= 30k; 22 markets > 10",True,False,"pnl 10,308 <= 30k",,,,False,False,False,False
+top_7e760edc81,0x7e760edc81e0d5d2ae16f72a06c406fc117def4e,,,145,-20951.054499999984,False,False,False,"pnl -20,951 <= 30k; 145 markets > 10",False,False,"pnl -20,951 <= 30k; 145 markets > 25",,,,False,False,False,False
+top_80e064a8cb,0x80e064a8cbeeb25e29ee5202c02605f3d7630f82,,,12,-46601.8113,False,False,False,"pnl -46,602 <= 30k; 12 markets > 10",True,False,"pnl -46,602 <= 30k",,,1558.0,False,False,False,False
+top_8331786cec,0x8331786cec9630d154223ba78ec17ad909ef965a,,,164,1218.247800000012,False,False,False,"pnl 1,218 <= 30k; 164 markets > 10",False,False,"pnl 1,218 <= 30k; 164 markets > 25",,,,False,False,False,False
+top_8365a0c990,0x8365a0c9908dca494abaf0b90584162b474ce9a6,,,394,-20604.065399999963,False,False,False,"pnl -20,604 <= 30k; 394 markets > 10",False,False,"pnl -20,604 <= 30k; 394 markets > 25",,,,False,False,False,False
+top_841fadaa30,0x841fadaa30288b7e0914db0026cc39bccef3806b,,,120,17126.3692,False,False,False,"pnl 17,126 <= 30k; 120 markets > 10",False,False,"pnl 17,126 <= 30k; 120 markets > 25",,,2682.0,False,False,False,False
+top_8510ed5795,0x8510ed5795322066f7a376278656ea8a650b20f7,,,2,-20737.7112,False,True,False,"pnl -20,738 <= 30k",True,False,"pnl -20,738 <= 30k",,,,False,False,False,False
+top_8553dbad90,0x8553dbad9091f78a0e0c7253c13c28d4cabde799,,,4,178.8036,False,True,False,pnl 179 <= 30k,True,False,pnl 179 <= 30k,,,,False,False,False,False
+top_855ea750bd,0x855ea750bdf706eaf617a8ed208125f828ff40fb,,,13,1245.8577,False,False,False,"pnl 1,246 <= 30k; 13 markets > 10",True,False,"pnl 1,246 <= 30k",,,,False,False,False,False
+top_867ffb3856,0x867ffb38566a66015e0ea998dc69910eebc03281,,,19,-143659.09219999998,False,False,False,"pnl -143,659 <= 30k; 19 markets > 10",True,False,"pnl -143,659 <= 30k",,,,False,False,False,False
+top_86f08b3f49,0x86f08b3f4947dbf92089d59d8cd8585aab085174,,,11,-15333.6578,False,False,False,"pnl -15,334 <= 30k; 11 markets > 10",True,False,"pnl -15,334 <= 30k",,,,False,False,False,False
+top_8941536365,0x89415363658d88a8914beee6ac6b203df686cb10,,,51,7528.047900000001,False,False,False,"pnl 7,528 <= 30k; 51 markets > 10",False,False,"pnl 7,528 <= 30k; 51 markets > 25",,,3988.0,False,False,False,False
+top_8a091656e5,0x8a091656e5f4c6bc4fdf37b2585be0235f68e317,,,50,164273.7593,True,False,False,50 markets > 10,False,False,50 markets > 25,,,,False,False,False,False
+top_8a429dc1df,0x8a429dc1df700dc904f1c44c8e029b0598f2de2c,,,3,2463.013,False,True,False,"pnl 2,463 <= 30k",True,False,"pnl 2,463 <= 30k",,,,False,False,False,False
+top_8a447241e5,0x8a447241e5d68da9dce9529acd92ecedfd49c20b,,,13,-4545.0219,False,False,False,"pnl -4,545 <= 30k; 13 markets > 10",True,False,"pnl -4,545 <= 30k",,,,False,False,False,False
+top_8bc395225e,0x8bc395225ebe784f9941714b279e542b846573d1,,,451,33465.564,True,False,False,451 markets > 10,False,False,451 markets > 25,,,995.0,False,False,False,False
+top_8f0f74af14,0x8f0f74af14a3ee808864ec8d25684efaeab178a2,,,16,758.4113000000002,False,False,False,pnl 758 <= 30k; 16 markets > 10,True,False,pnl 758 <= 30k,,,,False,False,False,False
+top_9015cefbcf,0x9015cefbcffa80c3ea53f2b295b15e8feb292ed7,,,83,2946.5946000000004,False,False,False,"pnl 2,947 <= 30k; 83 markets > 10",False,False,"pnl 2,947 <= 30k; 83 markets > 25",,,,False,False,False,False
+top_90aadb1c21,0x90aadb1c214783e4df1fce6aaa692fe637a01e72,,,67,-18387.3581,False,False,False,"pnl -18,387 <= 30k; 67 markets > 10",False,False,"pnl -18,387 <= 30k; 67 markets > 25",,,,False,False,False,False
+top_9395ebf03f,0x9395ebf03fc6c415038542badfdc3ea6b9d2827a,,,3,7491.1016,False,True,False,"pnl 7,491 <= 30k",True,False,"pnl 7,491 <= 30k",,,,False,False,False,False
+top_93c74589f3,0x93c74589f3b4aab80b4f8548ccc7b71b63436b2b,,,18,9524.6787,False,False,False,"pnl 9,525 <= 30k; 18 markets > 10",True,False,"pnl 9,525 <= 30k",,,,False,False,False,False
+top_940cd06cf9,0x940cd06cf94074a548b6a9c16c3ab558a53bb266,,,49,-9663.873799999996,False,False,False,"pnl -9,664 <= 30k; 49 markets > 10",False,False,"pnl -9,664 <= 30k; 49 markets > 25",,,,False,False,False,False
+top_94118afebd,0x94118afebda1d20c056fabcb0f530890807563c7,,,31,59389.6415,True,False,False,31 markets > 10,False,False,31 markets > 25,,,,False,False,False,False
+top_94cf12f33c,0x94cf12f33cc258208d641836c5d4741c0ac7d339,,,202,31190.62460000001,True,False,False,202 markets > 10,False,False,202 markets > 25,,,,False,False,False,False
+top_9564e90a1b,0x9564e90a1b86222cfde0cae901ea009f02ef3a32,,,57,-79425.68410000001,False,False,False,"pnl -79,426 <= 30k; 57 markets > 10",False,False,"pnl -79,426 <= 30k; 57 markets > 25",,,,False,False,False,False
+top_96363860a2,0x96363860a2055d893f8472ba073b14f18943b7b7,,,78,20599.4616,False,False,False,"pnl 20,599 <= 30k; 78 markets > 10",False,False,"pnl 20,599 <= 30k; 78 markets > 25",,,,False,False,False,False
+top_966cd85371,0x966cd85371117d811aab6e6f2b98377433659b1a,,,168,487901.2226999999,True,False,False,168 markets > 10,False,False,168 markets > 25,,,,False,False,False,False
+top_9677b9815c,0x9677b9815ca005e8d1d611c71e01d2dcfe409c61,,,1,0.0,False,True,False,pnl 0 <= 30k,True,False,pnl 0 <= 30k,,,,False,False,False,False
+top_972bea0621,0x972bea06211767cd84abbfedcf99391fadeb0817,,,1,-8137.5728,False,True,False,"pnl -8,138 <= 30k",True,False,"pnl -8,138 <= 30k",,,,False,False,False,False
+top_9b6af4f7bd,0x9b6af4f7bd1d91550e3bacc399b89a35d3a70d5f,,,24,10448.728,False,False,False,"pnl 10,449 <= 30k; 24 markets > 10",True,False,"pnl 10,449 <= 30k",,,,False,False,False,False
+top_9c610b56c4,0x9c610b56c486b9909427456d1adbea5a10665f42,,,198,32967.9917,True,False,False,198 markets > 10,False,False,198 markets > 25,,,,False,False,False,False
+top_9c8af5dfdb,0x9c8af5dfdbe3659994f540bfcdc481b12ed1f044,,,13,0.0,False,False,False,pnl 0 <= 30k; 13 markets > 10,True,False,pnl 0 <= 30k,,,,False,False,False,False
+top_9c9f4ced31,0x9c9f4ced31c3dc977ebde497aedbce6e6321a649,,,2,0.0,False,True,False,pnl 0 <= 30k,True,False,pnl 0 <= 30k,,,,False,False,False,False
+top_9d32ad42a0,0x9d32ad42a0077da197faaa861a65346a11250fb9,,,30,59617.5749,True,False,False,30 markets > 10,False,False,30 markets > 25,,,,False,False,False,False
+top_9e5a35b297,0x9e5a35b297487164acbc6ce3e79ca61284e451a1,,,7,387.2595000000074,False,True,False,pnl 387 <= 30k,True,False,pnl 387 <= 30k,,,,False,False,False,False
+top_9e98e2471c,0x9e98e2471cf815bfa1133ef55042c4dd4135514d,,,8,23639.9818,False,True,False,"pnl 23,640 <= 30k",True,False,"pnl 23,640 <= 30k",,,,False,False,False,False
+top_9f3acf116b,0x9f3acf116bf082f87fb72b3a88bf4a5857d718d1,,,7,2052.3713,False,True,False,"pnl 2,052 <= 30k",True,False,"pnl 2,052 <= 30k",,,,False,False,False,False
+top_9f9ceb0a88,0x9f9ceb0a88a198562d1aec9aa7d3ba727fef34d9,,,141,17135.859899999923,False,False,False,"pnl 17,136 <= 30k; 141 markets > 10",False,False,"pnl 17,136 <= 30k; 141 markets > 25",,,1272.0,False,False,False,False
+top_a04d267107,0xa04d2671077a6c01c1a13e76caacfcd8b534eecf,,,34,13207.4822,False,False,False,"pnl 13,207 <= 30k; 34 markets > 10",False,False,"pnl 13,207 <= 30k; 34 markets > 25",,,,False,False,False,False
+top_a3922eaac3,0xa3922eaac3633b419f1d30831511275d0a941415,,,232,-44193.76979999998,False,False,False,"pnl -44,194 <= 30k; 232 markets > 10",False,False,"pnl -44,194 <= 30k; 232 markets > 25",,,,False,False,False,False
+top_a41cb0ef63,0xa41cb0ef63d0ae1df955cfb2f111c79c6e3afade,,,380,416876.926,True,False,False,380 markets > 10,False,False,380 markets > 25,,,,False,False,False,False
+top_a440462768,0xa440462768a901e2c59de74cdcb502c88591a2d1,,,88,-6343.824799999999,False,False,False,"pnl -6,344 <= 30k; 88 markets > 10",False,False,"pnl -6,344 <= 30k; 88 markets > 25",,,,False,False,False,False
+top_a49b6ea0a6,0xa49b6ea0a604c581f2a9569db42c192b1c487054,,,28375,381461.5034,True,False,False,28375 markets > 10,False,False,28375 markets > 25,,,,False,False,False,False
+top_a8fa67aed0,0xa8fa67aed008fd99268d60923032a914462277b5,,,248,-103880.5849,False,False,False,"pnl -103,881 <= 30k; 248 markets > 10",False,False,"pnl -103,881 <= 30k; 248 markets > 25",,,2083.0,False,False,False,False
+top_a99690aafc,0xa99690aafc24480a49ef71b3566872d63e1d99da,,,79,7611.373300000001,False,False,False,"pnl 7,611 <= 30k; 79 markets > 10",False,False,"pnl 7,611 <= 30k; 79 markets > 25",,,,False,False,False,False
+top_aba39ea76d,0xaba39ea76dd53851acea1505e7301664ff2ce6ac,,,49,-33066.067,False,False,False,"pnl -33,066 <= 30k; 49 markets > 10",False,False,"pnl -33,066 <= 30k; 49 markets > 25",,,,False,False,False,False
+top_ac13ebdb13,0xac13ebdb133600c56e5925aae7c63f589710b93e,,,9,0.0,False,True,False,pnl 0 <= 30k,True,False,pnl 0 <= 30k,,,,False,False,False,False
+top_ac80edc92b,0xac80edc92b47b90fef0b8283b7c1f8bc87f197b1,,,174,61290.1165,True,False,False,174 markets > 10,False,False,174 markets > 25,,,284.0,False,False,False,True
+top_b0761f13e2,0xb0761f13e2f03151c8201729e149854f1a6d4df8,,,12,1471.4917000000005,False,False,False,"pnl 1,471 <= 30k; 12 markets > 10",True,False,"pnl 1,471 <= 30k",,,,False,False,False,False
+top_b1bc3e6b0d,0xb1bc3e6b0d3c23550bc4cf8b84b06c2c9b27b8f1,,,15,10754.3591,False,False,False,"pnl 10,754 <= 30k; 15 markets > 10",True,False,"pnl 10,754 <= 30k",,,2387.0,False,False,False,False
+top_b22d27e133,0xb22d27e133d7b1188f2cf2abfb8d26c71c883a13,,,341,4693.6752000000015,False,False,False,"pnl 4,694 <= 30k; 341 markets > 10",False,False,"pnl 4,694 <= 30k; 341 markets > 25",,,,False,False,False,False
+top_b3765375b2,0xb3765375b2b537567ed64f9732fd1470efbcea30,,,7,-9567.966,False,True,False,"pnl -9,568 <= 30k",True,False,"pnl -9,568 <= 30k",,,,False,False,False,False
+top_b81383531b,0xb81383531b0688646fa615f9024ab83d60853985,,,11,8188.144900000001,False,False,False,"pnl 8,188 <= 30k; 11 markets > 10",True,False,"pnl 8,188 <= 30k",,,,False,False,False,False
+top_b870716705,0xb870716705e2dc6ce3aef36af6de07ac3177e5c9,,,63,51651.17119999998,True,False,False,63 markets > 10,False,False,63 markets > 25,,,,False,False,False,False
+top_b87eabb866,0xb87eabb86646f76c79f341e627d83ea0d43dacd3,,,596,13987.0222,False,False,False,"pnl 13,987 <= 30k; 596 markets > 10",False,False,"pnl 13,987 <= 30k; 596 markets > 25",,,,False,False,False,False
+top_ba57474b51,0xba57474b51cf52568ca4604b44d211edd34d48a6,,,21,16251.679999999998,False,False,False,"pnl 16,252 <= 30k; 21 markets > 10",True,False,"pnl 16,252 <= 30k",,,,False,False,False,False
+top_ba8b030992,0xba8b030992e26a7978961342cba565932f701baf,,,4,6188.3676,False,True,False,"pnl 6,188 <= 30k",True,False,"pnl 6,188 <= 30k",,,,False,False,False,False
+top_bbec7b4ffb,0xbbec7b4ffb7c41fac84ed587835c578d3b59dcbd,,,28,7425.870599999999,False,False,False,"pnl 7,426 <= 30k; 28 markets > 10",False,False,"pnl 7,426 <= 30k; 28 markets > 25",,,,False,False,False,False
+top_c0e524c7e5,0xc0e524c7e58c89b8b8c8a8330697efcfa83d6208,,,19,15358.1865,False,False,False,"pnl 15,358 <= 30k; 19 markets > 10",True,False,"pnl 15,358 <= 30k",,,,False,False,False,False
+top_c10d1ab575,0xc10d1ab575b935e7e69555c268cf08b5bdb04532,,,382,-24058.8767,False,False,False,"pnl -24,059 <= 30k; 382 markets > 10",False,False,"pnl -24,059 <= 30k; 382 markets > 25",,,,False,False,False,False
+top_c1407774b6,0xc1407774b648d7c599e9766154412d90368859e0,,,11,-26024.3943,False,False,False,"pnl -26,024 <= 30k; 11 markets > 10",True,False,"pnl -26,024 <= 30k",,,557.0,False,False,False,False
+top_c3bbb113de,0xc3bbb113defb144faf8dd72fa0597a1b4ef2e75f,,,4,7692.395,False,True,False,"pnl 7,692 <= 30k",True,False,"pnl 7,692 <= 30k",,,,False,False,False,False
+top_c4439174a5,0xc4439174a5d5f821e173ce86def1d86c3145f19f,,,156,59064.13120000006,True,False,False,156 markets > 10,False,False,156 markets > 25,,,,False,False,False,False
+top_c44532153f,0xc44532153fde846593754887cc8cbd20e929552c,,,20,24213.1223,False,False,False,"pnl 24,213 <= 30k; 20 markets > 10",True,False,"pnl 24,213 <= 30k",,,,False,False,False,False
+top_c49779772f,0xc49779772f07af735571993825d64ac70ada7976,,,32,-7899.633899999998,False,False,False,"pnl -7,900 <= 30k; 32 markets > 10",False,False,"pnl -7,900 <= 30k; 32 markets > 25",,,,False,False,False,False
+top_c4ce24faf9,0xc4ce24faf9ce0b30c80db07ad899328a651e6e30,,,9,16452.324399999998,False,True,False,"pnl 16,452 <= 30k",True,False,"pnl 16,452 <= 30k",,,,False,False,False,False
+top_c55e4188e7,0xc55e4188e759510913d279016eff1cddcafaee39,,,25,6701.128,False,False,False,"pnl 6,701 <= 30k; 25 markets > 10",True,False,"pnl 6,701 <= 30k",,,,False,False,False,False
+top_c628ce0242,0xc628ce0242cbf96249284915c527722aa20f54f0,,,26,24271.538,False,False,False,"pnl 24,272 <= 30k; 26 markets > 10",False,False,"pnl 24,272 <= 30k; 26 markets > 25",,,,False,False,False,False
+top_c6e5ffebbb,0xc6e5ffebbb44ac5e24f723f0c0ef46eff70a0e18,,,9,16999.7425,False,True,False,"pnl 17,000 <= 30k",True,False,"pnl 17,000 <= 30k",,,,False,False,False,False
+top_c79a945a68,0xc79a945a6822f80d35928886b8553954627ee0a4,,,16,24021.6078,False,False,False,"pnl 24,022 <= 30k; 16 markets > 10",True,False,"pnl 24,022 <= 30k",,,,False,False,False,False
+top_c8243e8e85,0xc8243e8e85927e32991a4720b9c1bb1ede1bdf08,,,305,-20864.9413,False,False,False,"pnl -20,865 <= 30k; 305 markets > 10",False,False,"pnl -20,865 <= 30k; 305 markets > 25",,,,False,False,False,False
+top_c9348fdf0e,0xc9348fdf0ed5f460e30e0e898e49f81530b799e7,,,53,14936.047,False,False,False,"pnl 14,936 <= 30k; 53 markets > 10",False,False,"pnl 14,936 <= 30k; 53 markets > 25",,,,False,False,False,False
+top_ca866e7736,0xca866e77362de428bcdda368a83808905b87911d,,,29,-6663.3154,False,False,False,"pnl -6,663 <= 30k; 29 markets > 10",False,False,"pnl -6,663 <= 30k; 29 markets > 25",,,,False,False,False,False
+top_cb9092f4dc,0xcb9092f4dc8c4dc38c55806b15829eb6d813883c,,,15,26055.720200000003,False,False,False,"pnl 26,056 <= 30k; 15 markets > 10",True,False,"pnl 26,056 <= 30k",,,,False,False,False,False
+top_cd7d7bd5ab,0xcd7d7bd5ab24264d1f0c48a2e5a9fb02edc9e7c9,,,8,5708.7156,False,True,False,"pnl 5,709 <= 30k",True,False,"pnl 5,709 <= 30k",,,,False,False,False,False
+top_ceb57e549f,0xceb57e549f8aa0627f4a4c6004bc8951d78ea27b,,,17,-7443.118599999998,False,False,False,"pnl -7,443 <= 30k; 17 markets > 10",True,False,"pnl -7,443 <= 30k",,,1051.0,False,False,False,False
+top_d1a414051d,0xd1a414051dc93c7ccb52d11d98a151bac3c08178,,,66,-24736.6487,False,False,False,"pnl -24,737 <= 30k; 66 markets > 10",False,False,"pnl -24,737 <= 30k; 66 markets > 25",,,,False,False,False,False
+top_d30be6e2fd,0xd30be6e2fd5a85a7cd5ac146a2a32eb6ebb0fd73,,,1,0.0,False,True,False,pnl 0 <= 30k,True,False,pnl 0 <= 30k,,,,False,False,False,False
+top_d5475f02ee,0xd5475f02eedb4c2269dea890febacecbc230f7a8,,,112,19107.8273,False,False,False,"pnl 19,108 <= 30k; 112 markets > 10",False,False,"pnl 19,108 <= 30k; 112 markets > 25",,,,False,False,False,False
+top_d61b0efbd6,0xd61b0efbd6065a68959b7d90648b45f358d20385,,,16,630.4687999999969,False,False,False,pnl 630 <= 30k; 16 markets > 10,True,False,pnl 630 <= 30k,,,,False,False,False,False
+top_d6e23df4dd,0xd6e23df4ddad95b3ca48c5913138c10b2316450b,,,13,15720.371899999996,False,False,False,"pnl 15,720 <= 30k; 13 markets > 10",True,False,"pnl 15,720 <= 30k",,,,False,False,False,False
+top_d7629cc3da,0xd7629cc3dad7fb4aa55ed3b4f35187302c161e56,,,50,4681.6108,False,False,False,"pnl 4,682 <= 30k; 50 markets > 10",False,False,"pnl 4,682 <= 30k; 50 markets > 25",,,,False,False,False,False
+top_d7f85d0eb0,0xd7f85d0eb0fe0732ca38d9107ad0d4d01b1289e4,,,69,2443746.6407,True,False,False,69 markets > 10,False,False,69 markets > 25,,,,False,False,False,False
+top_d8e3b4a046,0xd8e3b4a046c51be22ba2d3fa1aa05c0688923fb1,,,39,17603.461,False,False,False,"pnl 17,603 <= 30k; 39 markets > 10",False,False,"pnl 17,603 <= 30k; 39 markets > 25",,,,False,False,False,False
+top_d8f3ad1e0a,0xd8f3ad1e0aa4b0e688b2cf43ce9ba4ace821080f,,,15,-7055.5535,False,False,False,"pnl -7,056 <= 30k; 15 markets > 10",True,False,"pnl -7,056 <= 30k",,,,False,False,False,False
+top_d968e049b6,0xd968e049b6b1479b1e7531981d594262ed32d5ec,,,21,-56551.8694,False,False,False,"pnl -56,552 <= 30k; 21 markets > 10",True,False,"pnl -56,552 <= 30k",,,,False,False,False,False
+top_da2931cff1,0xda2931cff103294e80e29e531f91ef2911d328e9,p2p_team,positive,27,22856.5616,False,False,False,"pnl 22,857 <= 30k; 27 markets > 10",False,False,"pnl 22,857 <= 30k; 27 markets > 25",,,,False,False,False,False
+top_da7e472a44,0xda7e472a44c262cf6bb00a812c8ecc1dfc7cc211,,,5,2233.3207,False,True,False,"pnl 2,233 <= 30k",True,False,"pnl 2,233 <= 30k",,,,False,False,False,False
+top_dad7038c77,0xdad7038c77e55715bd13aef20f9bab8a64809994,,,7,7437.797500000001,False,True,False,"pnl 7,438 <= 30k",True,False,"pnl 7,438 <= 30k",,,,False,False,False,False
+top_db45465e6f,0xdb45465e6ffd7f6ac5e4b13bf0718c438bb3b5d6,,,703,48783.127700000005,True,False,False,703 markets > 10,False,False,703 markets > 25,,,,False,False,False,False
+top_df70535387,0xdf705353876ceb2549f0c03ffcb4cba33d785e92,,,312,172771.1566,True,False,False,312 markets > 10,False,False,312 markets > 25,,,,False,False,False,False
+top_dfc983d8c3,0xdfc983d8c361103661167a59df7bb1e8059e7552,,,355,135835.4398,True,False,False,355 markets > 10,False,False,355 markets > 25,,,,False,False,False,False
+top_dff4464394,0xdff446439418643bad47d91c3896e63f435e29be,,,14,14914.7353,False,False,False,"pnl 14,915 <= 30k; 14 markets > 10",True,False,"pnl 14,915 <= 30k",,,,False,False,False,False
+top_e06422b9a1,0xe06422b9a1cec8b893320f170b7f640a5c6cb43f,,,3,-2347.7166,False,True,False,"pnl -2,348 <= 30k",True,False,"pnl -2,348 <= 30k",,,,False,False,False,False
+top_e16c8931bc,0xe16c8931bc7ed29694c360ded6101f4fb0419081,,,10,4326.730700000001,False,True,False,"pnl 4,327 <= 30k",True,False,"pnl 4,327 <= 30k",,,,False,False,False,False
+top_e1b40c6772,0xe1b40c6772bd0d57597ae00cae4df34e70bf46ac,,,5,0.0,False,True,False,pnl 0 <= 30k,True,False,pnl 0 <= 30k,,,,False,False,False,False
+top_e1ecbe364e,0xe1ecbe364ec4da0e9a540c55ff9159f605c32d0e,,,134,56903.3843,True,False,False,134 markets > 10,False,False,134 markets > 25,,,,False,False,False,False
+top_e2314b08a8,0xe2314b08a84feff5787d6a7b7984b7e334ef4e3e,,,442,39770.822300000014,True,False,False,442 markets > 10,False,False,442 markets > 25,,,2241.0,False,False,False,False
+top_e23b17bf36,0xe23b17bf364d79298eef8786759af47863df9133,,,27,-2531.8452,False,False,False,"pnl -2,532 <= 30k; 27 markets > 10",False,False,"pnl -2,532 <= 30k; 27 markets > 25",,,,False,False,False,False
+top_e270c2e0c2,0xe270c2e0c2fa23c6a58f7c5964cf0599fdf510b5,,,94,-33070.13820000001,False,False,False,"pnl -33,070 <= 30k; 94 markets > 10",False,False,"pnl -33,070 <= 30k; 94 markets > 25",,,,False,False,False,False
+top_e4053a1083,0xe4053a10837fe8a9780955122fc232c881a7bf91,,,1051,-272366.2455,False,False,False,"pnl -272,366 <= 30k; 1051 markets > 10",False,False,"pnl -272,366 <= 30k; 1051 markets > 25",,,,False,False,False,False
+top_e9f999bf52,0xe9f999bf5278143480f58ff1071d06f7ad0cc887,,,3,15384.4157,False,True,False,"pnl 15,384 <= 30k",True,False,"pnl 15,384 <= 30k",,,,False,False,False,False
+top_ea1dd603f7,0xea1dd603f7de1d46c4acac6901a60089b8fe90f0,,,68,2193.3682,False,False,False,"pnl 2,193 <= 30k; 68 markets > 10",False,False,"pnl 2,193 <= 30k; 68 markets > 25",,,,False,False,False,False
+top_ef3624e4e6,0xef3624e4e6f79c41e50dc2c7a305ececf6bcd7ee,,,4,21873.6516,False,True,False,"pnl 21,874 <= 30k",True,False,"pnl 21,874 <= 30k",,,,False,False,False,False
+top_ef38cb2319,0xef38cb2319c4f1d72b4a0b71f0ceac26b4adae8c,,,89,114349.375,True,False,False,89 markets > 10,False,False,89 markets > 25,,,,False,False,False,False
+top_f68a281980,0xf68a281980f8c13828e84e147e3822381d6e5b1b,,,17018,3206927.1054,True,False,False,17018 markets > 10,False,False,17018 markets > 25,,,,False,False,False,False
+top_f74bca2cbf,0xf74bca2cbf9b74dcac09b320708ad43f2e6595cb,,,217,7785.350699999995,False,False,False,"pnl 7,785 <= 30k; 217 markets > 10",False,False,"pnl 7,785 <= 30k; 217 markets > 25",,,384.0,False,False,False,True
+top_f7a19aad8b,0xf7a19aad8bd78c2e5e50a0729f6342775a909dce,,,35,327499.386,True,False,False,35 markets > 10,False,False,35 markets > 25,,,,False,False,False,False
+top_f8540da255,0xf8540da25501147d32ebc77ea20675f27690c850,,,9,7530.170099999999,False,True,False,"pnl 7,530 <= 30k",True,False,"pnl 7,530 <= 30k",,,,False,False,False,False
+top_f89e9be3d7,0xf89e9be3d7d1d4c117442c52d68de21f97d5ad9b,,,11,7105.299,False,False,False,"pnl 7,105 <= 30k; 11 markets > 10",True,False,"pnl 7,105 <= 30k",,,,False,False,False,False
+top_fa151a7875,0xfa151a787528b0560cdf4fbe7baf934804403963,,,21,21107.4932,False,False,False,"pnl 21,107 <= 30k; 21 markets > 10",True,False,"pnl 21,107 <= 30k",,,,False,False,False,False
+top_fb3a9c920e,0xfb3a9c920ea3b79849cc047082ae56223da8deaa,,,168,-1807.997999999996,False,False,False,"pnl -1,808 <= 30k; 168 markets > 10",False,False,"pnl -1,808 <= 30k; 168 markets > 25",,,,False,False,False,False
+top_fb71070e7b,0xfb71070e7b8e007fb9dfa70275d67c07d2aea44a,,,3,5336.5613,False,True,False,"pnl 5,337 <= 30k",True,False,"pnl 5,337 <= 30k",,,,False,False,False,False
+top_fc6077d41b,0xfc6077d41b5e7148e184f65f3a74f5e4d095ffac,,,49,9351.166199999998,False,False,False,"pnl 9,351 <= 30k; 49 markets > 10",False,False,"pnl 9,351 <= 30k; 49 markets > 25",,,2968.0,False,False,False,False
+top_ffdea9cb01,0xffdea9cb01653a259f0e18fae8819524b789c665,,,32,-47089.8772,False,False,False,"pnl -47,090 <= 30k; 32 markets > 10",False,False,"pnl -47,090 <= 30k; 32 markets > 25",,,,False,False,False,False

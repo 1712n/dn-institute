@@ -1,0 +1,101 @@
+event_id,event_title,event_end,closed_time,in_by,in_window,reason
+65347,MegaETH public sale total commitments?,2026-01-01T05:00:00Z,2025-10-30T15:35:49Z,end,False,closed before the window opened
+42599,Who will win the USDH ticker?,2026-01-01T04:00:00Z,2025-09-14T20:24:58Z,end,False,closed before the window opened
+36308,Claude 5 released by…?,2026-04-30T00:00:00Z,2026-06-09T19:09:24Z,end,False,closed after the window ended
+43020,Meteora FDV above ___ one day after launch?,2026-01-01T05:00:00Z,2025-10-25T02:14:40Z,end,False,closed before the window opened
+314315,Claude Mythos released by…?,2026-04-30T00:00:00Z,2026-06-09T19:09:30Z,end,False,closed after the window ended
+22499,How much will iPhone 17 cost?,2026-02-28T12:00:00Z,2025-09-13T12:04:57Z,end,False,closed before the window opened
+19071,New Pope in 2025?,2025-12-31T12:00:00Z,2025-05-08T21:20:21Z,end,False,closed before the window opened
+61056,SpaceX Starship Flight Test 12,2026-01-31T00:00:00Z,2026-05-23T02:27:49Z,end,False,closed after the window ended
+27235,# of views of next MrBeast video on day 1?,2025-12-31T00:00:00Z,2025-06-22T19:19:33Z,end,False,closed before the window opened
+16088,Circle IPO in 2025?,2025-12-31T12:00:00Z,2025-06-05T18:51:04Z,end,False,closed before the window opened
+16147,Taylor Swift and Travis Kelce engaged in 2025?,2025-12-31T12:00:00Z,2025-08-26T19:38:33Z,end,False,closed before the window opened
+16149,Solana ETF approved in 2025?,2025-12-31T12:00:00Z,2025-07-02T15:36:09Z,end,False,closed before the window opened
+16150,Ripple ETF approved in 2025?,2025-12-31T12:00:00Z,2025-09-18T18:11:04Z,end,False,closed before the window opened
+16165,Doge ETF approved in 2025?,2025-12-31T12:00:00Z,2025-09-18T17:40:04Z,end,False,closed before the window opened
+16239,Litecoin ETF approved in 2025?,2025-12-31T12:00:00Z,2025-10-28T15:43:05Z,end,False,closed before the window opened
+16492,Magnificent 7 shrinks below 30% of S&P 500 in 2025?,2025-12-31T12:00:00Z,2025-04-01T14:07:55Z,end,False,closed before the window opened
+18207,OpenAI becomes a for-profit in 2025?,2025-12-31T12:00:00Z,2025-10-28T19:24:37Z,end,False,closed before the window opened
+18984,Will OpenAI release an open source model in 2025?,2025-12-31T12:00:00Z,2025-08-05T21:55:19Z,end,False,closed before the window opened
+19052,Megaquake in 2025?,2025-12-31T12:00:00Z,2025-07-30T06:21:18Z,end,False,closed before the window opened
+20528,Next coin on Coinbase?,2025-12-31T12:00:00Z,2025-03-11T19:47:46Z,end,False,closed before the window opened
+20802,Ethereum all time high before 2026?,2025-12-31T12:00:00Z,2025-08-22T23:07:40Z,end,False,closed before the window opened
+20805,SpaceX Starship Flight Test 9,2025-12-31T12:00:00Z,2025-05-28T03:09:09Z,end,False,closed before the window opened
+20869,Next coin on Robinhood?,2025-12-31T12:00:00Z,2025-05-23T04:58:52Z,end,False,closed before the window opened
+20953,Karen Read guilty in officer's death?,2025-12-31T12:00:00Z,2025-06-19T06:51:46Z,end,False,closed before the window opened
+21363,# of views of next MrBeast video?,2025-12-31T12:00:00Z,2025-03-23T19:40:06Z,end,False,closed before the window opened
+21578,# of views of next MrBeast video on day 1?,2025-12-31T12:00:00Z,2025-04-13T20:18:39Z,end,False,closed before the window opened
+22864,OpenAI social app in 2025?,2025-12-31T12:00:00Z,2025-09-30T20:00:15Z,end,False,closed before the window opened
+22914,# of views of next MrBeast video on day 1?,2025-12-31T12:00:00Z,2025-04-27T21:09:50Z,end,False,closed before the window opened
+23094,# of views of next PewDiePie video on day 1?,2025-12-31T12:00:00Z,2025-04-28T01:50:05Z,end,False,closed before the window opened
+23095,# of views of next Dream video on day 1?,2025-12-31T12:00:00Z,2025-05-04T19:19:31Z,end,False,closed before the window opened
+23181,Will the next Pope be Black?,2025-12-31T12:00:00Z,2025-05-08T21:44:19Z,end,False,closed before the window opened
+23187,Will the next Pope be a manlet?,2025-12-31T12:00:00Z,2025-05-10T13:00:31Z,end,False,closed before the window opened
+23202,What country will next Pope be from?,2025-12-31T12:00:00Z,2025-05-08T23:11:34Z,end,False,closed before the window opened
+23204,What will be the next Pope's papal name?,2025-12-31T12:00:00Z,2025-05-08T23:11:40Z,end,False,closed before the window opened
+23205,# of rounds to elect next Pope?,2025-12-31T12:00:00Z,2025-05-09T02:51:50Z,end,False,closed before the window opened
+23239,Next coin on Coinbase?,2025-12-31T12:00:00Z,2025-04-24T00:28:59Z,end,False,closed before the window opened
+23617,# of views of next MrBeast video on day 1?,2025-12-31T12:00:00Z,2025-05-11T20:53:40Z,end,False,closed before the window opened
+23834,Diddy found guilty of sex trafficking?,2025-12-31T12:00:00Z,2025-07-02T16:54:01Z,end,False,closed before the window opened
+23835,Diddy guilty of all charges?,2025-12-31T12:00:00Z,2025-07-02T17:32:39Z,end,False,closed before the window opened
+24382,Diddy prison time?,2025-12-31T12:00:00Z,2025-10-04T00:15:59Z,end,False,closed before the window opened
+24383,Harvey Weinstein prison time?,2025-12-31T12:00:00Z,2026-08-01T07:21:41Z,end,False,closed after the window ended
+24384,Karen Read prison time?,2025-12-31T12:00:00Z,2025-06-19T07:56:57Z,end,False,closed before the window opened
+25119,# of views of next MrBeast video on day 1?,2025-12-31T12:00:00Z,2025-05-25T21:12:12Z,end,False,closed before the window opened
+25592,# of views of next MrBeast video on day 1?,2026-01-01T00:00:00Z,2025-06-08T19:12:51Z,end,False,closed before the window opened
+25811,Will Tesla launch a driverless Robotaxi service in 2025?,2025-12-31T00:00:00Z,2025-09-11T00:29:19Z,end,False,closed before the window opened
+25813,Grok 4 released by...?,2025-12-31T00:00:00Z,2025-07-10T07:06:45Z,end,False,closed before the window opened
+26699,Plasma market cap (FDV) one day after launch?,2026-01-01T00:00:00Z,2025-09-26T16:45:41Z,end,False,closed before the window opened
+30631,WLFI market cap (FDV) above ___ one day after launch?,2025-12-31T00:00:00Z,2025-09-05T00:30:14Z,end,False,closed before the window opened
+30789,# of views of next MrBeast video on day 1?,2025-12-31T00:00:00Z,2025-07-20T19:12:03Z,end,False,closed before the window opened
+31735,OpenAI browser in 2025?,2025-12-31T00:00:00Z,2025-10-21T19:34:53Z,end,False,closed before the window opened
+32428,Vogue next editor-in-chief? ,2025-12-31T00:00:00Z,2025-09-02T22:20:42Z,end,False,closed before the window opened
+32563,Hyperliquid daily fees above $8M in 2025?,2025-12-31T00:00:00Z,2025-10-18T02:38:56Z,end,False,closed before the window opened
+32730,WLFI market cap (FDV) one day after launch?,2025-12-31T00:00:00Z,2025-09-02T19:16:36Z,end,False,closed before the window opened
+32924,Will Hyperliquid launch stocks perps in 2025?,2026-01-01T04:00:00Z,2025-10-29T17:17:49Z,end,False,closed before the window opened
+34036,# of views of next MrBeast video on day 1?,2025-12-31T00:00:00Z,2025-08-02T19:13:20Z,end,False,closed before the window opened
+34896,Will Taylor Swift release an album by December 31?,2025-12-31T03:00:00Z,2025-10-03T06:15:30Z,end,False,closed before the window opened
+35724,# of views of next MrBeast video on day 1?,2025-12-31T00:00:00Z,2025-08-17T22:16:12Z,end,False,closed before the window opened
+37131,"Taylor Swift's ""The Life of a Showgirl"" debuts at #1?",2025-12-31T00:00:00Z,2025-10-14T15:22:45Z,end,False,closed before the window opened
+38318,# of views of next MrBeast video on day 1?,2025-12-31T00:00:00Z,2025-08-31T19:14:48Z,end,False,closed before the window opened
+39839,Taylor Swift x Travis Kelce get married by...?,2025-12-31T00:00:00Z,2026-07-04T03:42:22Z,end,False,closed after the window ended
+39868,# of views of next MrBeast video on week 1?,2025-12-31T00:00:00Z,2025-09-06T19:29:42Z,end,False,closed before the window opened
+39886,SpaceX Starship Flight Test 11,2026-02-28T00:00:00Z,2025-10-14T02:37:37Z,end,False,closed before the window opened
+40298,Will Meteora launch a token in 2025?,2026-01-01T04:00:00Z,2025-10-23T22:02:09Z,end,False,closed before the window opened
+41135,# of views of next MrBeast video on day 1?,2025-12-31T00:00:00Z,2025-09-14T19:37:42Z,end,False,closed before the window opened
+41638,Linea FDV above ___ one day after launch?,2025-12-31T00:00:00Z,2025-09-11T18:26:07Z,end,False,closed before the window opened
+42238,Will Apple's iPhone 17 Pro cost more than $1000 when it launches?,2026-02-28T22:00:00Z,2025-09-13T12:23:43Z,end,False,closed before the window opened
+42948,# of views of next MrBeast video on week 1?,2025-12-31T00:00:00Z,2025-09-20T20:19:42Z,end,False,closed before the window opened
+45014,# of views of next MrBeast video on day 1?,2025-12-31T00:00:00Z,2025-09-28T19:29:57Z,end,False,closed before the window opened
+48110,# of views of next MrBeast video on week 1?,2025-12-31T00:00:00Z,2025-10-04T19:41:46Z,end,False,closed before the window opened
+48126,# of views of next Stokes Twins video on day 1?,2025-12-31T00:00:00Z,2025-10-09T23:21:47Z,end,False,closed before the window opened
+49319,# of views of next Marques Brownlee video on week 1?,2026-01-31T00:00:00Z,2025-10-15T20:11:07Z,end,False,closed before the window opened
+49320,# of views of next Sidemen video on week 1?,2025-12-31T00:00:00Z,2025-10-05T21:07:49Z,end,False,closed before the window opened
+52030,# of views of next MrBeast video on day 1?,2025-12-31T00:00:00Z,2025-10-05T19:48:01Z,end,False,closed before the window opened
+52153,Grokipedia released by...?,2025-12-31T00:00:00Z,2025-10-31T00:34:35Z,end,False,closed before the window opened
+55114,# of views of next Sidemen video on week 1?,2026-01-31T00:00:00Z,2025-10-19T21:14:33Z,end,False,closed before the window opened
+55142,# of views of next PewDiePie video on week 1?,2026-01-31T00:00:00Z,2025-10-18T20:14:56Z,end,False,closed before the window opened
+55974,# of views of next MrBeast video on day 1?,2026-01-31T00:00:00Z,2025-10-12T19:13:29Z,end,False,closed before the window opened
+55975,# of views of next MrBeast video on week 1?,2026-01-31T00:00:00Z,2025-10-18T19:19:34Z,end,False,closed before the window opened
+59267,Over $100M committed to the Avici Raise on MetaDAO?,2026-01-01T05:00:00Z,2025-10-18T18:36:58Z,end,False,closed before the window opened
+60505,# of views of next MrBeast video on day 1?,2026-01-31T00:00:00Z,2025-10-26T19:19:21Z,end,False,closed before the window opened
+61915,Over $30M committed to the Loyal raise on MetaDAO?,2026-01-01T05:00:00Z,2025-10-22T22:57:10Z,end,False,closed before the window opened
+62427,Over $10M committed to the ZKLSOL raise on MetaDAO?,2026-01-01T05:00:00Z,2025-10-24T17:53:28Z,end,False,closed before the window opened
+63123,How many Taylor Swift songs in Billboard Top 10 for the week of Nov 1st?,2025-11-01T00:00:00Z,2025-10-27T22:50:03Z,end,False,closed before the window opened
+63791,Over $20M committed to the Paystream raise on MetaDAO?,2026-01-01T05:00:00Z,2025-10-27T20:14:35Z,end,False,closed before the window opened
+65675,"Over 150,000 bidders in the MegaETH public sale?",2026-01-01T05:00:00Z,2025-10-31T06:21:09Z,end,False,closed before the window opened
+66156,Most popular boy name 2025,2025-12-31T00:00:00Z,2026-05-08T17:15:39Z,end,False,closed after the window ended
+66157,Most popular girl name 2025,2025-12-31T00:00:00Z,2026-05-08T17:18:29Z,end,False,closed after the window ended
+66164,Will another Louvre heist robber be arrested by...?,2025-12-31T00:00:00Z,2025-10-30T12:04:51Z,end,False,closed before the window opened
+191692,Google Gemini score on Humanity’s Last Exam by June 30?,2026-03-31T00:00:00Z,2026-07-01T06:09:26Z,end,False,closed after the window ended
+211946,Will Drake release Iceman by...?,2026-04-30T00:00:00Z,2026-05-15T07:00:16Z,end,False,closed after the window ended
+213256,Highest Domestically Grossing March Film on April 30?,2026-04-30T00:00:00Z,2026-05-02T08:12:46Z,end,False,closed after the window ended
+215688,"""How to Make a Killing"" Rotten Tomatoes score?",2026-02-23T00:00:00Z,2026-06-12T08:49:10Z,end,False,closed after the window ended
+235620,Who will get engaged in Love is Blind: Sweden: Season 3?,2026-03-26T00:00:00Z,2026-05-16T07:25:01Z,end,False,closed after the window ended
+245956,Will MrBeast hit ___ Million subscribers by April 30?,2026-04-30T00:00:00Z,2026-05-01T06:54:48Z,end,False,closed after the window ended
+248501,Which artists will have #1 hits in April?,2026-04-30T00:00:00Z,2026-05-01T19:44:36Z,end,False,closed after the window ended
+277762,Will Rolex prices hit __ by April 30?,2026-04-30T00:00:00Z,2026-05-04T03:01:34Z,end,False,closed after the window ended
+301379,Measles cases in U.S. by April 30?,2026-04-30T00:00:00Z,2026-05-01T07:03:46Z,end,False,closed after the window ended
+303513,AWS service disrupted by April 30?,2026-04-30T00:00:00Z,2026-05-05T00:31:14Z,end,False,closed after the window ended
+326322,Elon Musk Net Worth on April 30?,2026-04-30T00:00:00Z,2026-05-01T07:27:40Z,end,False,closed after the window ended
+326659,50m views on a MrBeast video in the first day by April 30?,2026-04-30T00:00:00Z,2026-05-01T07:27:54Z,end,False,closed after the window ended

@@ -1,0 +1,323 @@
+key,value
+case.axiom.clip.best_rank,5
+case.axiom.clip.event_books,213
+case.axiom.clip.event_rank,1
+case.axiom.clip.rank,5
+case.axiom.clip.tied_books,1
+case.axiom.end.best_rank,5
+case.axiom.end.event_books,212
+case.axiom.end.event_rank,1
+case.axiom.end.rank,5
+case.axiom.end.tied_books,1
+case.axiom.peak.best_rank,5
+case.axiom.peak.event_books,260
+case.axiom.peak.event_rank,1
+case.axiom.peak.rank,5
+case.axiom.peak.tied_books,1
+case.beast.clip.best_rank,749
+case.beast.clip.event_books,18
+case.beast.clip.event_rank,4
+case.beast.clip.rank,749
+case.beast.clip.tied_books,1
+case.beast.end.best_rank,830
+case.beast.end.event_books,18
+case.beast.end.event_rank,4
+case.beast.end.rank,830
+case.beast.end.tied_books,1
+case.beast.peak.best_rank,"1,741"
+case.beast.peak.event_books,24
+case.beast.peak.event_rank,6
+case.beast.peak.rank,"1,741"
+case.beast.peak.tied_books,1
+case.google.clip.best_rank,1
+case.google.clip.event_books,175
+case.google.clip.event_rank,1
+case.google.clip.rank,1
+case.google.clip.tied_books,1
+case.google.end.best_rank,12
+case.google.end.event_books,183
+case.google.end.event_rank,12
+case.google.end.rank,95
+case.google.end.tied_books,1
+case.google.peak.best_rank,18
+case.google.peak.event_books,272
+case.google.peak.event_rank,20
+case.google.peak.rank,180
+case.google.peak.tied_books,1
+case.halftime.clip.best_rank,"3,740"
+case.halftime.clip.event_books,117
+case.halftime.clip.event_rank,71
+case.halftime.clip.rank,"3,740"
+case.halftime.clip.tied_books,"1,132"
+case.halftime.end.best_rank,"3,865"
+case.halftime.end.event_books,118
+case.halftime.end.event_rank,70
+case.halftime.end.rank,"3,865"
+case.halftime.end.tied_books,"1,324"
+case.halftime.peak.best_rank,"6,375"
+case.halftime.peak.event_books,173
+case.halftime.peak.event_rank,118
+case.halftime.peak.rank,"6,375"
+case.halftime.peak.tied_books,"1,554"
+case.p2p.clip.best_rank,not ranked
+case.p2p.clip.rank,not ranked
+case.p2p.end.best_rank,not ranked
+case.p2p.end.rank,not ranked
+case.p2p.peak.best_rank,not ranked
+case.p2p.peak.rank,not ranked
+clip.all.covered,"3,603"
+clip.all.expected,3151.5
+clip.books_all,"1,042,608"
+clip.excluded.below_cost_floor,"1,030,283"
+clip.excluded.market_maker,"12,314"
+clip.excluded.placebo_event,"620,103"
+clip.excluded.price_index_inconsistent,"16,082"
+clip.excluded.riskless,"19,498"
+clip.market_makers_tagged,869
+clip.ranked_books,"4,601"
+clip.ranked_wallets,"2,026"
+clip.score_zero.books,"1,132"
+clip.score_zero.first_rank,"3,470"
+clip.top100.covered,22
+clip.top100.expected,21.5
+clip.top100.p_at_least,0.50
+clip.top100.wallets,93
+clip.top20.covered,4
+clip.top20.expected,3.3
+clip.top20.p_at_least,0.42
+clip.top20.wallets,20
+clip.top500.covered,144
+clip.top500.expected,186.1
+clip.top500.p_at_least,1.00
+clip.top500.wallets,407
+end.all.covered,"3,714"
+end.all.expected,3271.1
+end.books_all,"1,157,937"
+end.excluded.below_cost_floor,"1,144,893"
+end.excluded.market_maker,"14,156"
+end.excluded.placebo_event,"656,286"
+end.excluded.price_index_inconsistent,"19,734"
+end.excluded.riskless,"21,132"
+end.market_makers_tagged,988
+end.ranked_books,"4,875"
+end.ranked_wallets,"2,209"
+end.score_zero.books,"1,324"
+end.score_zero.first_rank,"3,552"
+end.top100.covered,21
+end.top100.expected,22.0
+end.top100.p_at_least,0.64
+end.top100.wallets,93
+end.top20.covered,5
+end.top20.expected,3.6
+end.top20.p_at_least,0.27
+end.top20.wallets,20
+end.top500.covered,123
+end.top500.expected,175.3
+end.top500.p_at_least,1.00
+end.top500.wallets,422
+events.control,416
+events.in_window,840
+events.out_of_scope,22
+events.searched,402
+events.swept,940
+events.window_excluded,100
+events.window_excluded.after,19
+events.window_excluded.before,81
+heuristics.count,22
+markets.in_window,"10,759"
+peak.all.covered,"5,907"
+peak.all.expected,5334.2
+peak.books_all,"1,783,508"
+peak.excluded.below_cost_floor,"1,764,037"
+peak.excluded.market_maker,"18,824"
+peak.excluded.placebo_event,"990,150"
+peak.excluded.price_index_inconsistent,"31,314"
+peak.excluded.riskless,"24,204"
+peak.market_makers_tagged,"1,859"
+peak.ranked_books,"7,564"
+peak.ranked_wallets,"3,646"
+peak.score_zero.books,"1,554"
+peak.score_zero.first_rank,"6,011"
+peak.top100.covered,20
+peak.top100.expected,21.7
+peak.top100.p_at_least,0.71
+peak.top100.wallets,98
+peak.top20.covered,6
+peak.top20.expected,3.8
+peak.top20.p_at_least,0.15
+peak.top20.wallets,20
+peak.top500.covered,131
+peak.top500.expected,144.1
+peak.top500.p_at_least,0.92
+peak.top500.wallets,447
+placebo.end.top100.expected,51.1
+placebo.end.top100.observed,56
+placebo.end.top1000.expected,511.0
+placebo.end.top1000.observed,499
+placebo.end.top20.expected,10.2
+placebo.end.top20.observed,10
+placebo.end.top500.expected,255.5
+placebo.end.top500.observed,251
+placebo.peak.top100.expected,53.0
+placebo.peak.top100.observed,53
+placebo.peak.top1000.expected,529.5
+placebo.peak.top1000.observed,537
+placebo.peak.top20.expected,10.6
+placebo.peak.top20.observed,10
+placebo.peak.top500.expected,264.8
+placebo.peak.top500.observed,263
+sens.base.case.axiom,High #6
+sens.base.case.beast,Explained #371
+sens.base.case.google,High #1
+sens.base.case.halftime,Low #835
+sens.base.case.p2p,Explained #37
+sens.base.case.sweeper,Explained #246
+sens.base.explained,"2,514"
+sens.base.high,7
+sens.base.low,"7,779"
+sens.base.medium,100
+sens.early_buying_counted_gross_as_first_built.case.axiom,High #8
+sens.early_buying_counted_gross_as_first_built.case.beast,Explained #726
+sens.early_buying_counted_gross_as_first_built.case.google,High #1
+sens.early_buying_counted_gross_as_first_built.case.halftime,Low #2585
+sens.early_buying_counted_gross_as_first_built.case.p2p,Explained #70
+sens.early_buying_counted_gross_as_first_built.case.sweeper,Explained #452
+sens.early_buying_counted_gross_as_first_built.explained,"2,552"
+sens.early_buying_counted_gross_as_first_built.high,12
+sens.early_buying_counted_gross_as_first_built.low,"7,682"
+sens.early_buying_counted_gross_as_first_built.medium,154
+sens.high_lead_6_h.case.axiom,High #6
+sens.high_lead_6_h.case.beast,Explained #371
+sens.high_lead_6_h.case.google,High #1
+sens.high_lead_6_h.case.halftime,Low #835
+sens.high_lead_6_h.case.p2p,Explained #37
+sens.high_lead_6_h.case.sweeper,Explained #246
+sens.high_lead_6_h.explained,"2,514"
+sens.high_lead_6_h.high,8
+sens.high_lead_6_h.low,"7,779"
+sens.high_lead_6_h.medium,99
+sens.high_pre_share_0_8.case.axiom,High #7
+sens.high_pre_share_0_8.case.beast,Explained #371
+sens.high_pre_share_0_8.case.google,High #1
+sens.high_pre_share_0_8.case.halftime,Low #835
+sens.high_pre_share_0_8.case.p2p,Explained #37
+sens.high_pre_share_0_8.case.sweeper,Explained #246
+sens.high_pre_share_0_8.explained,"2,514"
+sens.high_pre_share_0_8.high,8
+sens.high_pre_share_0_8.low,"7,779"
+sens.high_pre_share_0_8.medium,99
+sens.high_stake_10k.case.axiom,High #8
+sens.high_stake_10k.case.beast,Explained #371
+sens.high_stake_10k.case.google,High #1
+sens.high_stake_10k.case.halftime,Low #835
+sens.high_stake_10k.case.p2p,Explained #37
+sens.high_stake_10k.case.sweeper,Explained #246
+sens.high_stake_10k.explained,"2,514"
+sens.high_stake_10k.high,21
+sens.high_stake_10k.low,"7,779"
+sens.high_stake_10k.medium,86
+sens.high_stake_50k.case.axiom,High #4
+sens.high_stake_50k.case.beast,Explained #371
+sens.high_stake_50k.case.google,High #1
+sens.high_stake_50k.case.halftime,Low #835
+sens.high_stake_50k.case.p2p,Explained #37
+sens.high_stake_50k.case.sweeper,Explained #246
+sens.high_stake_50k.explained,"2,514"
+sens.high_stake_50k.high,4
+sens.high_stake_50k.low,"7,779"
+sens.high_stake_50k.medium,103
+sens.lp_by_market_maker_tag_only_added_after_first_ru.case.axiom,High #9
+sens.lp_by_market_maker_tag_only_added_after_first_ru.case.beast,Explained #371
+sens.lp_by_market_maker_tag_only_added_after_first_ru.case.google,High #1
+sens.lp_by_market_maker_tag_only_added_after_first_ru.case.halftime,Low #734
+sens.lp_by_market_maker_tag_only_added_after_first_ru.case.p2p,Explained #37
+sens.lp_by_market_maker_tag_only_added_after_first_ru.case.sweeper,Explained #246
+sens.lp_by_market_maker_tag_only_added_after_first_ru.explained,"2,514"
+sens.lp_by_market_maker_tag_only_added_after_first_ru.high,12
+sens.lp_by_market_maker_tag_only_added_after_first_ru.low,"7,676"
+sens.lp_by_market_maker_tag_only_added_after_first_ru.medium,198
+sens.no_upside_gate_as_pre_registered.case.axiom,High #17
+sens.no_upside_gate_as_pre_registered.case.beast,Explained #371
+sens.no_upside_gate_as_pre_registered.case.google,High #1
+sens.no_upside_gate_as_pre_registered.case.halftime,Low #647
+sens.no_upside_gate_as_pre_registered.case.p2p,Explained #37
+sens.no_upside_gate_as_pre_registered.case.sweeper,Explained #246
+sens.no_upside_gate_as_pre_registered.explained,"2,514"
+sens.no_upside_gate_as_pre_registered.high,45
+sens.no_upside_gate_as_pre_registered.low,"7,591"
+sens.no_upside_gate_as_pre_registered.medium,250
+sens.own_trades_left_out_of_the_clock_added_after_fir.case.axiom,High #6
+sens.own_trades_left_out_of_the_clock_added_after_fir.case.beast,Explained #378
+sens.own_trades_left_out_of_the_clock_added_after_fir.case.google,High #1
+sens.own_trades_left_out_of_the_clock_added_after_fir.case.halftime,Low #839
+sens.own_trades_left_out_of_the_clock_added_after_fir.case.p2p,Explained #38
+sens.own_trades_left_out_of_the_clock_added_after_fir.case.sweeper,Explained #253
+sens.own_trades_left_out_of_the_clock_added_after_fir.explained,"2,515"
+sens.own_trades_left_out_of_the_clock_added_after_fir.high,7
+sens.own_trades_left_out_of_the_clock_added_after_fir.low,"7,778"
+sens.own_trades_left_out_of_the_clock_added_after_fir.medium,100
+sens.p2p_sale_event_as_team_decided.case.axiom,High #6
+sens.p2p_sale_event_as_team_decided.case.beast,Explained #359
+sens.p2p_sale_event_as_team_decided.case.google,High #1
+sens.p2p_sale_event_as_team_decided.case.halftime,Low #842
+sens.p2p_sale_event_as_team_decided.case.p2p,Medium #55
+sens.p2p_sale_event_as_team_decided.case.sweeper,Explained #237
+sens.p2p_sale_event_as_team_decided.explained,"2,464"
+sens.p2p_sale_event_as_team_decided.high,7
+sens.p2p_sale_event_as_team_decided.low,"7,828"
+sens.p2p_sale_event_as_team_decided.medium,101
+sens.peak_win_peak_position_at_the_outcome_as_first_b.case.axiom,High #6
+sens.peak_win_peak_position_at_the_outcome_as_first_b.case.beast,Explained #371
+sens.peak_win_peak_position_at_the_outcome_as_first_b.case.google,High #1
+sens.peak_win_peak_position_at_the_outcome_as_first_b.case.halftime,Low #835
+sens.peak_win_peak_position_at_the_outcome_as_first_b.case.p2p,Explained #37
+sens.peak_win_peak_position_at_the_outcome_as_first_b.case.sweeper,Explained #246
+sens.peak_win_peak_position_at_the_outcome_as_first_b.explained,"2,514"
+sens.peak_win_peak_position_at_the_outcome_as_first_b.high,7
+sens.peak_win_peak_position_at_the_outcome_as_first_b.low,"7,779"
+sens.peak_win_peak_position_at_the_outcome_as_first_b.medium,100
+sens.rebate_test_every_candidate_checked_any_date_as_.case.axiom,High #5
+sens.rebate_test_every_candidate_checked_any_date_as_.case.beast,Explained #371
+sens.rebate_test_every_candidate_checked_any_date_as_.case.google,High #1
+sens.rebate_test_every_candidate_checked_any_date_as_.case.halftime,Low #860
+sens.rebate_test_every_candidate_checked_any_date_as_.case.p2p,Explained #37
+sens.rebate_test_every_candidate_checked_any_date_as_.case.sweeper,Explained #246
+sens.rebate_test_every_candidate_checked_any_date_as_.explained,"2,514"
+sens.rebate_test_every_candidate_checked_any_date_as_.high,6
+sens.rebate_test_every_candidate_checked_any_date_as_.low,"7,806"
+sens.rebate_test_every_candidate_checked_any_date_as_.medium,74
+sens.rebate_test_on_profiled_wallets_only_as_first_ru.case.axiom,High #5
+sens.rebate_test_on_profiled_wallets_only_as_first_ru.case.beast,Explained #371
+sens.rebate_test_on_profiled_wallets_only_as_first_ru.case.google,High #1
+sens.rebate_test_on_profiled_wallets_only_as_first_ru.case.halftime,Low #777
+sens.rebate_test_on_profiled_wallets_only_as_first_ru.case.p2p,Explained #37
+sens.rebate_test_on_profiled_wallets_only_as_first_ru.case.sweeper,Explained #246
+sens.rebate_test_on_profiled_wallets_only_as_first_ru.explained,"2,514"
+sens.rebate_test_on_profiled_wallets_only_as_first_ru.high,7
+sens.rebate_test_on_profiled_wallets_only_as_first_ru.low,"7,719"
+sens.rebate_test_on_profiled_wallets_only_as_first_ru.medium,160
+sens.rules_as_pre_registered_all_three_amendments_rev.case.axiom,High #13
+sens.rules_as_pre_registered_all_three_amendments_rev.case.beast,Explained #726
+sens.rules_as_pre_registered_all_three_amendments_rev.case.google,High #1
+sens.rules_as_pre_registered_all_three_amendments_rev.case.halftime,Low #2427
+sens.rules_as_pre_registered_all_three_amendments_rev.case.p2p,Explained #70
+sens.rules_as_pre_registered_all_three_amendments_rev.case.sweeper,Explained #452
+sens.rules_as_pre_registered_all_three_amendments_rev.explained,"2,552"
+sens.rules_as_pre_registered_all_three_amendments_rev.high,50
+sens.rules_as_pre_registered_all_three_amendments_rev.low,"7,526"
+sens.rules_as_pre_registered_all_three_amendments_rev.medium,272
+tapes.fills,"17,777,467"
+tapes.maker_share,61%
+tapes.markets,"10,752"
+tapes.taker_fills,"6,954,357"
+tiers.case.axiom,High #6
+tiers.case.beast,Explained #371
+tiers.case.google,High #1
+tiers.case.halftime,Low #835
+tiers.case.p2p,Explained #37
+tiers.case.sweeper,Explained #246
+tiers.explained,"2,514"
+tiers.high,7
+tiers.low,"7,779"
+tiers.medium,100
+tiers.wallets,"10,400"

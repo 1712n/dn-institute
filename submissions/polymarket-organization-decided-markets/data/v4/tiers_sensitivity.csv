@@ -1,0 +1,15 @@
+variant,High,Medium,Low,Explained,google (design case),axiom (held out),p2p team (held out),beast games (held out),halftime (held out),google 03:04 sweeper (negative)
+base,7,100,7779,2514,High #1,High #6,Explained #37,Explained #371,Low #835,Explained #246
+High stake $10k,21,86,7779,2514,High #1,High #8,Explained #37,Explained #371,Low #835,Explained #246
+High stake $50k,4,103,7779,2514,High #1,High #4,Explained #37,Explained #371,Low #835,Explained #246
+High pre_share 0.8,8,99,7779,2514,High #1,High #7,Explained #37,Explained #371,Low #835,Explained #246
+High lead 6 h,8,99,7779,2514,High #1,High #6,Explained #37,Explained #371,Low #835,Explained #246
+LP by market-maker tag only (added after first run),12,198,7676,2514,High #1,High #9,Explained #37,Explained #371,Low #734,Explained #246
+early buying counted gross (as first built),12,154,7682,2552,High #1,High #8,Explained #70,Explained #726,Low #2585,Explained #452
+own trades left out of the clock (added after first run),7,100,7778,2515,High #1,High #6,Explained #38,Explained #378,Low #839,Explained #253
+peak win = peak position at the outcome (as first built),7,100,7779,2514,High #1,High #6,Explained #37,Explained #371,Low #835,Explained #246
+"rebate test, every candidate checked, any date (as written)",6,74,7806,2514,High #1,High #5,Explained #37,Explained #371,Low #860,Explained #246
+rebate test on profiled wallets only (as first run),7,160,7719,2514,High #1,High #5,Explained #37,Explained #371,Low #777,Explained #246
+no upside gate (as pre-registered),45,250,7591,2514,High #1,High #17,Explained #37,Explained #371,Low #647,Explained #246
+P2P sale event as team-decided,7,101,7828,2464,High #1,High #6,Medium #55,Explained #359,Low #842,Explained #237
+rules as pre-registered (all three amendments reverted),50,272,7526,2552,High #1,High #13,Explained #70,Explained #726,Low #2427,Explained #452

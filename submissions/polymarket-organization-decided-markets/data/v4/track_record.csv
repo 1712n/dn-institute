@@ -1,0 +1,493 @@
+proxy_wallet,books,wins,expected_wins,p_value,cost_usd,realized_pnl_usd,mean_p_breakeven,deciders,won_events
+0x53a4f5be7d64abd9c49835374b5686cb86454447,9,8,4.441,0.0078117458688226424,23417.0,10773.0,0.493,Studios (box office); TIME,"""The Spongebob Movie: Search for SquarePants"" Open; ""David"" Opening Weekend Box Office; ""Anaconda"" Opening Weekend Box Office; ""Greenland 2: Migration"" Opening Weekend Box Offic; ""The Strangers - Chapter 3"" Opening Weekend Box Of; ""GOAT"" Second Weekend Box Office; ""Five Nights at Freddy's 2"" Opening Weekend Box Of; ""Jujutsu Kaisen: Execution"" Opening Weekend Box Of"
+0xb10047d6a254b2ebb306d7a7d13bf59171ab6461,6,6,3.87,0.011639748694001074,22635.0,8094.0,0.645,Artists and labels; Google; MrBeast; OpenAI; TV production; Tesla,What day will OpenAI next release a new frontier m; Will MrBeast's million-dollar puzzle be solved by.; Which artists will release new albums in 2025?; Tesla launches unsupervised full self driving (FSD; Dancing with the Stars Season 34: Winner; Top 5 Most Searched People on Google 2025
+0x6c7d9ce7d08fbe1bf872fa825916802866a8d6eb,5,5,2.875,0.035016141580958844,13566.0,4687.0,0.575,Academy; Award body; Google; Netflix,What will be the top global Netflix show this week; What will be the top US Netflix movie this week?; The Actor Awards Winner: Best Actor - Film; Oscars 2026: Best Supporting Actor Winner; #1 Searched Song on Google this year?
+0x7744bfd749a70020d16a1fcbac1d064761c9999e,4,3,1.127,0.038327479313309785,12447.0,17038.0,0.282,Google; Podcast / show (what is said or released); Tesla,Tesla launches unsupervised full self driving (FSD; #1 Searched Song on Google this year?; What will Sam Altman say on The Tonight Show on De
+0x497bb3cbc70207d2dd9f841d2352b6914b9baba5,5,5,2.763,0.04790353388625896,17314.0,8567.0,0.553,Statistics agency release; Studios (box office); US BLS (CPI release),"""Avatar: Fire and Ash"" 3rd Weekend Box Office; September Unemployment Rate; How many jobs added in September?; October Inflation - Annual; ""Wicked: For Good"" Opening Weekend Box Office"
+0x62cf46cd4c3af254dccfc37a7f93de265b4b5826,7,6,3.654,0.06028574445578759,126950.0,69130.0,0.522,Google; MrBeast; Studios (box office),"""Avatar: Fire and Ash"" total domestic gross by Jan; ""Avatar: Fire and Ash"" 4th Weekend Box Office; Will MrBeast's million-dollar puzzle be solved by.; Top 5 Most Searched People on Google 2025; Top 5 Most Searched Actors on Google 2025; ""Avatar: Fire and Ash"" Opening Weekend Box Office"
+0xb028b82a80c2d1e855ab4f3cd3a18ecf76838686,11,8,5.243,0.06627552009156032,50549.0,18253.0,0.477,Studios (box office),"""Avatar: Fire and Ash"" 3rd Weekend Box Office; ""Mercy"" Opening Weekend Box Office; ""Iron Lung"" Opening Weekend Box Office; ""GOAT"" Opening Weekend Box Office; ""I Can Only Imagine 2"" Opening Weekend Box Office; ""GOAT"" Second Weekend Box Office; ""Reminders of Him"" Opening Weekend Box Office; ""Michael"" Opening Weekend Box Office"
+0x75d1b199a96801338e67a6efaa35c0028ea87a5f,3,3,1.291,0.07601228873202737,4816.0,4546.0,0.43,Studios (box office),"""Reminders of Him"" Opening Weekend Box Office; ""The Super Mario Galaxy Movie"" Opening Weekend Box; ""Michael"" Opening Weekend Box Office"
+0x993f451b6d5c21996b1bf688493cea9c4c823ee3,4,3,1.342,0.07639684075913497,40618.0,44067.0,0.335,MegaETH; OpenAI; Protocol team,Will MegaETH launch a token by ___?; Will DraftKings launch a prediction market in 2025; Will USD.AI launch a token by ___ ?
+0xee50a31c3f5a7c77824b12a941a54388a2827ed6,5,5,3.341,0.08166522635893596,2284643.0,945870.0,0.668,Google,#1 Searched Person on Google this year?; #1 Searched Actor on Google this year?; #2 Searched Person on Google this year?; What day will Gemini 3.0 be released?; Top 5 Most Searched Actors on Google 2025
+0x1e3a86ef98030e7e0519e127d8178e9b45389e14,2,2,0.709,0.08801182416430127,2798.0,880.0,0.354,Google,Gemini 3.0 released by...?; #1 Searched Person on Google this year?
+0x4da76bbf120899fc10fa6e0aad4bffdd19a7355e,4,4,2.4,0.11741818252588165,34712.0,11810.0,0.6,Studios (box office),"""Scream 7"" Opening Weekend Box Office; ""The Super Mario Galaxy Movie"" 2nd Weekend Box Off; ""Michael"" Opening Weekend Box Office; ""Lee Cronin's The Mummy"" Opening Weekend Box Offic"
+0xbb04b974dd6c8a1138833de3a3dcc20d022aec13,4,3,1.782,0.12315452621995232,23311.0,14352.0,0.445,Netflix,What will be the #2 global Netflix movie this week; What will be the top global Netflix show this week; What will be the top global Netflix show this week
+0x9f117e88f89f4b366d09cbb2e3056fa44754ddc4,7,6,4.087,0.12972470476163478,23341.0,10266.0,0.584,Academy; Studios (box office),"""The Strangers - Chapter 3"" Opening Weekend Box Of; ""Reminders of Him"" Opening Weekend Box Office; ""You, Me & Tuscany"" Opening Weekend Box Office; ""The Super Mario Galaxy Movie"" 2nd Weekend Box Off; ""Wicked: For Good"" Opening Weekend Box Office; ""Five Nights at Freddy's 2"" Opening Weekend Box Of"
+0xc851cd9bee7d262afd78674f861f9f576a12cd2a,5,5,3.497,0.14610162020915896,184153.0,67424.0,0.699,Company decision; Google; Studios (box office); TIME,"Will TIME's Person of the Year for 2025 be a woman; Will Cintas (CTAS) beat its quarterly EPS estimate; ""Wicked: For Good"" Opening Weekend Box Office; What day will Gemini 3.0 be released?; ""Avatar: Fire and Ash"" Opening Weekend Box Office"
+0xe7387473b067235436884d16799777cf279edf65,5,4,2.438,0.15921208287841424,34350.0,7538.0,0.488,Google; OpenAI; TIME; ZachXBT,GPT-5.3 released by...?; Which crypto company will ZachXBT expose for insid; #1 Searched Person on Google this year?; Will Jensen Huang flip AI for Time Person of the Y
+0x1920fb2f2b88ae1942be59a8845c4ef38bafa04e,3,3,1.676,0.17214916187648627,11458.0,6218.0,0.559,Studios (box office),"""Iron Lung"" Opening Weekend Box Office; ""Solo Mio"" Opening Weekend Box Office; ""GOAT"" Opening Weekend Box Office"
+0xb0ef91fd1e5924f49dca12b260dc35b732e239b6,2,2,0.954,0.17238429879580744,5116.0,11020.0,0.477,Netflix,What will be the top global Netflix show this week; What will be the #2 global Netflix movie this week
+0x110fbd0fe39eb16204e7f90e956cc995a64f8f39,3,3,1.824,0.17632418923979057,16180.0,28843.0,0.608,Netflix,What will be the top global Netflix show this week; What will be the top global Netflix show this week; What will be the top US Netflix show this week?
+0x5f8fe08245151828dc063df19ccbb3c9100d40cf,2,2,0.901,0.18083229899548472,89993.0,22518.0,0.45,OpenAI; ZachXBT,GPT-5.3 released by...?; Which crypto company will ZachXBT expose for insid
+0x9199ba070c49a78d7b1eb029b5c03d0b2972dd2d,8,6,4.241,0.1821396071635651,21624.0,7949.0,0.53,Studios (box office),"""Greenland 2: Migration"" Opening Weekend Box Offic; ""Wuthering Heights"" Opening Weekend Box Office; ""Scream 7"" Opening Weekend Box Office; ""Undertone"" Opening Weekend Box Office; ""The Super Mario Galaxy Movie"" 2nd Weekend Box Off; ""Wicked: For Good"" Opening Weekend Box Office"
+0x576315d31495f237c216fb1973794838e6111c22,2,2,0.886,0.1852630741894905,8538.0,6413.0,0.443,Google; Lighter,What day will the Lighter airdrop be?; Gemini 3.0 released by...?
+0x6e82b93eb57b01a63027bd0c6d2f3f04934a752c,2,2,0.927,0.1868629711377276,67991.0,39488.0,0.463,Academy; Halftime show producers and performers,Oscars 2026: Best Actor Winner; First song at 2026 Big Game Halftime Show?
+0xed3192e93b31c3933031570e310ed04a80d7d9c8,3,3,1.817,0.20208262494703,8430.0,5991.0,0.606,Academy; Recording Academy,Oscars 2026: Best Actor Winner; Oscars 2026: Best Supporting Actress Winner; Grammys: Song of the Year Winner
+0x74471a007ddcc488f6d57b5e86dfb35a8d48a16d,3,2,0.978,0.20708991536133642,9746.0,4559.0,0.326,Google; Recording Academy,Grammys: Album of the Year Winner; Grammys: Song of the Year Winner
+0x22e4248bdb066f65c9f11cd66cdd3719a28eef1c,5,4,2.743,0.21725237383040333,91733.0,11242.0,0.549,Halftime show producers and performers; MrBeast; OpenAI; Recording Academy,GPT-5.3 released by...?; Will MrBeast's million-dollar puzzle be solved by.; First song at 2026 Big Game Halftime Show?; Will OpenAI release a new frontier model by...?
+0x5095e97281f28d4d8549fd3834802c24cbb793ee,10,7,5.42,0.2202596992509226,40031.0,21189.0,0.542,Studios (box office),"""Send Help"" Opening Weekend Box Office; ""Scream 7"" Opening Weekend Box Office; ""They Will Kill You"" Opening Weekend Box Office; ""Project Hail Mary"" 2nd Weekend Box Office; ""The Super Mario Galaxy Movie"" 2nd Weekend Box Off; ""Michael"" Opening Weekend Box Office; ""Wicked: For Good"" Opening Weekend Box Office"
+0xc451017789fcf171e04a0e42d5e0bf083c2f2609,3,3,1.938,0.22048247538569174,39030.0,26261.0,0.646,Google; OpenAI,Gemini 3.0 released by...?; Gemini 3 score on FrontierMath Benchmark by Januar; Will OpenAI release a new frontier model by...?
+0xb7de57721ee931290e90bc0c8a9f38855130b802,6,5,3.6,0.22495846666252056,11961.0,2871.0,0.6,Studios (box office),"""Avatar: Fire and Ash"" 6th Weekend Box Office; ""Send Help"" Opening Weekend Box Office; ""Iron Lung"" Opening Weekend Box Office; ""The Strangers - Chapter 3"" Opening Weekend Box Of; ""Crime 101"" Opening Weekend Box Office"
+0xae234bfddf7eee7c687a25c425532838eaee142e,3,3,1.907,0.23013215243383794,18941.0,10897.0,0.636,Anthropic; Google,Claude Opus 4.7: Arena Debut?; Google Gemini 3 score on LMArena by December 31?; What day will Gemini 3.0 be released?
+0x6138b966436f811bc0e3f0d35f1fb14b869b97a0,2,2,1.101,0.23479644345657957,3333.0,3490.0,0.55,MrBeast; ZachXBT,Will MrBeast's million-dollar puzzle be solved by.; Which crypto company will ZachXBT expose for insid
+0xc6dd722558dbfbd8fa780efcbe819ed8c6604b9f,10,7,5.665,0.24836534264170443,275369.0,65733.0,0.566,Google; Halftime show producers and performers; MegaETH; OpenAI; Tesla; ZachXBT,What day will OpenAI next release a new frontier m; Which crypto company will ZachXBT expose for insid; Tesla launches unsupervised full self driving (FSD; Who will perform at 2026 Big Game halftime show?; Gemini 3.0 released by...?; First song at 2026 Big Game Halftime Show?; Will OpenAI release a new frontier model by...?
+0x6df1bd42411b29f0d263f58da72c9efdfa54ea12,3,3,2.023,0.25340990165026267,5478.0,3857.0,0.674,Halftime show producers and performers; MegaETH; Netflix,What will be the top US Netflix show this week?; Will MegaETH launch a token by ___?; Who will perform at 2026 Big Game halftime show?
+0x18ead910ccc9e7586547760691cd958867daf348,2,2,1.021,0.26038324849473093,2423.0,2326.0,0.511,Academy,Oscars 2026: Best Actor Winner; Oscars 2026: Best Supporting Actress Winner
+0xbe78735039230635d5debcdc11400619d7e2c533,7,5,3.734,0.2632453873591006,29975.0,3609.0,0.533,Studios (box office),"""Avatar: Fire and Ash"" 3rd Weekend Box Office; ""Avatar: Fire and Ash"" 5th Weekend Box Office; ""Mercy"" Opening Weekend Box Office; ""Send Help"" Opening Weekend Box Office; ""Iron Lung"" Opening Weekend Box Office"
+0x575b1a666cc69e051f24a8a0551f3280922414f0,2,2,1.125,0.2734516529802799,2519.0,2351.0,0.563,Google; Halftime show producers and performers,Who will perform at 2026 Big Game halftime show?; What day will Gemini 3.0 be released?
+0xcb14f61711d913773f4b982af340fa7eae175358,4,3,1.939,0.2736225044724399,6894.0,1704.0,0.485,Google; Recording Academy; Song contest organizer,Eesti Laul 2026 Winner; Grammys: Song of the Year Winner; #1 Searched Person on Google this year?
+0x687d8cf19d873aed1957e61a3f2092d4721ce28b,2,2,1.052,0.27614589733568856,4713.0,4488.0,0.526,Halftime show producers and performers; ZachXBT,Which crypto company will ZachXBT expose for insid; Who will perform at 2026 Big Game halftime show?
+0x14619de097b1fbe058d6d36282662c20958a30a1,4,3,2.058,0.3020891654032861,17082.0,5397.0,0.514,Academy; Halftime show producers and performers; Protocol team,Oscars 2026: Best Picture Winner; Oscars 2026: Best Actor Winner; First song at 2026 Big Game Halftime Show?
+0x765fa4c18dd7c3607cdcee7a87681747c2d51508,6,4,2.898,0.30602996362346135,16779.0,15651.0,0.483,OpenAI; Studios (box office),"""Avatar: Fire and Ash"" 5th Weekend Box Office; ""The Strangers - Chapter 3"" Opening Weekend Box Of; ""You, Me & Tuscany"" Opening Weekend Box Office; ""The Super Mario Galaxy Movie"" 2nd Weekend Box Off"
+0xe9ce3189cc3fa8b767c2b9ebf2a564887cd19811,5,5,4.001,0.3068161874515979,12683.0,3736.0,0.8,Studios (box office),"""David"" Opening Weekend Box Office; ""Wuthering Heights"" Opening Weekend Box Office; ""GOAT"" Opening Weekend Box Office; ""Scream 7"" Opening Weekend Box Office; ""Wicked: For Good"" Opening Weekend Box Office"
+0xe0dbdb7f005f233f4510e4ef7e53a2f76a8df44e,2,2,1.133,0.31275366974713686,14804.0,4840.0,0.566,Google; Tesla,Tesla launches unsupervised full self driving (FSD; #1 Searched Person on Google this year?
+0x635cfc3676fcd4bc65d177214eb5f9fdf73645c6,2,2,1.178,0.31622959412368334,66374.0,33132.0,0.589,Lighter,What day will the Lighter airdrop be?; Lighter airdrop by...?
+0x6df6e2a9ba1e8d7609daada0a83138817f4a8458,5,4,3.045,0.3240154685100608,10413.0,3378.0,0.609,Company decision; Google; Lighter; Protocol team; SpaceX,What day will the Lighter airdrop be?; How many SpaceX launches in February?; #1 Searched Person on Google this year?; Will the Gävle Goat burn in 2025?
+0xb17a7a16ed790c8bfb1172a90f49e8ba97c4fe13,3,3,2.093,0.3254658670464806,6539.0,2845.0,0.698,Academy,Oscars 2026: Best Picture Winner; Oscars 2026: Best Actor Winner; Oscars 2026: Best Supporting Actor Winner
+0x98049e1caa4bfe9a5f46456182705e1e09286896,5,3,2.073,0.3261567604146494,33312.0,10348.0,0.415,Studios (box office),"""Iron Lung"" Opening Weekend Box Office; ""Wicked: For Good"" Opening Weekend Box Office; ""Zootopia 2"" 5-Day Opening Box Office"
+0xdd8e67a862bd81067891ad41e86e9673229ef023,3,3,2.084,0.32622036859430364,7500.0,2919.0,0.695,Academy; Recording Academy,Oscars 2026: Best Actor Winner; Oscars 2026: Best Supporting Actor Winner; Grammys: Album of the Year Winner
+0xbab61261c15b53e6a0caa2cd21e0098c725650a2,4,3,2.088,0.32972762125493704,7768.0,2816.0,0.522,US BLS (CPI release),March Inflation US - Annual (Higher Brackets); November Inflation - Annual; December Inflation US - Monthly
+0x75d4c19708ad084c1cf6a10cfdf528c76fd94027,4,3,2.111,0.3301163167803994,25165.0,11245.0,0.528,Netflix,What will be the #2 US Netflix show this week?; What will be the top global Netflix show this week; What will be the top US Netflix movie this week?
+0xcfaaff7e4ae1d7d37a59e033f5e3629ad5eec089,2,2,1.155,0.3324230768461813,3087.0,2191.0,0.577,Academy,Oscars 2026: Best Actor Winner; Oscars 2026: Best Supporting Actress Winner
+0x6cb91e653a8c5026428f36229f65de886fc34f81,2,2,1.156,0.3335348718939955,4385.0,1175.0,0.578,US BLS (CPI release),October Inflation - Annual; November Inflation - Annual
+0xaab9f5e600a5dd88fe3a6f93313b180f6220a08d,4,3,2.063,0.3342573141364664,9877.0,4465.0,0.516,Academy,Oscars 2026: Best Animated Short Film Winner; Oscars 2026: Best Live Action Short Film Winner; Oscars 2026: Best Cinematography Winner
+0x2f633efb75256a2f2445110c8978684ab8936643,3,3,2.091,0.33688229253980456,12286.0,4152.0,0.697,Statistics agency release; US BLS (CPI release),January 2026 Unemployment Rate - Japan; November Inflation - Annual; November Unemployment Rate
+0xd8cae792b3d84d6888080401423e973337287229,3,3,2.102,0.33725837874713077,9638.0,4259.0,0.701,Lighter; Protocol team; edgeX,Lighter airdrop by...?; Will DraftKings launch a prediction market in 2025; Will edgeX launch a token in 2025?
+0xa84d3c38bc844f972744e70dfa2a6c2e14735d71,2,2,1.309,0.34916072089010547,6367.0,4698.0,0.654,US BLS (CPI release),January Inflation US - Monthly; January Inflation US - Annual (Lower Brackets)
+0xfe06d181fa9683f2e8c1ee6fd4314ae04aa9d5d5,2,2,1.212,0.353621370271673,2551.0,2305.0,0.606,Academy; Award body,Oscars 2026: Best Animated Short Film Winner; Golden Globes: Best Motion Picture – Drama Winner
+0x14ac84b66a27fc30e56ed620ebfa61cd8105cb21,2,2,1.192,0.35482747070173526,9149.0,7155.0,0.596,Poker tournament; TIME,Will Time 2025 Person of the Year be leaked?; 2025 National Heads-Up Poker Championship Winner
+0x4bbe10ba5b7f6df147c0dae17b46c44a6e562cf3,2,2,1.196,0.3551161296661281,2112.0,1040.0,0.598,Protocol team; Studios (box office),Highest grossing movie in 2025?; BOA launches a USD stablecoin in 2025?
+0x3413da83421a93ddfaa4b676ea4fd94895fa2657,2,2,1.219,0.3560287871485034,26215.0,25418.0,0.61,Monad; TV production,Monad airdrop by...?; Dancing with the Stars Season 34: Winner
+0x5235578efe24555b0c98e7dc10a902b09089c04a,2,2,1.206,0.3596294690903357,6466.0,6010.0,0.603,Academy,Oscars 2026: Best Actor Winner; Oscars 2026: Best Supporting Actor Winner
+0xfb5bb723ff3b29b9c312204925aa301955e9e8df,2,2,1.204,0.3626533731431606,5742.0,5281.0,0.602,Academy,Oscars 2026: Best Picture Winner; Oscars 2026: Best Adapted Screenplay Winner 
+0xfa323e40632edca701abc6c8cf1f82175909bd9a,7,6,5.03,0.3673823474440303,92372.0,13438.0,0.719,Company decision; Google; Halftime show producers and performers; Protocol team; ZachXBT,Who will perform at 2026 Big Game halftime show?; Fanduel launches prediction markets with CME by en; Will DraftKings launch a prediction market in 2025; #1 Searched Person on Google this year?; Nikita Bier out as Head of Product at X by Decembe; First song at 2026 Big Game Halftime Show?
+0x56846a231419ca08ae1dadf64a7643c41e5a7874,4,3,2.188,0.3678614220418201,28531.0,15228.0,0.547,Studios (box office),"""Avatar: Fire and Ash"" total domestic gross by Jan; ""Anaconda"" Opening Weekend Box Office; ""Mercy"" Opening Weekend Box Office"
+0x094e3e7c5486ca7f5efd45de09857b873c70f10b,4,3,2.2,0.37552407046848896,5809.0,1585.0,0.55,Exchange listing; Protocol team; Studios (box office),"Hyperliquid listed on Coinbase in 2025?; Will the Gävle Goat burn in 2025?; ""Avatar: Fire and Ash"" Opening Weekend Box Office"
+0xdad6896f2093381738108b9a62dccb64940559ed,2,2,1.229,0.3776816462195811,5997.0,3763.0,0.615,Halftime show producers and performers,What songs will be played at the 2026 Big Game hal; First song at 2026 Big Game Halftime Show?
+0x832bce13fa76d504c2b747587c274c996b423ae1,2,2,1.283,0.38259468296569665,3585.0,1035.0,0.641,Studios (box office); Tesla,Highest grossing movie in 2025?; Will Tesla launch robotaxis in California in 2025?
+0xc6b95eccf94f92ac2ca4ada39a3c30b1b19dde6d,2,2,1.254,0.39238283304393545,2250.0,1418.0,0.627,Studios (box office); TV production,"Dancing with the Stars Season 34: Winner; ""Zootopia 2"" 5-Day Opening Box Office"
+0xd7eee5e918dc59fa32386a4ad8a89655946e9597,2,2,1.298,0.3928828617905326,7180.0,2216.0,0.649,Lighter; Protocol team,Zama auction clearing price; Lighter airdrop by...?
+0xa800d978a3ee5795d6958b21c9a4feb1e629bd7a,5,4,3.185,0.3940573418922375,7701.0,4668.0,0.637,Academy; Recording Academy; ZachXBT,Oscars 2026: Best Picture Winner; Oscars 2026: Best Actor Winner; Grammys: Best New Artist Winner; Grammys: Song of the Year Winner
+0x8597ca63e722d6216bfc3057591fdc67ec49daee,2,2,1.279,0.3955395432229919,2748.0,1451.0,0.64,Academy; TIME,Oscars 2026: Best Picture Winner; Will TIME's Person of the Year for 2025 be a human
+0x0e65acd3fccbdf60e7ac42afaad32bf1c940e33f,2,2,1.388,0.3956121140075186,4159.0,1020.0,0.694,Anthropic; Lighter,What day will the Lighter airdrop be?; Claude 4.7 released by...?
+0x5ecde7348ea5100af4360dd7a6e0a3fb1d420787,2,2,1.384,0.398288474025974,5635.0,2421.0,0.692,Google; Studios (box office),Which movie has second biggest opening weekend in ; Top 5 Most Searched People on Google 2025
+0x2a019dc0089ea8c6edbbafc8a7cc9ba77b4b6397,4,4,3.252,0.40747913442951333,33826.0,9931.0,0.813,Academy; Studios (box office),"Which movie has second biggest opening weekend in ; Oscars 2026: Best Cinematography Winner; ""Wicked: For Good"" Opening Weekend Box Office; ""Avatar: Fire and Ash"" Opening Weekend Box Office"
+0x38e59b36aae31b164200d0cad7c3fe5e0ee795e7,9,6,5.156,0.4083121183667044,128458.0,-17059.0,0.573,Academy; Award body; Halftime show producers and performers; Statistics agency release; US BLS (CPI release),Oscars 2026: Best Actor Winner; Oscars 2026: Best Supporting Actor Winner; Oscars 2026: Best Film Editing Winner; Golden Globes: Best Supporting Actor – Motion Pict; Golden Globes: Best Supporting Actress – Televisio; Golden Globes: Best Screenplay – Motion Picture Wi
+0x53bffcbff36055113b8775ae488e9bda0988bc10,3,2,1.32,0.41030970758794694,29709.0,9510.0,0.44,Netflix,What will be the top global Netflix show this week; What will be the top global Netflix show this week
+0x6431560be1eeef39eebce14cfcaf6090f241ab69,2,2,1.298,0.41085843818782236,12978.0,7022.0,0.649,Academy,Oscars 2026: Best Picture Winner; Oscars 2026: Best Actor Winner
+0x8f7a4b414417911e7e9bd738399874792cdbdb40,2,2,1.288,0.41419632323719385,6448.0,8244.0,0.644,Halftime show producers and performers,Who will perform at 2026 Big Game halftime show?; First song at 2026 Big Game Halftime Show?
+0x41eacf5aaa4c7fc883a098635b981050715d7a3d,2,2,1.3,0.4221000006018712,6297.0,3603.0,0.65,Google; Halftime show producers and performers,Who will perform at 2026 Big Game halftime show?; Top 5 Most Searched People on Google 2025
+0x60103c35032ac23a0803ed4b53ceb3d061481182,2,1,0.453,0.4238464090964527,6721.0,-1029.0,0.227,Lighter,What day will the Lighter airdrop be?
+0xd48a81db62f742c4e42d86dfc23a7ee345366e90,6,5,4.234,0.42401126791152255,13918.0,2743.0,0.706,Academy; Artist release; Company decision; Google; OpenAI; ZachXBT,Will Kanye release BULLY by...?; GPT-5.3 released by...?; Which crypto company will ZachXBT expose for insid; Gemini 3.0 released by...?; Oscars 2026: Best Picture Winner
+0x7d9effb4822698ef2a9a8f7cf38ce1049748e9d7,2,2,1.322,0.4261656648561717,18753.0,11092.0,0.661,Lighter,What day will the Lighter airdrop be?; Lighter airdrop by...?
+0x413f29bc7f5ce2a2d8d28fb3a8b5d75199d247f3,4,3,2.295,0.42654384080119534,12002.0,-3726.0,0.574,Academy; Google; TIME,Oscars 2026: Best Actor Winner; Oscars 2026: Best Supporting Actress Winner; What day will Gemini 3.0 be released?
+0x06e8cb40376ff9f06d926e71a0740821f1914675,3,2,1.376,0.42769998762247885,5244.0,1756.0,0.459,Google; TIME; ZachXBT,Which crypto company will ZachXBT expose for insid; What day will Gemini 3.0 be released?
+0x6018dbe1c0bd8a427271470e35744777c183170c,3,2,1.359,0.42883320799704705,5557.0,3396.0,0.453,Studios (box office),"""The Super Mario Galaxy Movie"" Opening Weekend Box; ""They Will Kill You"" Opening Weekend Box Office"
+0x83e8723ff456f79445192be823761a4d67517b89,5,3,2.336,0.42921797887057944,13483.0,85.0,0.467,Academy; Award body,BAFTA Film Awards: Best Film Winner; Oscars 2026: Best Actor Winner; Oscars 2026: Best Film Editing Winner
+0x998154d8eb4ba7c4b34b10d76b9742d922d7dec4,5,4,3.265,0.4305915910614337,50155.0,21068.0,0.653,Academy; Recording Academy,Oscars 2026: Best Actor Winner; Grammys: Album of the Year Winner; Grammys: Best New Artist Winner; Grammys: Record of the Year Winner
+0xf1f9a438f2697381b4ac8eb283d6f4dd772d1245,5,4,3.302,0.4414289967628816,14259.0,12440.0,0.66,Academy; Google; Halftime show producers and performers; Tesla,Tesla launches unsupervised full self driving (FSD; Who will perform at 2026 Big Game halftime show?; Oscars 2026: Best Supporting Actress Winner; #1 Searched Actor on Google this year?
+0x0ffcad4963e25dc150774363f4061ebe840c8236,2,2,1.366,0.45207916640303775,43851.0,10609.0,0.683,US BLS (CPI release),January Inflation US - Monthly; December Inflation US - Monthly
+0x83741e1105434080431b598ed6b4e90d8bd99149,3,3,2.311,0.45549130617083555,4513.0,985.0,0.77,Academy; Artist release; MrBeast,Who will win the Beast Games: Season 2?; Will Kanye release BULLY by...?; Oscars 2026: Best Picture Winner
+0x242f5eb8ec7022315ef8f0c957d83084106626c8,3,2,1.385,0.4582204215000639,4963.0,-935.0,0.462,Google; Studios (box office),Third highest grossing movie in 2025?; Top 5 Most Searched People on Google 2025
+0xe83cc0c82d009a1c349c1a89feaadfcee9655e8f,5,3,2.399,0.4589448279368481,17315.0,4908.0,0.48,Academy,Oscars 2026: Best Animated Short Film Winner; Oscars 2026: Best Live Action Short Film Winner; Oscars 2026: Best Cinematography Winner
+0x33f832b83b52aa61967fb8ecb2e753734767c5e4,4,3,2.401,0.4590522961865513,6146.0,393.0,0.6,Studios (box office),"""Greenland 2: Migration"" Opening Weekend Box Offic; ""Mercy"" Opening Weekend Box Office; ""Scream 7"" Opening Weekend Box Office"
+0x044a59cc3a3531a8a520348f7afcd658bbd3f35e,2,2,1.365,0.4600050251631413,22357.0,6156.0,0.683,Academy; Protocol team,Zama auction clearing price; Oscars 2026: Best Picture Winner
+0xa8f3ff25788c68f6657c0e46690b0be223cfe544,5,4,3.371,0.46891127355699147,9537.0,1101.0,0.674,Academy; Recording Academy,Oscars 2026: Best Actor Winner; Grammys: Album of the Year Winner; Grammys: Best Rap Album Winner; Grammys: Record of the Year Winner
+0x6bab41a0dc40d6dd4c1a915b8c01969479fd1292,7,5,4.377,0.472559580313821,189653.0,67632.0,0.625,Google; Halftime show producers and performers; Lighter; MicroStrategy; MrBeast; Netflix,What will Netflix say during their next earnings c; Who will perform at 2026 Big Game halftime show?; Lighter airdrop by...?; #1 Searched Person on Google this year?; Will MicroStrategy announce holding 650k+ BTC by N
+0xdd58b7e8b989f2cd20ccd903ecc4a997ff3618f9,3,2,1.437,0.47452129132013915,34497.0,11379.0,0.479,Academy,Oscars 2026: Best Actor Winner; Oscars 2026: Best Supporting Actor Winner
+0x841fadaa30288b7e0914db0026cc39bccef3806b,2,2,1.395,0.4785394874428336,3526.0,775.0,0.697,Protocol team,Will Flying Tulip launch a token by ___?; Zama auction clearing price
+0xc02147dee42356b7a4edbb1c35ac4ffa95f61fa8,4,3,2.44,0.4823640195067669,35338.0,-1732.0,0.61,Google; Halftime show producers and performers,Who will perform at 2026 Big Game halftime show?; #1 Searched Actor on Google this year?; #2 Searched Person on Google this year?
+0xe79cb0325457e8127071052c0d93a5b10194c715,3,1,0.567,0.4854623337947564,8031.0,-4041.0,0.189,Lighter; Protocol team; Stable,Will USD.AI launch a token by ___ ?
+0xcd95ebd0d0d099fa442b9730991f2b8be5d28c17,3,3,2.361,0.4854876448615348,132194.0,36205.0,0.787,Google,Gemini 3.0 released by...?; What day will Gemini 3.0 be released?; Gemini 3.0 Flash released by...?
+0x04bf21c2527ae8d54a2f713a6420c608366c7caf,3,2,1.475,0.4865343943005633,8029.0,3328.0,0.492,MrBeast; Studios (box office),Who will win the Beast Games: Season 2?; Which movie has biggest opening weekend in 2025?
+0x90bf2dbb1ab3b3c1bdd76d73848afcb19b5799eb,2,2,1.409,0.48754112104928565,15308.0,4117.0,0.705,Halftime show producers and performers; Netflix,What will be the top US Netflix show this week?; First song at 2026 Big Game Halftime Show?
+0x92e53057ef2872722a53fe807245bd387e1defee,4,3,2.429,0.48857682089942517,10384.0,4989.0,0.607,Academy; Company decision; Halftime show producers and performers; MegaETH,Will MegaETH launch a token by ___?; Oscars 2026: Best Picture Winner; First song at 2026 Big Game Halftime Show?
+0xe8312a9a5ac2181317901e401e5b370b85d9a42a,2,2,1.405,0.4902000010169261,2653.0,1083.0,0.703,Academy,Oscars 2026: Best Picture Winner; Oscars 2026: Best Actor Winner
+0x4b2995b6c8cc2cf56899ad62ee87c3f70c97716f,2,2,1.425,0.5031562360160986,7549.0,1823.0,0.713,Academy; Tesla,Tesla launches unsupervised full self driving (FSD; Oscars 2026: Best Picture Winner
+0x048215305cbcf7cc790735bf00119551d75c6b0a,3,2,1.513,0.5109886600742749,7903.0,1371.0,0.504,Anthropic; OpenAI,ChatGPT Outage by...?; Claude 4.7 released on...?
+0x2110ba2a1e18840109482ff4ddc547baeff45850,2,2,1.44,0.5152855403235446,47076.0,23869.0,0.72,Google; OpenAI,GPT-5.3 released by...?; What day will Gemini 3.0 be released?
+0xfa224507c239ba08ef52d7e63818cca2a91627fe,2,1,0.525,0.5156215698260971,5060.0,2848.0,0.262,Netflix,What will be the #2 US Netflix show this week?
+0xa0d3909f97ef568bd7089c16c1f5ac6617145b5e,2,2,1.443,0.5172003990804661,6250.0,1811.0,0.721,US BLS (CPI release),January Inflation US - Monthly; December Inflation US - Monthly
+0xc5403a67309b34f5936e429568bccf02726df00d,2,2,1.449,0.5222340680429498,3924.0,324.0,0.725,Academy; US BLS (CPI release),March Inflation US - Annual (Higher Brackets); Oscars 2026: Best Actor Winner
+0x854dd4db9230143f19bccfd6850aacb6facbdeb0,4,2,1.537,0.5236991402489856,10580.0,2313.0,0.384,Lighter; Studios (box office),"Highest grossing movie in 2025?; ""The Super Mario Galaxy Movie"" Opening Weekend Box"
+0xbf93328f8b69273453228a82c913207731822fd7,2,2,1.477,0.5259614690020501,46091.0,21313.0,0.739,OpenAI,GPT-5.3 released by...?; GPT-5.5 released by...?
+0xb86ec66ce93b3e0bd66b43291c8a9a1fb04a8cfd,3,3,2.44,0.5342217648549824,10117.0,4612.0,0.813,Academy; US BLS (CPI release),March Inflation US - Annual (Higher Brackets); Oscars 2026: Best Picture Winner; Oscars 2026: Best Actress Winner
+0x804600942f9044bf4f4ec7f1815b186184e60a1b,2,2,1.468,0.5375567235102993,48315.0,10256.0,0.734,Google,Gemini 3.0 released by...?; What day will Gemini 3.0 be released?
+0xd98635c6bafebb11787bdbfd80688612d1bc1320,3,2,1.574,0.5437861022050221,6129.0,1229.0,0.525,Academy; Protocol team; Rockstar Games / Take-Two,Another GTA VI trailer released in 2025?; Will Fogo launch a token by ___ ?
+0x77a18f221083fdd5ca17aef29ff48aaaa669de3d,2,2,1.484,0.5470725276825104,16461.0,4637.0,0.742,Academy,Oscars 2026: Best Picture Winner; Oscars 2026: Best Director Winner
+0xfcf3d1bfba927bd5bf1d19a4c5a85a199da102f4,2,1,0.613,0.5542687209231035,5255.0,4744.0,0.307,Lighter,What day will the Lighter airdrop be?
+0x754e97a6d93358ded3cef6c8c053e5445b67028f,2,2,1.491,0.5551459171839837,2984.0,930.0,0.745,Lighter; Stable,Lighter airdrop by...?; Will Stable launch a token in 2025?
+0xf18391c64b1d3c494da8d383a20a25e29c4254cc,2,2,1.538,0.5569966607419845,9645.0,4228.0,0.769,OpenAI,GPT-5.3 released by...?; GPT-5.3 released by...?
+0xef94696817d93f66d0e86a4f85b4a5703edef8c4,3,2,1.62,0.5612647374003124,42422.0,7089.0,0.54,Protocol team; ZachXBT,Will Flying Tulip launch a token by ___?; Will Aztec launch a token by ___?
+0x12d6cccfc7470a3f4bafc53599a4779cbf2cf2a8,2,2,1.502,0.5636789936824022,34907.0,9547.0,0.751,Lighter,What day will the Lighter airdrop be?; Lighter airdrop by...?
+0x2707f2e693b3d20b5a17b603c532571108140afa,5,4,3.589,0.5638813357600274,51001.0,20022.0,0.718,Academy; Tesla,Oscars 2026: Best Picture Winner; Oscars 2026: Best Actor Winner; Oscars 2026: Best Supporting Actor Winner; Oscars 2026: Best Film Editing Winner
+0x162f6fff88a52864f2ecc9833e58089d5254798d,6,4,3.622,0.564356528425085,67538.0,26160.0,0.604,Academy; Halftime show producers and performers; MrBeast,Will MrBeast's million-dollar puzzle be solved by.; Who will perform at 2026 Big Game halftime show?; Oscars 2026: Best Picture Winner; First song at 2026 Big Game Halftime Show?
+0x4d3e6f882536f5bde89d20a64e2198b1c1e8783b,2,1,0.683,0.569144893329444,3978.0,22.0,0.342,Stable; Studios (box office),"""Avatar: Fire and Ash"" total domestic gross by Jan"
+0xd0394bd0de8d901c3fde039a86bf08e6aa4a2532,2,2,1.51,0.5698085263755778,4451.0,1830.0,0.755,Academy,Oscars 2026: Best Picture Winner; Oscars 2026: Best Actor Winner
+0x53757615de1c42b83f893b79d4241a009dc2aeea,3,1,0.681,0.5699982883272942,51110.0,9479.0,0.227,Academy; Halftime show producers and performers,Who will perform at 2026 Big Game halftime show?
+0x82147e52ff6f18d3d55d98f59f260ee5be5aef72,2,2,1.51,0.5702038293997396,12354.0,3347.0,0.755,Academy; Protocol team,Oscars 2026: Best Picture Winner; Will DraftKings launch a prediction market in 2025
+0x597eb42c1dd2f4cb3704f7c2998848db38e4cd70,2,1,0.679,0.5707301573414484,7820.0,5933.0,0.34,TIME; ZachXBT,Which crypto company will ZachXBT expose for insid
+0xe25b9180f5687aa85bd94ee309bb72a464320f1b,9,5,4.73,0.5709013818802444,509386.0,79319.0,0.526,Academy; Artist release; OpenAI; Studios (box office),"""Avatar: Fire and Ash"" Second 3-Day Weekend Box Of; Highest grossing movie in 2025?; ""The Super Mario Galaxy Movie"" Opening Weekend Box; Oscars 2026: Best Picture Winner; ""Avatar: Fire and Ash"" Opening Weekend Box Office"
+0xa6676646a16d8c7044ea2ac7e2b9ab09eb7384fe,4,3,2.616,0.5713990349888866,9354.0,3195.0,0.654,Academy; Recording Academy,Oscars 2026: Best Actor Winner; Oscars 2026: Best Supporting Actress Winner; Grammys: Album of the Year Winner
+0xfe72819b4875b35a2c9a5fac98cfdcba76accb10,4,2,1.708,0.5727246544317871,6295.0,-1437.0,0.427,Google,#1 Searched Athlete on Google this year?; #2 Searched Person on Google this year?
+0x477f156a229f1a174fdf945c778b7362dd2b19aa,3,2,1.616,0.5734685136991559,18064.0,-2115.0,0.539,Google; Studios (box office); TV production,Highest grossing movie in 2025?; Dancing with the Stars Season 34: Winner
+0x2eba0bd81e35707040c4dc84071b3bb90d32ffa3,3,2,1.57,0.5741132488459899,5611.0,1049.0,0.523,Google,#1 Searched Actor on Google this year?; What day will Gemini 3.0 be released?
+0x8c5b68b3814fffb5fadeea649e2400b28efba790,2,2,1.52,0.5770329205997933,3951.0,1182.0,0.76,Academy,Oscars 2026: Best Picture Winner; Oscars 2026: Best Supporting Actor Winner
+0x9dfe2f73d3c988a9d69df8fa0beb85651340b3dd,4,3,2.632,0.5771912079245791,13061.0,3065.0,0.658,Google; MegaETH; Protocol team,Zama auction clearing price; Top 5 Most Searched People on Google 2025; What day will Gemini 3.0 be released?
+0x355f3b6a0e5b430a21b5067403c2f4507dbc0df8,3,3,2.499,0.5780090436283605,14987.0,3204.0,0.833,Company decision; Google; OpenAI,Will the next James Bond be British?; Gemini 3.0 released by...?; Will OpenAI release a new frontier model by...?
+0xb51b3beffd13cde071ed799e70a7b0b598e8b4d9,2,2,1.525,0.5780322252187993,3358.0,1092.0,0.762,Artists and labels; Halftime show producers and performers,Which artists will release new albums in 2025?; First song at 2026 Big Game Halftime Show?
+0xcc2982e3fbbcaf9af9fa373fa3ae392fd9457774,3,1,0.74,0.5790411812346816,13969.0,-6969.0,0.247,Google; Lighter; Studios (box office),Highest grossing movie in 2025?
+0xe02c5438dfb907d5ac4cbf3967b45d14e4ed5d08,6,4,3.711,0.5813489121629426,51414.0,9642.0,0.618,Academy; Google; Protocol team; Studios (box office); TIME,Will Opinion launch a token by ___?; Time 2025 Person of the Year; Oscars 2026: Best Actor Winner; #1 Searched Person on Google this year?
+0x40b168cd39b88c225938254793515e0870fbd3c9,2,2,1.539,0.5870785533324031,9700.0,3368.0,0.77,Lighter; xAI,Grok 4.20 released on...?; Lighter airdrop by...?
+0xda475f640892d0014c086b7e4f25317f5778f40a,3,2,1.643,0.5903246049053965,10708.0,-5133.0,0.548,Halftime show producers and performers; Netflix; Protocol team,Will DraftKings launch a prediction market in 2025; First song at 2026 Big Game Halftime Show?
+0xecb14ac6e9ca447ce2f2912e6217b43d7b655da3,6,3,2.727,0.5909854484829347,43247.0,23366.0,0.455,Academy; Halftime show producers and performers; Lighter; Monad; Recording Academy; TIME,Monad airdrop by...?; Oscars 2026: Best Picture Winner; Grammys: Best New Artist Winner
+0xe7b280bba94be7eb392ce0a6c7ef48b7f6d2f558,2,2,1.542,0.5948173316854186,61726.0,32709.0,0.771,Google,Gemini 3.0 released by...?; What day will Gemini 3.0 be released?
+0xd5e22e9c1a958e5dc437f3d7ef34cf388c3fbd16,2,2,1.544,0.5960576169506431,3875.0,1168.0,0.772,Google,Gemini 3.0 released by...?; What day will Gemini 3.0 be released?
+0x0224bb9eb0a5c9fd261ac9123a72cbdd5748292a,2,2,1.556,0.5984682824975388,26169.0,11346.0,0.778,Google,Gemini 3.0 released by...?; What day will Gemini 3.0 be released?
+0x9aeb534c42b58b21673d5e03e9da14fbd15b2729,5,4,3.682,0.6026991330503004,10106.0,3697.0,0.736,Studios (box office),"""Greenland 2: Migration"" Opening Weekend Box Offic; ""Send Help"" Opening Weekend Box Office; Will Send Help or Iron Lung gross more on their op; ""Reminders of Him"" Opening Weekend Box Office"
+0x49b60d2cda22653ddc8b6ef21bad6d012a7f170c,5,3,2.742,0.6055415972997605,16095.0,-5589.0,0.548,Award body; College of Cardinals; Google; Protocol team; TIME,Golden Globes: Best Motion Picture – Drama Winner; Top 5 Most Searched People on Google 2025; Will the Gävle Goat burn in 2025?
+0xd06f0f7719df1b3b75b607923536b3250825d4a6,3,3,2.546,0.6082725028596028,4412.0,1131.0,0.849,MicroStrategy; OpenAI; Protocol team,Will Sam Altman get OpenAI equity in 2025?; Will MicroStrategy announce bankruptcy in 2025?; BOA launches a USD stablecoin in 2025?
+0x85d575c99b977e9e39543747c859c83b727aaece,2,2,1.571,0.6113578628412162,2903.0,1281.0,0.785,Lighter; OpenAI,What day will the Lighter airdrop be?; GPT-5.3 released by...?
+0x1191fabce7781f4179ddd3c205ad665cba79c092,3,2,1.6,0.6117351409039996,196370.0,18539.0,0.533,Google,Gemini 3.0 released by...?; What day will Gemini 3.0 be released?
+0xefde9ff487fae209ab6e3157a8acb4276f9c783d,2,2,1.568,0.613490203091887,2181.0,1354.0,0.784,OpenAI; Tesla,What day will OpenAI next release a new frontier m; Tesla launches unsupervised full self driving (FSD
+0xafbacaeeda63f31202759eff7f8126e49adfe61b,5,3,2.797,0.614694609102484,120163.0,38300.0,0.559,Academy; Halftime show producers and performers,Oscars 2026: Best Picture Winner; Oscars 2026: Best Cinematography Winner; First song at 2026 Big Game Halftime Show?
+0xd3a6e523c440f94f9259398fbcf7b5cc5ccffd55,5,1,0.867,0.6166992558101555,12928.0,-11568.0,0.173,Google; Statistics agency release; TIME; US BLS (CPI release),November Inflation - Annual
+0xa894ea33568d17d902d8b548ca5c316cff5553da,3,2,1.68,0.6197879396357437,8837.0,2567.0,0.56,Statistics agency release; US BLS (CPI release),March Inflation US - Annual; March Inflation US - Monthly
+0x814de45404c20dd9956737a83f7c8b0b039eb842,8,4,3.877,0.6272950187083152,18530.0,-6403.0,0.485,Academy; Recording Academy; The Game Awards,Oscars 2026: Best Supporting Actor Winner; Oscars 2026: Best Supporting Actress Winner; Oscars 2026: Best Film Editing Winner; Grammys: Record of the Year Winner
+0xecaa8806a9a05049d7d5260a33dc924220e377a9,15,9,9.062,0.627669468170131,549653.0,61222.0,0.604,Academy; ByteDance / US government; Studios (box office),"""Avatar: Fire and Ash"" total domestic gross by Jan; ""Project Hail Mary"" 2nd Weekend Box Office; ""The Super Mario Galaxy Movie"" 4th Weekend Box Off; Oscars 2026: Best Picture Winner; Oscars 2026: Best Actor Winner; Oscars 2026: Best Supporting Actor Winner; Oscars 2026: Best Supporting Actress Winner; Oscars 2026: Best Film Editing Winner; ""Avatar: Fire and Ash"" Opening Weekend Box Office"
+0xec981ed70ae69c5cbcac08c1ba063e734f6bafcd,2,2,1.617,0.6318508615528526,5010.0,1990.0,0.809,Google; Lighter,What day will the Lighter airdrop be?; Top 5 Most Searched People on Google 2025
+0x1cc16713196d456f86fa9c7387dd326a7f73b8df,2,1,0.787,0.6323933372479805,22203.0,-7653.0,0.393,Studios (box office),Which movie has biggest opening weekend in 2025?
+0x288db00338a048625d3b94798383de41cb2b702d,2,1,0.759,0.6330055035990155,7209.0,-1598.0,0.379,Academy; Studios (box office),Oscars 2026: Best Supporting Actress Winner
+0x464e56bd1656931279b7e1006f50c2abc2d51a67,2,2,1.604,0.6358151196213333,6788.0,1713.0,0.802,Google; Lighter,Lighter airdrop by...?; Gemini 3.0 released by...?
+0x9733d16542233b38fa2a3432b6106cbc991bf034,4,3,2.761,0.6377574953494719,12302.0,3658.0,0.69,Academy; Halftime show producers and performers,Oscars 2026: Best Picture Winner; Oscars 2026: Best Director Winner; First song at 2026 Big Game Halftime Show?
+0x375191b48ef5761e0c621b8e4a5374e964937dfd,3,1,0.851,0.6408956523351833,9946.0,-4912.0,0.284,Monad; Protocol team; Stable,Monad airdrop by...?
+0x4f5e6216719c7347caf4dc42cf49013ce4671773,2,2,1.607,0.6441224040019652,3448.0,572.0,0.803,Google; Protocol team,Will Zama launch a token in 2025?; #1 Searched Person on Google this year?
+0x1e1f17412069c0736adfaadf8ee7f46e5612c855,2,1,0.773,0.6551172547619467,14782.0,9078.0,0.386,Academy; TIME,Will TIME's Person of the Year for 2025 be a woman
+0x02a17a92e6f673129b37d95359c7af628a3cdd72,2,2,1.622,0.658062320049983,9194.0,2146.0,0.811,Rockstar Games / Take-Two; The Game Awards,GTA VI released in 2025?; Game of the Year 2025
+0x1fcb4ed8f937334dab16d46bf4f4dfd16e76d3ac,2,1,0.813,0.6593556289278265,5585.0,3638.0,0.406,Google,Top 5 Most Searched People on Google 2025
+0x31436bde35c25c3714e0c3e7fbd14a22107581b1,2,2,1.626,0.6605290765382333,12941.0,3077.0,0.813,Halftime show producers and performers; Protocol team,Who will perform at 2026 Big Game halftime show?; Will Elizabeth Holmes launch a coin by December 31
+0x3f9b9007ec16a3ef4a66caa21feb7b91481e0029,2,1,0.836,0.6615536678225735,8382.0,7214.0,0.418,Google; Protocol team,Will DraftKings launch a prediction market in 2025
+0xe4b2396323001f880d1429400f5a8259845e5dc9,2,2,1.631,0.6649120462317363,26484.0,16871.0,0.816,OpenAI,What day will OpenAI next release a new frontier m; Will OpenAI release a new frontier model by...?
+0x5f5be567196fe36552f79dca5dac8d7a2132b598,2,1,0.755,0.6652427509680232,40798.0,-19317.0,0.378,Studios (box office),"""Wicked: For Good"" Opening Weekend Box Office"
+0x9d84ce0306f8551e02efef1680475fc0f1dc1344,11,7,7.092,0.679316234697556,103378.0,8907.0,0.645,Academy; Google; OpenAI; Protocol team; Statistics agency release,Will Sam Altman get OpenAI equity in 2025?; September Unemployment Rate; Oscars 2026: Best Film Editing Winner; Oscars 2026: Best Cinematography Winner; Oscars 2026: Best Costume Design Winner; #1 Searched Person on Google this year?; Top 5 Most Searched Actors on Google 2025
+0x154794795d978c5890b3f69264311f0bd966d066,2,2,1.67,0.6805030221777615,4092.0,1960.0,0.835,Halftime show producers and performers; Protocol team,Who will perform at 2026 Big Game halftime show?; Will DraftKings launch a prediction market in 2025
+0x44c1dfe43260c94ed4f1d00de2e1f80fb113ebc1,7,4,3.901,0.6816359856153571,115268.0,8438.0,0.557,Academy; Google; Studios (box office); ZachXBT,"""Avatar: Fire and Ash"" total domestic gross by Jan; ""How to Make a Killing"" Opening Weekend Box Office; Which crypto company will ZachXBT expose for insid; Oscars 2026: Best Picture Winner"
+0x683746bf62f31853308f2b0ff06cee75e40e15e1,9,2,2.129,0.6839506023622662,15351.0,5931.0,0.237,Google; Netflix,What will be the top global Netflix show this week; What will be the top global Netflix show this week
+0x3069c1002bd0bb6aec054c7a27722919df95f8ef,4,3,2.82,0.6849164870946772,20008.0,74.0,0.705,SpaceX; Studios (box office),How many SpaceX Starship launches reach space in 2; Which movie has biggest opening weekend in 2025?; How many SpaceX launches in February?
+0x5f45b60c29d6e4d55c0bfd8ddd39ad45c5e0a77a,2,2,1.662,0.6857725702278903,14860.0,7074.0,0.831,Exchange listing; Lighter,Penguin listed on Binance by March 31?; Lighter airdrop by...?
+0x7a146c5e70c092d06be27097a5c770b49d0bd748,3,2,1.874,0.6977744325525177,20140.0,-14.0,0.625,Academy; OpenAI; Tesla,Tesla launches unsupervised full self driving (FSD; Will OpenAI release a new frontier model by...?
+0x5b9115312cb4fc2b2b57c65045e611092f222709,3,2,1.864,0.6979310624131949,22780.0,3961.0,0.621,Company (earnings call),Will JPMorgan Chase (JPM) beat quarterly earnings?; Will Coinbase Global (COIN) beat quarterly earning
+0x357ecb1969b0a288d37e6a28223e620ef2082a0c,3,2,1.9,0.698401021994469,27772.0,1473.0,0.633,Protocol team; Studios (box office),"Will DraftKings launch a prediction market in 2025; ""Wicked: For Good"" Opening Weekend Box Office"
+0x5754becbe873d6ba9eefa4eedf214dd254ece515,2,1,0.801,0.7030628910136195,3599.0,612.0,0.4,Google; Tesla,Tesla launches unsupervised full self driving (FSD
+0x56ebe2a8eb1b9bccfd3059f981f9c987e45e076a,6,3,3.097,0.7033876327056999,29905.0,15235.0,0.516,Academy; Recording Academy,Oscars 2026: Best Picture Winner; Oscars 2026: Best Actor Winner; Grammys: Song of the Year Winner
+0x87c79cc17ca8a1049b8ee864a460c3521cd8e71d,2,1,0.929,0.7145772117184307,8587.0,-5675.0,0.465,MegaETH; Studios (box office),Highest grossing movie in 2025?
+0xdbce8d0a69e4cda8edb9b73ee310508044428faa,3,2,1.921,0.7163113406442646,64063.0,15680.0,0.64,Lighter; ZachXBT,What day will the Lighter airdrop be?; Lighter airdrop by...?
+0xf42f4a4211d058cd109d503cf13f7bcdfc82a6a7,2,2,1.697,0.7178169202420042,3179.0,1406.0,0.848,Google; Tesla,Tesla launches unsupervised full self driving (FSD; #1 Searched Person on Google this year?
+0x27db159aab3ab695ed61c0e2617523a4abeba440,2,1,0.814,0.7179057047625533,3386.0,-1668.0,0.407,Academy; Google,Oscars 2026: Best Actor Nominations 
+0x87f4b922a7a994599213f925a78884f657e149e7,2,1,0.921,0.7179742572075438,2539.0,-1041.0,0.461,Academy; Google,Oscars 2026: Best Actor Winner
+0xbd6c2a16c00ab38338b241783d454981a750a568,4,1,1.059,0.7190434576047994,12739.0,1663.0,0.265,Academy; Recording Academy,Oscars 2026: Best Actor Winner
+0x4526964246242015bfa78c294033565be6797a45,2,1,0.917,0.7204325108253486,4714.0,1171.0,0.459,Academy; ZachXBT,Which crypto company will ZachXBT expose for insid
+0x6828e04b468e17d92fa1e5d60d59290278a81056,4,2,2.057,0.721457312165262,7521.0,1267.0,0.514,Halftime show producers and performers; OpenAI; Protocol team; Studios (box office),What day will OpenAI next release a new frontier m; Will Opinion launch a token by ___?
+0x501870715d934653d1ebe8b4564df87b36e96108,2,1,0.905,0.7215414435728431,3001.0,-1386.0,0.453,Academy; OpenAI,GPT-5.3 released by...?
+0xfd22b8843ae03a33a8a4c5e39ef1e5ff33ebad91,3,2,1.921,0.7316293334846656,281134.0,15150.0,0.64,Academy,Oscars 2026: Best Picture Winner; Oscars 2026: Best Supporting Actor Winner
+0x69788e136500902559a2fb21883ab9baacbd08d8,2,2,1.717,0.7339833817192564,20057.0,6000.0,0.858,Exchange listing; Studios (box office),Highest grossing movie in 2025?; Penguin listed on Binance by March 31?
+0xf9f207b77137caa79c6c4516abdef3133db45cba,2,1,0.898,0.7372149592174022,8148.0,-5969.0,0.449,Company (earnings call); Tesla,Tesla launches unsupervised full self driving (FSD
+0xed0d43dbd058832f23a867b4a99598f6c35b9716,2,2,1.72,0.7392528899741538,61730.0,21190.0,0.86,Lighter,What day will the Lighter airdrop be?; Lighter airdrop by...?
+0x3f3bfc6d754e416699793901ffb12ddeee9f1d77,6,2,2.135,0.7414931873395144,12790.0,-3779.0,0.356,Award body; Google; Statistics agency release; The Game Awards; US BLS (CPI release),January Inflation US - Monthly; November Unemployment Rate
+0x21c9593b82f51a2bfd9630475b6029c5ae6e1b1a,3,2,1.974,0.7488409889805511,23259.0,-3738.0,0.658,Google; Lighter,Lighter airdrop by...?; What day will Gemini 3.0 be released?
+0xc0947c24ae3c045f2d676d8687beaa2f0383c8d4,3,2,2.001,0.7543050224295424,5101.0,-797.0,0.667,Academy; Index committee (S&P 500 additions); Netflix,What will be the top US Netflix show this week?; Oscars 2026: Best Cinematography Winner
+0xbc605ab11e44f0b09762313f2cdfb6b25514af79,2,1,0.963,0.7558165877414301,7640.0,-6188.0,0.481,Google; Protocol team,#1 Searched Person on Google this year?
+0x5188fa0e8a77e87bc6a58e6781fdfc4e165cc804,9,4,4.339,0.757923823878513,66482.0,3317.0,0.482,Apple; Halftime show producers and performers; Lighter; MrBeast; Protocol team; Tesla,Tesla launches unsupervised full self driving (FSD; Who will perform at 2026 Big Game halftime show?; Will DraftKings launch a prediction market in 2025; Next CEO of Apple?
+0x03e8a544e97eeff5753bc1e90d46e5ef22af1697,2,1,1.015,0.7650999966649961,15230.0,5672.0,0.507,Academy,Oscars 2026: Best Cinematography Winner
+0xf797d4d1c038d1eb0593edae0e66bf8e4b2e0bf2,3,2,2.061,0.7689892125153792,3712.0,419.0,0.687,Protocol team; SpaceX; TIME,Will Opinion launch a token by ___?; SpaceX files IPO by...?
+0x9e9ad7b5ca1c0c008b25a0fcfd7ffea62bb15d99,5,1,1.177,0.7740206423881153,30269.0,-24992.0,0.235,Google,#1 Searched Actor on Google this year?
+0x04a12399369420397172ae51b3601a9c84b2ffbb,2,1,0.815,0.7764143036514018,10389.0,5181.0,0.407,Lighter,Lighter airdrop by...?
+0x3b485b0f894b391c04399efcf4e6b0648233050c,3,1,0.984,0.7791440545061458,25512.0,-14158.0,0.328,Google; TIME; TV production,Dancing with the Stars Season 34: Winner
+0x767816781ed31e7eda8656a2adc14a1a9a48e5f0,3,1,1.154,0.7837226773623172,8402.0,3061.0,0.385,Company decision; Studios (box office),Will the next James Bond be British?
+0x528ea78b77a73567c5439a61fc2b0d720afb1d21,2,1,0.965,0.7850097014791094,3962.0,-1963.0,0.482,Google,What day will Gemini 3.0 be released?
+0x067f7f6e3d5363f1cf962499d1be2ca6de8be041,2,1,0.857,0.785451947190534,288989.0,54624.0,0.429,Lighter; ZachXBT,Which crypto company will ZachXBT expose for insid
+0x44ef50f4a67c47044efa972cb7dbe9878932ff3d,2,1,0.874,0.7873596776718251,2174.0,282.0,0.437,US BLS (CPI release); xAI,Grok 4.20 released on...?
+0x239db933c41c96058b2b6bdda49c967668eb5fe2,2,2,1.777,0.7885177442524819,4396.0,1272.0,0.889,OpenAI,GPT-5.3 released by...?; GPT-5.5 released by...?
+0xce66940dfe6dc18bc151d66d52a66eb2121bcc64,2,1,0.872,0.7899562053777613,41570.0,4307.0,0.436,Google; Lighter,Lighter airdrop by...?
+0x7f2928f6f7626b13fbac2d566b834e4764fc0760,4,3,3.124,0.7923853023939597,5056.0,-223.0,0.781,Academy; MrBeast; Netflix; Protocol team,Will MrBeast's million-dollar puzzle be solved by.; Oscars 2026: Best Picture Winner; Will the Gävle Goat burn in 2025?
+0xb0d7480a7a75026ec76dd92ac382bd66dda2f9fa,2,1,1.047,0.7929628046796557,2942.0,669.0,0.523,Recording Academy,Grammys: Album of the Year Winner
+0x7fec55e0c6fcf2f448492481598fe72d58f0c965,2,1,0.948,0.7940887695272172,3325.0,-1325.0,0.474,Academy,Oscars 2026: Best Actor Winner
+0x04b954ec5d65e0a855d31b5e695083f3c4ad79e0,7,3,3.493,0.794874586962251,64320.0,-12312.0,0.499,Academy; Statistics agency release; US BLS (CPI release),January Inflation US - Monthly; March Unemployment Rate; Oscars 2026: Best Supporting Actor Winner
+0x6bd4f813091dc404809bdcd065cc81103bdc8aca,2,1,0.994,0.7956577573509241,19384.0,2103.0,0.497,Lighter; Protocol team,Lighter airdrop by...?
+0x805a922574d7d6b158b7bbb49a6fa8925eb60635,3,2,2.0,0.7988718693334292,19032.0,2539.0,0.667,Google; Studios (box office),Second highest grossing movie in 2025?; Top 5 Most Searched People on Google 2025
+0x852308055de0cd7f31d2ccce9d55116ea2741c9f,3,2,2.131,0.8021008196742236,32159.0,-10663.0,0.71,Google; Monad; Synthetix (competition organizer),Top 5 Most Searched People on Google 2025; Who will win the Synthetix trading competition?
+0x4efb341823b1913265e8e936a9a1cf7468abf5fb,2,1,1.106,0.8060580140863236,3676.0,-1257.0,0.553,Google,Top 5 Most Searched People on Google 2025
+0x1e074012d4ef162468893475836eb202bea66a8e,2,1,0.995,0.8093314595875003,6507.0,851.0,0.497,Academy; Monad,Oscars 2026: Best Picture Winner
+0x91583ceb1ebec79951a068e1d7d02c1ea590fa7b,3,2,2.132,0.8121459796179034,88800.0,10595.0,0.711,Academy; Halftime show producers and performers,Oscars 2026: Best Actor Winner; First song at 2026 Big Game Halftime Show?
+0x33d2b3adab3cd8d92e81a3bdb46e3315c709952e,2,1,0.963,0.813112166855529,2637.0,2491.0,0.481,Lighter; ZachXBT,Which crypto company will ZachXBT expose for insid
+0x6640bd87f6e4b6e8d62457448bd1b3a4711a2202,2,1,1.025,0.8174555128483003,23737.0,2665.0,0.512,Google; Studios (box office),"""Avatar: Fire and Ash"" Opening Weekend Box Office"
+0x0509d64aac136cbc253b7e208e4bacfe6c786e98,2,1,1.141,0.8182533961249121,11900.0,-7521.0,0.571,Google; TIME,Gemini 3.0 released by...?
+0x6c3bb01abb15f798f5dfbb48e18d54074ae4fdb2,2,1,1.007,0.8216862496357971,2719.0,-1204.0,0.503,Lighter,Lighter airdrop by...?
+0xa77fe4715aad1905735492424d56da359ecbe578,3,1,1.18,0.823579817010853,12908.0,-5572.0,0.393,Lighter; Protocol team; edgeX,Zama auction clearing price
+0xad87f6aeb9ab1aafa20dd4903e7f1ea261566a86,4,2,2.136,0.8246342737751434,22347.0,-2281.0,0.534,Academy; Award body; Studios (box office),Oscars 2026: Best Picture Winner; Golden Globes: Best Motion Picture – Animated Winn
+0xdc9864282c2a5d6457e5d5618f71fb5ca18174f5,2,1,1.022,0.8252492971243682,8065.0,-1673.0,0.511,Lighter,Lighter airdrop by...?
+0xe598435df0cdf5d22bdd5082d557f75f9180a0a8,2,1,0.987,0.8267090371648387,12189.0,-3779.0,0.493,MrBeast; TIME,Will TIME's Person of the Year for 2025 be a woman
+0x3054eeee64697021f2da398caa97ec08fbcc699b,4,1,1.393,0.8274680281832218,7324.0,-3130.0,0.348,Academy,Oscars 2026: Best Supporting Actress Winner
+0x5d83c3963c790b9760e6ac0e55878320cafa0bb9,2,1,1.143,0.8296123704406762,3529.0,-779.0,0.571,Google; OpenAI,Google Gemini 3 score on Humanity’s Last Exam by J
+0xb410255a64fd72acdb7e57b8f65999865a017736,2,1,1.124,0.8310243090939112,2613.0,2359.0,0.562,Award body; Recording Academy,Grammys: Song of the Year Winner
+0x4763d9b4c2043ff0770ff79d45dad855620d45d9,2,1,1.017,0.8328721725688588,20976.0,-16038.0,0.508,Lighter,What day will the Lighter airdrop be?
+0x57e4bd0fa030e6a6fdde7ee0b58aa497b4f6835e,2,1,1.112,0.8363371976116527,10377.0,2182.0,0.556,Netflix; ZachXBT,What will be the top US Netflix show this week?
+0x396f35c4d4f84c0a6c5f3b13e40e1de550367f78,2,1,1.098,0.8370660799004761,5650.0,-1650.0,0.549,Lighter; MrBeast,Will MrBeast's million-dollar puzzle be solved by.
+0x682dbb961b8b4c4c99d9d56557d5ad68847e4cd6,2,1,0.868,0.8411227126678842,3358.0,-1586.0,0.434,Statistics agency release; Studios (box office),Price of Dozen Eggs in March?
+0xc7d3d8cff878825319630125395fe7ff62230abb,2,1,1.166,0.8421245375048221,8503.0,-6249.0,0.583,Academy; Tesla,Oscars 2026: Best Picture Winner
+0x53a05a2302d821739f07fbe38c05f466bf88a760,2,2,1.838,0.8438005819090227,6743.0,2704.0,0.919,Lighter,What day will the Lighter airdrop be?; Lighter airdrop by...?
+0xff9152ac8cb6260419ea8940248177083aceab3a,4,3,3.124,0.8442568745957687,17458.0,4936.0,0.781,Lighter; Protocol team; Tesla,Tesla launches unsupervised full self driving (FSD; Will DraftKings launch a prediction market in 2025; Will the Gävle Goat burn in 2025?
+0x8e8cf968a888c72a45627be3660d1c815d4c6657,4,3,3.203,0.844843389225938,32551.0,4945.0,0.801,Lighter; MegaETH; TV production; edgeX,Culinary Class Wars: Season 2 Winner; Will edgeX launch a token by ___?; Lighter airdrop by...?
+0x938673ccaa2dabaab91080c0c591628187bbfdfe,2,1,1.041,0.8457269965365111,4980.0,-483.0,0.52,Academy; ByteDance / US government,Oscars 2026: Best Actor Winner
+0xfa5ce77422ae87a54153df7ddc61974a18985226,2,1,1.238,0.8553255342443733,4149.0,912.0,0.619,ByteDance / US government; Studios (box office),"""Avatar: Fire and Ash"" Opening Weekend Box Office"
+0x0c97325a81ad05c6b58ae30d12eaaec1b8451b68,2,1,1.222,0.8554288838749126,2267.0,-832.0,0.611,Google; TIME,What day will Gemini 3.0 be released?
+0xb1a279adb096d316b1b168993e8ed976d3cd372a,6,2,2.725,0.8572590059967617,54988.0,-27582.0,0.454,Google; Lighter; Netflix; Podcast / show (what is said or released); ZachXBT,Which crypto company will ZachXBT expose for insid; #1 Searched Person on Google this year?
+0x8aeca29564bc5a2d2ecc02cf025305c418a71158,4,1,1.438,0.8593278520651569,10278.0,-2182.0,0.36,Academy,Oscars 2026: Best Actor Winner
+0x17ce7c9a7f768bfa98946caf7d64c9e051f5beec,2,1,1.015,0.8597604802237157,32353.0,359.0,0.507,Google; xAI,#2 Searched Person on Google this year?
+0xcd71fd5370880f3d92bb941e628c05840fe0d127,3,1,1.33,0.8597743416865853,22492.0,-10320.0,0.443,Artists and labels; Netflix; Tesla,Tesla launches unsupervised full self driving (FSD
+0xaf9f43cd760492b6fb0853e4d79d7fcf1314f6a3,4,1,1.515,0.860068378721082,21632.0,-3438.0,0.379,Academy; Studios (box office); TIME,Oscars 2026: Best Actor Winner
+0xdc09c0fdf3e8b550faaaa96e0e7c74ef938a9024,2,1,1.246,0.8638030100582228,5317.0,-1541.0,0.623,Company (earnings call); xAI,SpaceX and xAI merger officially announced by June
+0x246b6f2cf1eb3c74ab82b5d7288ef49baeed1196,2,1,1.27,0.8667398971423901,6175.0,-1813.0,0.635,Google; MrBeast,Will MrBeast's million-dollar puzzle be solved by.
+0xd6966eb1ae7b52320ba7ab1016680198c9e08a49,2,1,1.26,0.8679576683923238,15369.0,2301.0,0.63,Halftime show producers and performers,First song at 2026 Big Game Halftime Show?
+0x327ab305f73bd95467efbf2f57a2e1df919699bf,2,1,1.157,0.8683450471962835,7987.0,-1698.0,0.579,Academy,Oscars 2026: Best Picture Winner
+0xc8ab97a9089a9ff7e6ef0688e6e591a066946418,3,2,2.19,0.8699777906946955,4477.0,616.0,0.73,Studios (box office); Tesla,"""I Can Only Imagine 2"" Opening Weekend Box Office; Who will replace Musk as Tesla CEO?"
+0x94d99ddf2dd3e64f7631633e4f516a1bad17870e,2,1,1.278,0.8713753856049918,3844.0,-1134.0,0.639,Studios (box office),"""Avatar: Fire and Ash"" Opening Weekend Box Office"
+0x4aaefd543cc6519c12748669f5e4b5daedcdd563,3,1,1.416,0.8728262460262326,5256.0,-3133.0,0.472,Netflix; Studios (box office); TV production,Dancing with the Stars Season 34: Winner
+0x5b6331e7ff0831a3fe2ed12004747db1a9c911a4,2,1,1.286,0.8729375241955926,53474.0,-817.0,0.643,OpenAI; ZachXBT,GPT-5.5 released by...?
+0x3c593aeb73ebdadbc9ce76d4264a6a2af4011766,6,2,2.805,0.8733626468583515,24357.0,-3637.0,0.468,Halftime show producers and performers; Netflix,Who will perform at 2026 Big Game halftime show?; What will be the top global Netflix show this week
+0x414b394fbf7a06d3efc58934bd1602ff08c80d3f,2,1,1.15,0.8755322065724989,122396.0,-112197.0,0.575,Academy; Google,Oscars 2026: Best Actor Winner
+0x41ab5a4cee5f6405e2e901693f09a1a39abe6473,4,2,2.543,0.8787450605320922,10224.0,-4888.0,0.636,Google; MegaETH; Protocol team,Will DraftKings launch a prediction market in 2025; What day will Gemini 3.0 be released?
+0x991b8cdcdc18b74eef8db47a9e89ff0f17a4f19a,3,1,1.444,0.8789940066077987,15947.0,-12132.0,0.481,Halftime show producers and performers; Lighter; Statistics agency release,How many jobs added in September?
+0x63bf159cea68e4cdb63a66140a249d19cf8ee319,2,1,1.299,0.8797359622690082,4408.0,-1378.0,0.65,Halftime show producers and performers,First song at 2026 Big Game Halftime Show?
+0xf7142dbb370851b09f03d42e6013a16a866c74d6,3,2,2.339,0.8802018980071904,12165.0,-5824.0,0.78,ByteDance / US government; Google; Studios (box office),Which movie has biggest opening weekend in 2025?; Gemini 3.0 released by...?
+0xe0ac9addc56c19e771a0524f5d172af4d7a476ff,2,1,1.304,0.8811625165288676,48488.0,-23488.0,0.652,Halftime show producers and performers,First song at 2026 Big Game Halftime Show?
+0x45670b57336cefce56a327a657848b8fb84f6731,2,1,1.3,0.8812741518151697,49857.0,10023.0,0.65,Halftime show producers and performers,First song at 2026 Big Game Halftime Show?
+0xdaef2be2a19ad331737d06545f85615b094554e9,2,1,1.225,0.8818633654195747,17643.0,316.0,0.613,ByteDance / US government; TIME,Will TIME's Person of the Year for 2025 be a woman
+0xeb67bdb79f334428c326cb7f78398b439f37e62a,2,1,1.228,0.8844827997573865,3127.0,-884.0,0.614,Netflix; Protocol team,What will be the top US Netflix show this week?
+0x6aa756bf6a8740ddff8e1d9876daaa3bfcca5455,3,1,1.451,0.8849699800523478,8337.0,-4538.0,0.484,Halftime show producers and performers; Studios (box office),First song at 2026 Big Game Halftime Show?
+0x16bd7cc71f6da1e77d1d8255677abc75b9bae288,2,1,0.986,0.8854333646061725,5777.0,889.0,0.493,Lighter,Lighter airdrop by...?
+0x20f2885308bed6377bf14d31fca705825875a981,2,1,1.299,0.8877929459049531,5515.0,-2660.0,0.65,Google,What day will Gemini 3.0 be released?
+0x616aa60e82091b375c7bfbf89152c920f4c76104,3,1,1.536,0.8878514958802908,6173.0,-2442.0,0.512,Google; Halftime show producers and performers,Who will perform at 2026 Big Game halftime show?
+0x04dcbd9b805b220a9b2d27e4d9e649ed07902387,6,2,2.867,0.8885502880947206,13836.0,3165.0,0.478,Halftime show producers and performers; Statistics agency release; The Game Awards; US BLS (CPI release),November Inflation - Annual; December Inflation US - Annual
+0x858fdc3715968f767dedaeb64ca08a866ee99b6e,2,1,1.213,0.8894011336735095,3992.0,1758.0,0.606,Google,Gemini 3.0 released by...?
+0x225b7c9aaf6108ded29b9fda9939aa671ef6422a,2,1,1.189,0.8919986456576161,7439.0,-279.0,0.595,OpenAI; TIME,Will OpenAI release a new frontier model by...?
+0x596ac7863897df6610ccefc5a7bec753b0074207,2,1,1.302,0.8936312862722512,35005.0,-16228.0,0.651,Google,What day will Gemini 3.0 be released?
+0x54b56146656e7eef9da02b3a030c18e06e924b31,2,1,1.109,0.8951993151235045,11716.0,-86.0,0.554,MrBeast; TIME,Will MrBeast's million-dollar puzzle be solved by.
+0x23b0f7c122e8c436fcdc8bf2f7e63cd4d21113a3,2,1,1.343,0.8958900138542187,11321.0,-5321.0,0.671,ZachXBT; edgeX,Will edgeX launch a token in 2025?
+0x2cc711083e3dac99ef2a9203cd2630e764be5536,2,1,1.081,0.897907537652169,3814.0,414.0,0.541,Recording Academy,Grammys: Record of the Year Winner
+0x8de0ee3ce923e4ae28b9745a652797eaea8887a0,2,1,1.297,0.8982425127046111,12367.0,-6332.0,0.649,Academy; Google,What day will Gemini 3.0 be released?
+0x4cb5ec560735efca23f76f2dd152b74bc6a9b536,2,1,1.278,0.8985199994245877,34165.0,5994.0,0.639,The Game Awards; ZachXBT,Game of the Year 2025
+0x49a7a47dd73bfad5480dace52ee599f3046a5f17,2,1,0.914,0.9003520472158899,4290.0,-2932.0,0.457,Google,Gemini 3.0 released by...?
+0xbfd8463ef064029a573bc6f3fb5a35500dd00fe9,3,1,1.575,0.9007562907690831,10429.0,-6352.0,0.525,US BLS (CPI release),October Inflation - Annual
+0x4a2be7a7e6e3b41dc2de00706b4c09660ca9af20,2,1,1.149,0.9008468405980649,7209.0,-3209.0,0.575,MrBeast; Protocol team,Will MrBeast's million-dollar puzzle be solved by.
+0x8ee24691a7fe68267d0108ec8d5ebde5ea39bea6,3,1,1.471,0.9022398582328887,20410.0,-17915.0,0.49,Lighter; MegaETH,Lighter airdrop by...?
+0x5652090d21c85a9d1ca5b6a41fe07f3099fb00c9,2,1,1.375,0.9024089746845593,4398.0,-2924.0,0.688,MicroStrategy; TIME,Will MicroStrategy hold 680k+ BTC by December 31?
+0xcb14ea66fe71f23b5426d05b6db4b86dc34cbd17,2,1,1.376,0.9055727894731429,8835.0,-1438.0,0.688,Academy,Oscars 2026: Best Picture Winner
+0x97f3f9f15c0063710c60d3ac9c40d17f4ba60eba,3,1,1.589,0.9067362324780355,12800.0,-2590.0,0.53,Netflix; Studios (box office),Which movie has biggest opening weekend in 2025?
+0x06dcaa14f57d8a0573f5dc5940565e6de667af59,2,1,0.996,0.9070219476385845,37358.0,12642.0,0.498,Studios (box office),"""Avatar: Fire and Ash"" Opening Weekend Box Office"
+0xfdaa33b0693b92be6d852997d2d620b3f2958420,3,1,1.319,0.9093375839058094,27346.0,-17346.0,0.44,Google; Lighter; Monad,Lighter airdrop by...?
+0xc5ef8585a888081803fc8fb68b6abc1e2f12be38,3,1,1.618,0.9093813335348384,8902.0,1548.0,0.539,Studios (box office),"""The Strangers - Chapter 3"" Opening Weekend Box Of"
+0x70ae7f590d17dc6d2f2ec84240dd8e6929b831bc,2,1,1.343,0.9099864752370597,2140.0,-712.0,0.671,Lighter; ZachXBT,Lighter airdrop by...?
+0x353c33595988322b954b7fa8ff71d9fb254a2af5,2,1,1.312,0.9100757419359944,3295.0,-360.0,0.656,Studios (box office); Tesla,How many Tesla deliveries in Q1 2026?
+0x1d8c256b15d3cd1f5db221e70c77f552eb8d757a,2,1,0.917,0.9101549026789943,6392.0,-104.0,0.459,Netflix; SpaceX,How many SpaceX launches in January?
+0x31c518f864d1394361fec967b3daa9093a86ede4,2,1,1.326,0.9101961302945473,7912.0,338.0,0.663,Academy; Poker tournament,2025 National Heads-Up Poker Championship Winner
+0x9c81f8b19cfaa3ab18b4920aace612ea45e74d55,3,1,1.636,0.91263271378159,8813.0,-723.0,0.545,Exchange listing; Lighter; ZachXBT,Lighter airdrop by...?
+0x44d4c6f385f1b0b738369e5a0b4ae4030e401970,2,1,1.41,0.9130000004625927,3262.0,-373.0,0.705,Halftime show producers and performers,First song at 2026 Big Game Halftime Show?
+0x7b75e76b13a8d792bd4ce25d76a50be61ced3fd1,2,1,1.23,0.9136613448751418,3332.0,301.0,0.615,MrBeast; OpenAI,What day will OpenAI next release a new frontier m
+0x53b480df4a4d5227a5d6deb58e844548f5bd0139,2,1,1.377,0.9148967369186488,4893.0,-2385.0,0.689,Protocol team; xAI,Fanduel launches prediction markets with CME by en
+0xb8cb99744a121190b46d6a6f39bfcf52b6928f46,2,1,1.418,0.9152330869170858,3384.0,-1884.0,0.709,Academy,Oscars 2026: Best Picture Winner
+0x59f1bead500fca3db9483f76fba8832e3c0ca693,2,1,1.397,0.9154378057439657,7975.0,-2976.0,0.699,Google; Studios (box office),Google Gemini 3 score on Humanity’s Last Exam by J
+0x1d7fde668dd56ace7c3c2219e88f5bd4c663a878,2,1,1.418,0.915461349690417,22127.0,5768.0,0.709,Google; Halftime show producers and performers,Who will perform at 2026 Big Game halftime show?
+0x011f2d377e56119fb09196dffb0948ae55711122,2,1,1.217,0.9166234461972547,48935.0,-3773.0,0.609,Academy,Oscars 2026: Best Film Editing Winner
+0x5b69f556ea2e5ad37d14212d45e00ece08f6e094,2,1,1.418,0.916897237020068,9030.0,-4191.0,0.709,Halftime show producers and performers,First song at 2026 Big Game Halftime Show?
+0x74e4acfd9ea43aee54a2fd7b0391c1f0140ec23f,2,1,1.41,0.9171539393908339,7132.0,1601.0,0.705,Google; Lighter,Lighter airdrop by...?
+0x59756bfa777740d93ddbc86d17336a6f40c46820,2,1,1.36,0.9172000009056869,2641.0,-1182.0,0.68,Academy; Google,Oscars 2026: Best Picture Winner
+0x54fde20fa60e932fc480071e05695b42caa94ac3,2,1,1.411,0.9209863364420399,5924.0,-381.0,0.705,Company (earnings call),Will Hims & Hers Health (HIMS) beat quarterly earn
+0xdc03d611e5bcc9f1c87edb95edeb91671471804c,3,1,1.433,0.9217747415834271,11713.0,-7338.0,0.478,Lighter; Studios (box office); US BLS (CPI release),"""Avatar: Fire and Ash"" Opening Weekend Box Office"
+0x7a6192ea6815d3177e978dd3f8c38be5f575af24,6,2,2.748,0.9218298775585174,9788.0,-5169.0,0.458,Academy; ByteDance / US government; Google; OpenAI; Tesla; edgeX,Tesla launches unsupervised full self driving (FSD; Will edgeX launch a token in 2025?
+0xc62a4388d2b88dd76dc372818b799087f40bc2c7,2,1,1.344,0.9220997359693632,26806.0,66.0,0.672,Lighter,Lighter airdrop by...?
+0xf1ef8705e9f63c790c6fffd6329aea7011718cd6,2,1,1.306,0.9227160680679507,6858.0,-690.0,0.653,Halftime show producers and performers; MrBeast,Will MrBeast's million-dollar puzzle be solved by.
+0x78048aa26ac1967566b8ed11910b529e5f2d7025,7,3,4.147,0.9228733891085774,169524.0,-25321.0,0.592,Academy; Halftime show producers and performers; Recording Academy,Oscars 2026: Best Actor Winner; Grammys: Album of the Year Winner; Grammys: Best New Artist Winner
+0x25257a6a89dba93dd0c536b6279365632a4eb919,2,1,1.433,0.9240119589747215,2490.0,-949.0,0.717,College of Cardinals; Netflix,Which country will Pope Leo visit first?
+0x28ca4e9a04531f2eac0c2770f95db4e1c6a65d19,5,2,2.639,0.9241932581744262,14932.0,-1990.0,0.528,Academy; Podcast / show (what is said or released); Recording Academy; TV production,Grammys: Song of the Year Winner; When will the next episode of the UpOnly podcast b
+0xcfcabcd88df9e0bebfc4347a86c4686e7cb78b3a,2,1,1.433,0.9246861608589808,7818.0,182.0,0.717,Academy; MrBeast,Oscars 2026: Best Picture Winner
+0xfe4a2942a8385548201d8665233daec4d6a5bc74,2,1,1.453,0.925509203943844,18835.0,-3235.0,0.727,Halftime show producers and performers; Protocol team,First song at 2026 Big Game Halftime Show?
+0xbf5a022e9f4bc8aae7b6f60eec23d41d6ff9b27b,2,1,0.931,0.926027063694272,54935.0,3756.0,0.465,Lighter; Netflix,Lighter airdrop by...?
+0xb89881540b8154847ad6e7545e2a60d76b8f1288,2,1,1.229,0.9271600348298281,2876.0,-584.0,0.614,Google; TIME,Top 5 Most Searched People on Google 2025
+0x7fe68cbaca0b778dab7c1adbb9992bb1f4f6b39e,2,1,1.465,0.9291666800392739,18441.0,2495.0,0.733,Google,What day will Gemini 3.0 be released?
+0x8563d0f3f8261029f61b4dca2ce11f2ff86af21e,2,1,1.419,0.9304430764360329,33353.0,9462.0,0.71,Google; Netflix,Gemini 3.0 released by...?
+0x49dd109f63a08ca0abd31bc9f89fc5507d2a2a32,7,2,3.198,0.9305453289906693,39505.0,-9455.0,0.457,Academy; Netflix; TIME,What will be the top US Netflix show this week?; Oscars 2026: Best Actor Winner
+0xfacd5eb6566d469f71fb42415177c74eb27d9109,2,1,1.374,0.931643976831008,5757.0,2337.0,0.687,Google,#1 Searched Person on Google this year?
+0x955c9661bf6e010beff0ba896a49f715a8c8990f,7,3,4.313,0.9317828120308504,158563.0,15966.0,0.616,Studios (box office),"""Avatar: Fire and Ash"" Second 3-Day Weekend Box Of; ""Avatar: Fire and Ash"" 3rd Weekend Box Office; ""Zootopia 2"" 5-Day Opening Box Office"
+0x4e25605fd905e9972efc0f4d8814530c655cd7a7,2,1,1.467,0.9326257146838863,3431.0,-1413.0,0.733,OpenAI; Poker tournament,2025 National Heads-Up Poker Championship Winner
+0x88b6e6704a2c3bdff2a7b21ce6b1b2e8f3343cff,2,1,1.285,0.9332082262311303,49584.0,13238.0,0.643,Google,Gemini 3.0 released by...?
+0x9dd9e18b9dcc393705e73966bc79eccbbd9108bd,7,4,5.184,0.9337290391801251,24799.0,-135.0,0.741,Halftime show producers and performers; Statistics agency release; Tesla; US BLS (CPI release),January Inflation US - Monthly; January Unemployment Rate; How many Tesla deliveries in Q4 2025?; November Unemployment Rate
+0xe6ed4c630dfa0380cf9add8a2c44fa34832007ea,2,1,1.488,0.9344791365755647,3350.0,-1350.0,0.744,Academy,Oscars 2026: Best Picture Winner
+0x926df8dd0519e7408636170f3a02989c4e75635e,2,1,1.499,0.9372960131210999,39707.0,-38368.0,0.749,Academy; Recording Academy,Oscars 2026: Best Picture Winner
+0x37b46a9d45509eed664e302eb70b14ffed50d5e5,7,2,3.278,0.93747882668494,24641.0,-5404.0,0.468,Google; Netflix; Statistics agency release; US BLS (CPI release),January Inflation US - Monthly; What will be the top US Netflix show this week?
+0x19e27eeb3641ae664e77dbb80c86021f048ece3c,2,1,1.5,0.9375,8208.0,-132.0,0.75,Academy,Oscars 2026: Best Picture Winner
+0x4e374c1749ee2a672ffd2deea58c4b041457cccb,2,1,1.468,0.938192845051105,6164.0,-1263.0,0.734,Netflix; Synthetix (competition organizer),Who will win the Synthetix trading competition?
+0x3abffa6d0b8a22423a66064ca458499225feb143,2,1,1.49,0.9387970072583239,6727.0,-5282.0,0.745,Google; Synthetix (competition organizer),What day will Gemini 3.0 be released?
+0xe828957de161efdff4318de1cf1d9716a1e45cea,2,1,1.507,0.9393039263670928,10885.0,621.0,0.754,Academy; Google,Oscars 2026: Best Picture Winner
+0xe72bb501df5306c75c89383d48a1e81073fbb0a0,3,1,1.68,0.9393196494470287,6625.0,-3965.0,0.56,Academy; Recording Academy,Oscars 2026: Best Live Action Short Film Winner
+0x05fdb3dcb7f2a4c84d9a9aba835d91f6719c50c9,2,1,1.496,0.94225404977727,3868.0,-37.0,0.748,Lighter; Protocol team,Lighter airdrop by...?
+0x8f49c70ce8e353c0531d39f5448f0ba5f561bf8d,2,1,1.519,0.9428210001824973,5374.0,-1128.0,0.76,Academy,Oscars 2026: Best Picture Winner
+0x81525952f172646a4104030e9a9ef1e769c7bfda,8,4,5.462,0.9441002963844751,26767.0,-404.0,0.683,ByteDance / US government; Google; Recording Academy; Studios (box office); TIME,"""Avatar: Fire and Ash"" total domestic gross by Jan; Highest grossing movie in 2025?; TikTok sale announced by...?; Gemini 3.0 released by...?"
+0xeface9902242b0399856f981600b907dcc9bc9a1,12,6,7.863,0.9457890920892424,32466.0,2713.0,0.655,Academy; Award body; Google; Recording Academy; Tesla,Golden Globes: Best Motion Picture - Non-English L; BAFTA Film Awards: Best Film Winner; Will Tesla launch robotaxis in California in 2025?; Oscars 2026: Best Film Editing Winner; Grammys: Album of the Year Winner; Grammys: Song of the Year Winner
+0x438731e710e0c0117e21a72dc2011a3904422b3d,2,1,1.53,0.9459862756026238,2252.0,-953.0,0.765,Academy; Recording Academy,Grammys: Album of the Year Winner
+0x07034b6eba7b0fcd1f9b5b98382a649beb1bf707,2,1,1.368,0.9462758046683833,41774.0,-22007.0,0.684,Studios (box office),Highest grossing movie in 2025?
+0x781caf04d98a281712caf1677877c442789fdb68,4,1,1.753,0.9508082885547546,25355.0,-14627.0,0.438,Academy; Recording Academy,Grammys: Song of the Year Winner
+0xa9e37dc9a42a5bd083e584dbbcde6723033c706f,2,1,1.53,0.9537765633734743,4996.0,530.0,0.765,Lighter; ZachXBT,What day will the Lighter airdrop be?
+0xa67685fa5213fd8167977bfb7b3f50c06d511c22,5,1,2.235,0.9573475187458107,13275.0,-1276.0,0.447,Academy; MrBeast; Studios (box office),Oscars 2026: Best Cinematography Winner
+0x10b30364936b03d26b3fd01a63d1f991454b40d4,3,1,1.842,0.9588445788932926,11580.0,-9580.0,0.614,Company (earnings call); MegaETH; OpenAI,Will OpenAI release a new frontier model by...?
+0x9ddfa4d5b954379a03d19f87df36b9820b862c83,3,1,1.964,0.9593735647422261,8388.0,437.0,0.655,Netflix; Studios (box office),What will be the top global Netflix show this week
+0x0dd60a6ddeea6f93659789cac7af6a9d12835f62,2,1,1.605,0.9611138494440542,4069.0,-319.0,0.802,Award body,Golden Globes: Best Actor – Musical or Comedy Winn
+0x0562e01b3c3e65bb93bf0de32f02cec238a79d66,4,1,2.024,0.9619287666035747,7727.0,-2066.0,0.506,Academy; Artist release; MrBeast,Will MrBeast's million-dollar puzzle be solved by.
+0xafe2d777bf1d2f462933e737b07da2447e1de839,2,1,1.236,0.9619995920036863,2782.0,-1096.0,0.618,Lighter; US BLS (CPI release),November Inflation - Annual
+0x742c15c9efc375670f028f6cc01e4ee3a3b6acc0,3,1,1.901,0.9620409918064325,7909.0,-2445.0,0.634,Academy; Netflix; Recording Academy,What will be the top US Netflix show this week?
+0x0aae5c4ec45339a64a1dd2fe4ba98c2a19eb251c,3,1,1.945,0.963981761768122,12189.0,-3967.0,0.648,Google; Protocol team; Statistics agency release,Will DraftKings launch a prediction market in 2025
+0x7bb244d0c70293e66dee84f3d0623fbbbf7d682c,5,1,2.199,0.9642340059685294,50789.0,-8187.0,0.44,Academy; Studios (box office); TIME; Tesla,Oscars 2026: Best Picture Winner
+0x2375550d3b98ce364476c81f663a0b878cb0691f,8,3,4.803,0.9676859162214945,17236.0,-4551.0,0.6,Academy; Award body; Halftime show producers and performers; MrBeast; Statistics agency release,The Actor Awards Winner: Best Supporting Actor - F; BAFTA Film Awards: Best Film Winner; March Unemployment Rate
+0x7177a7f5c216809c577c50c77b12aae81f81ddef,3,1,1.802,0.9697582508587822,15412.0,-9112.0,0.601,Academy; Award body; US BLS (CPI release),December Inflation US - Monthly
+0x7702028f87deda0ceefea619209ece9630669791,3,1,1.909,0.9729672365043385,46497.0,-33257.0,0.636,Academy; Recording Academy,Grammys: Best New Artist Winner
+0x8ba2b865840fdb4bdd1ddaedb4f0307b4301632c,2,1,1.623,0.9729963617532446,19589.0,3161.0,0.811,Google; Halftime show producers and performers,Gemini 3.0 released by...?
+0xe2b1fc269d0c2e27da11fadd1d9596fe28227d2a,5,1,2.449,0.9758317406648834,66092.0,-47658.0,0.49,Studios (box office),"""Zootopia 2"" 5-Day Opening Box Office"
+0x134a63b764ac7b008356e8db1857db94e6b09e42,2,1,1.241,0.976407114530212,12217.0,-6360.0,0.621,Academy,Oscars 2026: Best Live Action Short Film Winner
+0x0ee43574468bbffe8b1cca1c5236ef712452276f,3,1,1.75,0.977281051875679,7142.0,-5142.0,0.583,Google; Lighter; Studios (box office),What day will the Lighter airdrop be?
+0x9a3fa403a6666eef75f92f181fcf13f9c051914a,2,1,1.273,0.9782544985750815,3304.0,2585.0,0.637,MrBeast; Recording Academy,Who will perform at the 2026 Grammys?
+0xbacd00c9080a82ded56f504ee8810af732b0ab35,4,1,2.362,0.9816295790089695,51968.0,-28929.0,0.59,Academy; Google; SEC (ETF approval); ZachXBT,Oscars 2026: Best Picture Winner
+0x662244931c392df70bd064fa91f838eea0bfd7a9,2,1,1.7,0.9823196977922048,51742.0,2683.0,0.85,Google; TIME,#1 Searched Person on Google this year?
+0x1b465337d65eea5544681753fe454142968c78bd,5,1,2.777,0.9856013300337279,14497.0,-11981.0,0.555,Google; OpenAI,Will ChatGPT reach 1b monthly active users in 2025
+0xad529df14c293d77984a0137990a1441b25211ac,2,1,1.169,0.9863852556675919,11382.0,2444.0,0.585,Google; TIME,#1 Searched Person on Google this year?
+0xe50426e53bc1485ee7d1ae741c606e2b679770ef,3,1,2.186,0.9867186183438619,25690.0,-6301.0,0.729,Google; The Game Awards,Game of the Year 2025
+0x1e82e3eb816aaf755ac9b44bc9d98f01b08aaf92,2,1,1.732,0.990537194501008,2387.0,-166.0,0.866,Netflix; Studios (box office),What will be the top US Netflix show this week?
+0xa96c14b37ac162284e1b45eb22052aa1bf3dd1c7,2,1,1.725,0.9906053442451163,23458.0,2944.0,0.862,Lighter; ZachXBT,Lighter airdrop by...?
+0x99d4068c3b718ac2182cc65f8aa1d7a979efc2c6,2,1,1.785,0.9914871708173187,3349.0,355.0,0.893,Academy,Oscars 2026: Best Cinematography Winner
+0x5e39013a1d7c4b502ad2ea073d7e8a0469ca352c,2,1,1.841,0.9941721558845744,4172.0,-492.0,0.92,Studios (box office),"""The Super Mario Galaxy Movie"" Opening Weekend Box"
+0xda737a656dd487c3ba95d6577d1fec2c61414d41,2,1,1.675,0.9949745660767775,7104.0,-5022.0,0.837,Studios (box office),Highest grossing movie in 2025?
+0x2bc7e939bf48259488c991b095977d1f3beee411,2,1,1.607,0.9957472402267965,3161.0,-1049.0,0.803,US BLS (CPI release); ZachXBT,January Inflation US - Monthly
+0x69e7ad68b5f11e97927e4bd938baf7dfb60bd3b0,8,1,3.699,0.9982435135359771,27043.0,-18859.0,0.462,Academy; Award body; US BLS (CPI release),Golden Globes: Best Motion Picture – Drama Winner
+0x44fd6c291a43287728329b9b59c0a75c02c9b634,2,0,0.833,0.9999999999999998,6944.0,-5926.0,0.417,Halftime show producers and performers; Studios (box office),
+0x5ae75bcb9c848482defa43543cd2e17063133e12,3,0,1.305,0.9999999999999998,8011.0,-8011.0,0.435,MrBeast; Studios (box office),
+0xf9b71663d723d28fa455db659098e1dacde860a4,2,0,0.462,0.9999999999999999,2510.0,-2510.0,0.231,TIME,
+0x9690d9f51b618222c29567c3b39aac2935a5f2d5,3,0,1.314,0.9999999999999999,10308.0,-10278.0,0.438,Studios (box office); TIME,
+0xabf0b1a1142b88b0dfec139fcb7ef2f601a2da21,3,0,1.189,0.9999999999999999,19419.0,-19336.0,0.396,Lighter; Protocol team,
+0xc0924abade09c672e8ff3e9d9e9c4704e86a0cd9,2,0,0.553,0.9999999999999999,3113.0,-1537.0,0.276,Artist release; Netflix,
+0x6b0426167e11e1127e59242c1f3fff8e74b06549,2,0,0.56,0.9999999999999999,11604.0,-11604.0,0.28,Lighter; Stable,
+0x5ef22d20b4a452dcadbd0e59e7309a43e2fbf473,3,0,0.674,0.9999999999999999,10165.0,-10165.0,0.225,Google,
+0xd7a58948a0aba3015f057ab4ecc5bef039e47c26,3,0,1.051,0.9999999999999999,6537.0,-6537.0,0.35,Halftime show producers and performers; Recording Academy,
+0xd588eb270ebafa164f1295f0795491ec626acec0,2,0,0.622,0.9999999999999999,4614.0,-1570.0,0.311,Lighter; ZachXBT,
+0x4a1e3e68c188d68f5bd7ac9692d836af0c8086d3,2,0,0.923,0.9999999999999999,4299.0,-2295.0,0.461,Academy; Google,
+0x43cfb584c8bfa7f322ea258e251bd656b30788fa,3,0,0.778,0.9999999999999999,30043.0,-30043.0,0.259,Google,
+0x44e9ae72c529175ec5fbb8c2e4a46a2e8b625798,2,0,0.159,0.9999999999999999,6755.0,-6755.0,0.079,Studios (box office),
+0x45c3355ac134bcd4caccc726e1c59814e8d042f9,2,0,0.368,0.9999999999999999,5432.0,-5432.0,0.184,Studios (box office),
+0xee1706b93845d50ea60e49219be7311a2ebb6ea1,2,0,0.5,0.9999999999999999,34129.0,-34129.0,0.25,Lighter; ZachXBT,
+0x510904c9a58f5c5ad799a1b44947077564175e9c,4,0,1.479,0.9999999999999999,12372.0,-12172.0,0.37,Academy; Google; Tesla,
+0x559cd7e0e4b452a87774cdf0dba17164ca61b1d0,2,0,0.408,0.9999999999999999,3986.0,-3986.0,0.204,Lighter,
+0xdc4c4638d6da242bcdd1f41d190db5c35c30dbd5,2,0,0.417,0.9999999999999999,12356.0,-6427.0,0.208,US BLS (CPI release),
+0xfed7789574abf770679d6a1dc7f31069892c043e,3,0,0.963,0.9999999999999999,8879.0,-4632.0,0.321,Recording Academy,
+0x235e75bafc6c7cc39a1fcc454e7034c1b5845673,2,0,0.501,0.9999999999999999,3224.0,-3218.0,0.251,Google,
+0xefc16fbfcf59943f3fd43c6bc01bddbda007dfcd,2,0,0.631,0.9999999999999999,7512.0,-7512.0,0.316,Artist release; Artists and labels,
+0x1d6d98a6e64c7cbd046979b59d271bb0372f7b9a,2,0,0.451,0.9999999999999999,6806.0,-6806.0,0.225,Google; Stable,
+0x1bc0d88ca86b9049cf05d642e634836d5ddf4429,3,0,1.037,0.9999999999999999,30878.0,-23830.0,0.346,Academy,
+0xc363b97a521d1748886cd8e638548458db0f9fd8,2,0,0.615,1.0,4105.0,-4105.0,0.308,Academy; Studios (box office),
+0xb72b95c3efd3cfec3858e4baa7e1b978ab30f4e0,2,0,0.407,1.0,2940.0,-2940.0,0.204,Google; TIME,
+0xc684828f6b03487759ced2ebdd975f91f3532228,3,0,1.254,1.0,14745.0,-11893.0,0.418,Academy; Netflix; Recording Academy,
+0x04606ec8905be643e403a9dd35d293d56e0f8d22,2,0,1.068,1.0,8438.0,-7038.0,0.534,ByteDance / US government; Protocol team,
+0xbc976f6f77024fa406f86dc87c77754caa78fd78,2,0,0.708,1.0,6957.0,-6957.0,0.354,Lighter; OpenAI,
+0xbad26fe5458e6219cec3e40272760e275e835296,2,0,1.004,1.0,20337.0,-4133.0,0.502,Google,
+0xbaa704e175da091cb1bdbcd0dce313519f3152b4,2,0,0.506,1.0,7633.0,-7633.0,0.253,Google,
+0xfba9b1e82bcb83e083cc6019947b3ffdcddf0a15,2,0,0.14,1.0,3840.0,-3840.0,0.07,OpenAI; Studios (box office),
+0xfd0edcf98038ecfa305297a6936531774c77bbff,2,0,1.445,1.0,3857.0,-3857.0,0.723,Academy,
+0xfbcab661183eb79651d32e410539fed3396c3b1e,2,0,0.51,1.0,4867.0,-4867.0,0.255,OpenAI,
+0xfc081d2dab43d97ee05b624e2166808ad3e96be7,2,0,0.586,1.0,2825.0,-2289.0,0.293,MicroStrategy; TIME,
+0x901074f5c4f568e9283e1c597e07d6275e4132a0,2,0,0.478,1.0,7291.0,-7291.0,0.239,Google,
+0x905790476ecb8f5408a0e41871126837c8efc47e,2,0,0.49,1.0,12403.0,-12403.0,0.245,Google,
+0x90ed5bffbffbfc344aa1195572d89719a398b5bc,2,0,0.487,1.0,19252.0,-14222.0,0.244,Company (earnings call); Halftime show producers and performers,
+0x9ad091ca2e8f1bd69f27662edcb49dceeaa5bf3d,2,0,0.89,1.0,7529.0,-7529.0,0.445,Monad; Podcast / show (what is said or released),
+0x82ed2e2773e4a817797e4cbf81b12842e2beb788,2,0,0.35,1.0,6081.0,-5149.0,0.175,Netflix; Recording Academy,
+0x82a805f8faf8bfcbf836474d2d6b51061d4b6c09,2,0,0.59,1.0,4870.0,-4870.0,0.295,Google,
+0xcf883073632c08b63b6fe3df3c79832b8b989ee7,2,0,0.28,1.0,11127.0,-11127.0,0.14,Recording Academy; Studios (box office),
+0xc8caa4b9d7b8d61c1eead1f6d7130c74f8e2960b,2,0,1.249,1.0,3749.0,-3749.0,0.625,Netflix; Studios (box office),
+0x78cdf08a701e840dc35359823aabf157c64f450c,2,0,0.396,1.0,3601.0,-3601.0,0.198,Academy,
+0x7e3ba7df0cfb7d4ee3fc83864b64de2f6cda5d31,2,0,0.275,1.0,2524.0,-2524.0,0.138,Lighter; Recording Academy,
+0x777d064a59ff513891eec3841e76297f060047cc,2,0,1.171,1.0,49991.0,-49991.0,0.586,Studios (box office); US BLS (CPI release),
+0x7845161180695b5741fa3d71f203eaaac497417b,2,0,0.628,1.0,7563.0,-7563.0,0.314,Google; Studios (box office),
+0x76b46aac135ec281c38635110db7974854d6ca9b,3,0,0.547,1.0,11300.0,-11300.0,0.182,Google; Studios (box office),
+0xd71a00e4cd4c7caeedaad16b1b16eae72cbd78c9,2,0,0.599,1.0,2997.0,-392.0,0.299,Google; TV production,
+0xc853b675bc673dc708d4b7e7c050efb486ee9d37,2,0,1.634,1.0,2843.0,-2190.0,0.817,Academy,
+0x858b7712af632772f0a1e64b156a309dd61bb832,2,0,0.953,1.0,2434.0,-2434.0,0.477,Google,
+0xd57e174d28b56e1acf7c9091cb98ec22c95eecf2,2,0,1.03,1.0,2442.0,-2442.0,0.515,ByteDance / US government; Recording Academy,
+0xd58d64b678105ca5769f7f8e569460615119cb8a,2,0,0.415,1.0,2359.0,-2359.0,0.207,Google; OpenAI,
+0xd19c61ca7d9f65f1df9e4202ad733aedf023f16b,2,0,1.257,1.0,25800.0,-25800.0,0.629,MegaETH; Monad,
+0xc0a133296cd756d127a6e3e3317ee1a3c13dfb90,3,0,0.785,1.0,9871.0,-9871.0,0.262,Google; Studios (box office),
+0xb1fe66e13edbb425c60628f818115c6a31a79974,2,0,0.776,1.0,3497.0,-3497.0,0.388,Google,
+0xa45cdb0a5ba4629b5c7860dc3f310978a4dd1d10,3,0,1.659,1.0,26266.0,-11162.0,0.553,ByteDance / US government; Recording Academy; TIME,
+0xa3fbca7ba66ac136316557208eb8cf1d0da44a87,2,0,1.231,1.0,3535.0,-2823.0,0.615,Recording Academy; Statistics agency release,
+0xc1f7afaf9d6b4733e15890dcc0b77dd98174a634,2,0,1.337,1.0,2247.0,-2247.0,0.669,Google; Monad,
+0xa11757938dc4dba5f7d00cbc4b8257f66052a311,2,0,1.452,1.0,55958.0,-21458.0,0.726,Recording Academy; TIME,
+0x9ff69b7699e6054d8f9546305ed71764c4c80eb0,2,0,0.608,1.0,2882.0,-2882.0,0.304,Google,
+0x9e5ba26a25cde44cae803ad6ab5b86a127b07796,3,0,0.747,1.0,4029.0,-4029.0,0.249,Academy; OpenAI,
+0x9f65651c8498a253fb6c8345841aef06a4cd1679,2,0,0.762,1.0,3697.0,-2586.0,0.381,Lighter; Protocol team,
+0xb9e0bb402830a16a9338eebe8e2ef47f1911a793,2,0,1.082,1.0,8004.0,-8004.0,0.541,Halftime show producers and performers; Protocol team,
+0xf90b6a07e67fa5f3f3dbccab61782bcf395dcb6c,2,0,1.356,1.0,5010.0,-5010.0,0.678,Lighter; ZachXBT,
+0x06e0ec273b20d2be0eb2c76cb137cd70d1757934,2,0,0.553,1.0,19419.0,-19419.0,0.276,Google; Studios (box office),
+0x0624cbab36f51f39cd9a86133189326d7f38053f,3,0,1.054,1.0,12220.0,-12220.0,0.351,Google; Lighter,
+0xde5e5897ae24035ba98a8def4d5028923f383a94,2,0,1.562,1.0,2949.0,-997.0,0.781,Netflix,
+0x5e3e7a8a70ea656647d6d95b3177fe27d6314a75,3,0,0.899,1.0,42479.0,-42479.0,0.3,Google; TIME,
+0x5eb0cd907aa0b7b4df11552e817570e265ea5012,4,0,1.229,1.0,14325.0,-14325.0,0.307,ByteDance / US government; Google; Studios (box office),
+0x604d083b6eb4188e20802495ed925cb5c7e46fac,2,0,0.82,1.0,3630.0,-3630.0,0.41,Google,
+0x627dce953a7bd0bc6a1138b251d794f18cc5cf6b,2,0,0.622,1.0,3048.0,-3048.0,0.311,Google; Protocol team,
+0x60febf205d5d2f10892c431901d416603fa8edd6,2,0,0.868,1.0,3082.0,-3082.0,0.434,Google,
+0x6291edb6079eb78d52814340fdf748a2d279cc47,2,0,0.995,1.0,4488.0,-4286.0,0.497,Academy; Studios (box office),
+0x629bc4a1e53e1d475beb7ea3d388791e96dd995a,2,0,0.591,1.0,3722.0,-3722.0,0.295,Academy,
+0x73c42e13c1755f924ac19b542edf6c1c78c4ba3b,2,0,0.147,1.0,2611.0,-2611.0,0.074,Artist release; ByteDance / US government,
+0x62f7fd4ace7ad28862297f7d1f95a993e19c129a,2,0,0.426,1.0,2286.0,-2286.0,0.213,Google; Protocol team,
+0x63b526a7dc642859081efbfe13f306b6ee907ec8,2,0,0.48,1.0,5748.0,-5748.0,0.24,Lighter,
+0x6adcccb0ea0b93a66e67f0d7b2b625b135a8beba,3,0,0.625,1.0,42091.0,-42091.0,0.208,Google; Protocol team; Stable,
+0xd242a25885985f887fed08df98d569950047e84d,2,0,0.678,1.0,2823.0,-2823.0,0.339,Netflix,
+0x5874f18a2ca6558ac8671f491f3f99498fd36b11,2,0,0.636,1.0,6571.0,-6571.0,0.318,TIME,
+0x51373c6b56e4a38bf97c301efbff840fc8451556,3,0,2.023,1.0,9777.0,-2107.0,0.674,Academy; Statistics agency release,
+0x53e55bc7cb3d67ad177c023ce891ad076a9d6177,2,0,0.561,1.0,8280.0,-8280.0,0.28,TIME; ZachXBT,
+0xe5579651b63f05bec96b91c28ba71d00056da3f1,2,0,0.917,1.0,7695.0,-7695.0,0.459,Academy,
+0xe5a6766cc93f1ff94788afc82ebd0a3cdcda0a76,2,0,0.95,1.0,9087.0,-9087.0,0.475,Academy,
+0xe613b515bd46b1585a8b137a4d291d9b80bd540e,2,0,1.039,1.0,39109.0,-8431.0,0.52,The Game Awards; ZachXBT,
+0xe688af8c774e9aba924795ad78fa7e4517467118,2,0,0.593,1.0,4760.0,-4760.0,0.297,TIME,
+0x4a52269d05e416b023b85ac7096dac2ee219cece,2,0,0.252,1.0,4100.0,-4100.0,0.126,SEC (ETF approval); Tesla,
+0xe3daa738026749deb966cde12c931e7c907d4b5e,2,0,0.631,1.0,4184.0,-1446.0,0.315,ByteDance / US government; Google,
+0x4488dccfaacf0ced1946310336a62a8177c7f7d8,2,0,0.163,1.0,3608.0,-3608.0,0.082,Lighter,
+0xe278e3c172e37d91190476012625829008f0b608,2,0,1.225,1.0,4894.0,-4894.0,0.612,Studios (box office),
+0x326fe03aba2bcbf071149c995df269d2a5110031,2,0,0.634,1.0,4759.0,-4759.0,0.317,Lighter; OpenAI,
+0x4044798f1d60d92369c86cf5b6f1e497e2818de5,2,0,0.275,1.0,3115.0,-509.0,0.138,Google; OpenAI,
+0x3b0adbf63c3a9f946ff81bde523d0626f8f6d8ca,2,0,0.746,1.0,4651.0,-4651.0,0.373,Lighter; ZachXBT,
+0x5e10bea5b234d7d8f992c6044986c23da35570f4,2,0,0.618,1.0,4331.0,-1188.0,0.309,Statistics agency release; US BLS (CPI release),
+0x5d636ffd7d0a613b8af6d481d14ddd96be562cbf,2,0,0.75,1.0,7822.0,-572.0,0.375,MegaETH; ZachXBT,
+0x5b30fdea8850761f614f3f0d6619b05d248029a4,2,0,0.776,1.0,10005.0,-9105.0,0.388,Academy,
+0x5a79e83ccb6b3c58b4730eeabb9115101f0f6296,2,0,0.464,1.0,8679.0,-5807.0,0.232,Google; Studios (box office),
+0xdc767c90ec054dd8250cf27cb4b2f675c9807842,2,0,0.26,1.0,5500.0,-5500.0,0.13,Lighter; Protocol team,
+0xffd21411e46b606fe4a4e6843f6656aea1e7d7ae,2,0,1.086,1.0,3429.0,-3429.0,0.543,Statistics agency release,
+0x01132c4bd97c5b1f51201ae7ddcb50a16aee6f26,2,0,1.104,1.0,3873.0,-3873.0,0.552,Award body; Studios (box office),
+0xedc0f2cd1743914c4533368e15489c1a7a3d99f3,2,0,0.42,1.0,5172.0,-5172.0,0.21,Google; TIME,
+0xecebb9786d15f102be49eb8cfa2467ab14c98d0d,2,0,1.092,1.0,3950.0,-3950.0,0.546,Studios (box office); TIME,
+0x3b5d93e768e79c0974ac0f7d210237988120cc80,2,0,0.809,1.0,4370.0,-4073.0,0.405,Google; Rockstar Games / Take-Two,
+0x2fe1c0ce9e968e98d6fe44c601ddd268627ab7e5,2,0,0.216,1.0,3850.0,-2379.0,0.108,Monad; TIME,
+0xec593b3c1a9a0ed15e597dc4ea09cafbffe3bb35,2,0,0.255,1.0,2820.0,-2820.0,0.128,Google; Protocol team,
+0xea2f794a7f0ce05e4bbd357b3ccbb3bd2048a8ef,2,0,0.424,1.0,2077.0,-2077.0,0.212,Academy,
+0x1f18d9aa30fc89e74760e1cd5c91408627f35515,2,0,0.405,1.0,25350.0,-25350.0,0.202,ByteDance / US government; Lighter,
+0x29fc648e814d711695c77dcb43e99ac5e4af31aa,2,0,0.829,1.0,10459.0,-6985.0,0.415,Google,
+0xf5198df69e13937a40d1c76d6f72d9aa067d906b,2,0,1.025,1.0,3673.0,-2872.0,0.512,Google; Tesla,
+0xf5479a5dea07ce438167ef33f68e49a55b1b6c2d,2,0,0.629,1.0,10664.0,-10664.0,0.314,Halftime show producers and performers,
+0xef1850721d49a5abddd6ecf37bd03b61e443158b,2,0,0.509,1.0,3682.0,-3682.0,0.255,Academy; Lighter,
+0xf1ca52d08cfd4756fa548774789a3656318e4ac0,3,0,2.201,1.0,4729.0,-4729.0,0.734,Studios (box office),
+0x131860b89e2392aca8d4d607a7112acd13dddf41,2,0,1.155,1.0,3767.0,-2933.0,0.578,Statistics agency release,
+0xeac2d1c7cad70c542fd65c08657750d3d721176d,2,0,1.096,1.0,2665.0,-2664.0,0.548,Google,
+0x0af5935cb0f3784714d09635132e046652bf2470,2,0,0.948,1.0,8667.0,-8667.0,0.474,Lighter; Monad,
+0x014c4e7ae2145992861c2d1b124af633a97f820c,2,0,1.506,1.0,7326.0,-6167.0,0.753,Academy; MegaETH,
+0x0c865f8463fbb9907bf5f4bcf49b44b5280ec4f6,2,0,0.88,1.0,10491.0,-10491.0,0.44,Google,
+0x10fbc3d2421e002f269089d15be6a56ce6ffc66c,2,0,1.361,1.0,31597.0,-31597.0,0.68,Company decision,
+0xfefb4ab20c207f11278c222e5276546727f74b5d,2,0,1.293,1.0,32729.0,-14612.0,0.647,Academy,
+0x011bed81b48056b2761f3576e9a5f0b229a1e44d,2,0,0.467,1.0,3350.0,-2906.0,0.234,Netflix; Studios (box office),
+0x30f891cc7ef02c536de1026acdcc95464127b824,2,0,0.44,1.0000000000000002,3907.0,-2953.0,0.22,Academy; Monad,
+0xe53312c6c15af508e0c31e2cfadbefddd399ab29,4,0,1.58,1.0000000000000002,11658.0,-11658.0,0.395,"Government (legislature, executive); Studios (box office)",
+0xeed43c16eef2213fa84f599dc2262fd38793c1c2,2,0,0.488,1.0000000000000002,4550.0,-4150.0,0.244,Google; TIME,
+0x17a9d8f709ecd3db66f692361c2fea5b9fb59080,2,0,0.521,1.0000000000000002,4114.0,-4114.0,0.261,Google,
