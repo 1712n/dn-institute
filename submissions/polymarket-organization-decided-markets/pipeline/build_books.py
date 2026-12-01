@@ -3,7 +3,7 @@
   books.parquet       end state: the positions each wallet held at resolution
   books_peak.parquet  peak exposure: each wallet's fills up to its peak net cost
   books_clip.parquet  end state from fills inside the window only (fills before
-                      2025-11-01 00:00 UTC dropped; pre-registration §4)
+                      2025-11-01 00:00 UTC dropped; the plan of 2026-10-29)
 
 Books do not depend on the event labels (run_phase1.py re-derives every label
 from the title), so the final rebuild reuses them rather than repeating this

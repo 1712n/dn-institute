@@ -1,0 +1,24 @@
+address,chain,label,source,verified_on
+0x4bfb41d5b3570defd03c39a9a4d8de6bd8b8982e,137,Polymarket CTF Exchange,github.com/Polymarket/ctf-exchange README; Polygonscan receipt,2026-10-25
+0xc5d563a36ae78145c45a50134d48a1215220f80a,137,Polymarket NegRisk CTF Exchange,Polygonscan verified source (NegRiskCtfExchange.sol),2026-10-26
+0x4d97dcd97ec945f40cf65f87097ace5ea0476045,137,Gnosis ConditionalTokens (Polymarket),docs.polymarket.com onchain-position-data; receipt,2026-10-25
+0x3a3bd7bb9528e159577f7c2e685cc81a765002e2,137,Polymarket WrappedCollateral (neg-risk redemptions),Polygonscan verified source (WrappedCollateral.sol),2026-10-26
+0xd91e80cf2e7be2e162c6513ced06f1dd0da35296,137,Polymarket NegRisk Adapter,prior-art read of Polymarket docs (not source-verified),2026-10-26
+0xc288480574783bd7615170660d71753378159c47,137,Polymarket rewards payer (inferred from daily REWARD rows),inference from activity feed,2026-10-26
+0x1231deb6f5749ef6ce6943a275a1d3e7486f4eae,137,LI.FI diamond (bridge aggregator),function selector swapAndStartBridgeTokensViaAcross (not source-verified),2026-10-26
+0x0000000000000000000000000000000000000000,137,Polygon PoS bridge mint or burn,protocol behaviour,2026-10-26
+0x40ec5b33f54e0e8a33a975908c5ba1c14e5bbbdf,1,Polygon PoS ERC20PredicateProxy (bridge),Etherscan verified source,2026-10-26
+0x9008d19f58aabd9ed0d60971565aa8510560ab41,1,CoW Protocol GPv2Settlement,Etherscan verified source,2026-10-26
+0x98c23e9d8f34fefb1b7bd6a91b7ff122f4e16f5c,1,Aave V3 pool token (InitializableImmutableAdminUpgradeabilityProxy),Etherscan verified source; token identity inferred,2026-10-26
+0x8f5bbb2bb8c2ee94639e55d5f41de9b4839c1280,137,Synapse Bridge (Polygon) - public bridge used by many wallets,Polygonscan verified TransparentUpgradeableProxy; relayer calls mint/mintAndSwap/withdraw with kappa (Synapse signatures); inference on the protocol name,2026-10-27
+0xf70da97812cb96acdf810712aa562db8dfa3dbef,137,Relay: Solver (cross-chain bridge solver; relay.link),Polygonscan public name tag read 2026-10-27; 3.3M transactions,2026-10-27
+0x4cd00e387622c35bddb9b4c962c136462338bc31,137,Relay: Depository (bridge contract),Polygonscan public name tag read 2026-10-27,2026-10-27
+0x28c6c06298d514db089934071355e5743bf21d60,1,Binance 14 (Binance exchange hot wallet),Etherscan public name tag read 2026-10-29,2026-10-29
+0xee7ae85f2fe2239e27d9c1e23fffe168d63b4055,1,Binance: Hot Wallet 34,Etherscan public name tag read 2026-10-29; the same address sends on Arbitrum and Polygon (same key; inference that the tag carries over),2026-10-29
+0x906f2970757570fd058030e9abadd2517b66ca3a,1,Probable Binance deposit address (no tag; one transaction ever: full balance to Binance 14 37 minutes after Relay funded it),Etherscan address page and txlist 2026-10-29; inference,2026-10-29
+0x51dbd97fa14f4d78f8afc2e92a692a9e087efb5c,42161,Pass-through service (receives from Binance: Hot Wallet 34 and two other high-nonce senders and forwards the same amount to varied recipients within minutes),Arbitrum tokentx 2026-10-29 (Arbiscan page not read); inference,2026-10-29
+0xa03400e098f4421b34a3a44a1b4e571419517687,1,HTX 48,Etherscan public name tag,2026-10-29
+0xeba88149813bec1cccccfdb0dacefaaa5de94cb1,1,ChangeNOW: Hot Wallet 4,Etherscan public name tag,2026-10-29
+0x4e5b2e1dc63f6b91cb6cd759936495434c7e972f,1,FixedFloat: Hot Wallet 2,Etherscan public name tag,2026-10-29
+0xf70da97812cb96acdf810712aa562db8dfa3dbef,1,Relay: Solver,Etherscan public name tag,2026-10-29
+0x51dbd97fa14f4d78f8afc2e92a692a9e087efb5c,1,"Untagged high-volume address (about 262k Ethereum transactions, Blockscout counter); same address as the Arbitrum pass-through",Etherscan page read 2026-10-29: no public name tag,2026-10-29

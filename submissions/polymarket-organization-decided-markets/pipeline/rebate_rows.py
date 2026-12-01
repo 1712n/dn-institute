@@ -3,7 +3,8 @@
 The liquidity-provider gate (tiers.maker_rebates) counts MAKER_REBATE rows per
 wallet. The rows come from two raw sources kept outside the repository:
 
-  activity  the activity files of the wallets whose full history was pulled
+  activity  the activity files of the wallets whose history was pulled (up to
+            collect_wallet.py's page cap; see DATA-DICTIONARY.md)
             (collect_wallet.py; one file per wallet in the wallet folder)
   pulled    the rebate-only pulls for every other candidate
             (collect_rebates.py; <wallet folder>/../rebates/)

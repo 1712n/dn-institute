@@ -24,6 +24,8 @@ import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE.parent / "pipeline"))
+import config  # noqa: E402,F401  (tables are written with LF line endings)
 import vault_balance_sampler as S  # noqa: E402
 
 R = S.R

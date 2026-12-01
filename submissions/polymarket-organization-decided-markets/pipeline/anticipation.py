@@ -23,11 +23,11 @@ is its own unit, so a wallet can have several rows in one event.
 
 Added 2026-10-30, for the final rebuild (none changes the columns above):
   - The Data API fee correction (books.correct_fee_rows) is applied to the
-    tape, as pre-registration §5 requires; the 2026-10-28 file predates it.
+    tape, as the plan of 2026-10-29 requires; the 2026-10-28 file predates it.
   - Placebo events are no longer dropped here. placebo_at_build records the
     list at build time; tiers.py filters on the current list, so the file does
     not depend on the event labels.
-  - Net columns (phase2/provisional-eval-2026-10-29.md §5): paying_cost_pre
+  - Net columns (added after the first run): paying_cost_pre
     counts gross buys and ignores sales, so a wallet that bought and sold the
     same shares five times before the clock is credited five times.
     pre_shares_net and paying_cost_pre_net are the paying shares still held

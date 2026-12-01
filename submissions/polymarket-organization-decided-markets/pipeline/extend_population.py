@@ -1,4 +1,4 @@
-"""Add the Super Bowl halftime-show events to the study (pre-registration §5:
+"""Add the Super Bowl halftime-show events to the study (the plan of 2026-10-29:
 "the halftime-props events added, if the sports-tag exception is one line";
 the exception is config.TAG_EXCEPTION_TITLE, used by population.in_population).
 

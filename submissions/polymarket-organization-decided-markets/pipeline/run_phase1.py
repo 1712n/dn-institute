@@ -91,7 +91,7 @@ def main(books_path=None, suffix=""):
         "win_rate_all_qualifying": float(ranked["won_best"].fillna(False).mean()),
         "calibration": cal,
     }
-    (C.DATA / f"report_numbers{suffix}.json").write_text(json.dumps(nums, indent=1), encoding="utf-8")
+    (C.DATA / f"report_numbers{suffix}.json").write_text(json.dumps(nums, indent=1), encoding="utf-8", newline="\n")
     print(json.dumps({k: v for k, v in nums.items() if k != "calibration"}, indent=1), file=sys.stderr)
     print(pd.DataFrame(cal).to_string(index=False), file=sys.stderr)
     print("\npooled top 25:", file=sys.stderr)

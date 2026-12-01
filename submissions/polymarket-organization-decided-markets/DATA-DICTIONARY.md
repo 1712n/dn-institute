@@ -273,7 +273,7 @@ One row per event with a public-clock entry; no pipeline module writes it (it is
 | `first_public_utc` | Time of the first public signal for the event, UTC (a time without a zone is read as UTC). Rows with this blank stay in the file but do not apply (`controls.load_public_clock`). |
 | `precision` | How exact `first_public_utc` is, in words (second, minute, hour; `unknown` where no time is known). Hand-entered; no module reads it. |
 | `source_url` | URL of the source of the public signal (named in the `controls.py` docstring); not read by the pipeline. |
-| `source_tier` | Source grade, read from the rows (no code defines it): 1 is a primary document (a court filing, the issuer's own release), 2 is a named press report. `tiers.public_clock` keeps rows with `source_tier` <= 2; `controls.load_public_clock` does not filter on it. |
+| `source_tier` | Source grade, read from the rows (no code defines it): 1 is a primary document (a court filing, the issuer's own release), 2 is a named press report. `tiers.public_clock` keeps rows with `source_tier` <= 2; `controls.load_public_clock` does not filter on it. Event 59297 is tier 1 because the SDNY complaint establishes that the page went public early, but its time is read from the trade tape, as its note says. Event 28833 (TIME) is tier 2 on a press report of the leak, and its time is also read from the tape, the market's re-pricing, as its note says. |
 | `note` | How the clock was established and any correction to it. Hand-entered; no module reads it. |
 
 ## ranked.csv
@@ -555,7 +555,7 @@ The shared input that `final_rebuild.py`, `main()` copies unchanged into the run
 | `first_public_utc` | As in public_clock.csv above. |
 | `precision` | How exact `first_public_utc` is, in words (second, minute, hour; `unknown` where no time is known). Hand-entered; no module reads it. |
 | `source_url` | As in public_clock.csv above. |
-| `source_tier` | Source grade, read from the rows (no code defines it): 1 is a primary document (a court filing, the issuer's own release), 2 is a named press report. `tiers.public_clock` keeps rows with `source_tier` <= 2; `controls.load_public_clock` does not filter on it. |
+| `source_tier` | Source grade, read from the rows (no code defines it): 1 is a primary document (a court filing, the issuer's own release), 2 is a named press report. `tiers.public_clock` keeps rows with `source_tier` <= 2; `controls.load_public_clock` does not filter on it. Event 59297 is tier 1 because the SDNY complaint establishes that the page went public early, but its time is read from the trade tape, as its note says. Event 28833 (TIME) is tier 2 on a press report of the leak, and its time is also read from the tape, the market's re-pricing, as its note says. |
 | `note` | How the clock was established and any correction to it. Hand-entered; no module reads it. |
 
 ## input calibration_population.csv
@@ -591,7 +591,7 @@ One row per lead; no pipeline module writes it, and `enrich_traders.py`, `main()
 
 ## input leads_profile.csv
 
-One row per profiled wallet, i.e. per `<label>_trades.parquet` file in the wallet folder, from its full Data API history (`collect_wallet.py`); written by `profile_leads.py`, `main()` via `profile()`.
+One row per profiled wallet, i.e. per `<label>_trades.parquet` file in the wallet folder, from its Data API history as collected (`collect_wallet.py`, which stops after about 400 pages; 4 of the 507 trade histories reached that cap: 2 stop inside the study window, 1 stops after it and holds nothing from it, and 1 covers it); written by `profile_leads.py`, `main()` via `profile()`.
 
 | Column | Meaning |
 |---|---|
@@ -615,7 +615,7 @@ One row per profiled wallet, i.e. per `<label>_trades.parquet` file in the walle
 
 ## input activity_wallets.csv
 
-One row per non-empty wallet activity file in the wallet folder; written by `rebate_rows.py`, `main()`.
+One row per non-empty wallet activity file in the wallet folder; written by `rebate_rows.py`, `main()`. 11 of the 521 activity histories reached `collect_wallet.py`'s page cap, 8 of them inside the study window, so their maker-rebate rows from before the cut are missing. A separate pull of those 11 wallets' rebate rows, not committed, changed one Low wallet's reason (from "none of the above" to liquidity provider) and no wallet's tier.
 
 | Column | Meaning |
 |---|---|
@@ -641,7 +641,7 @@ One row per collected market tape, appended by `collect_trades.py`, `main()` (al
 
 ## input population_940.csv
 
-Every market of the 940 events in the study, before the window filter; written by `extend_population.py` (the 935 events of data/population.csv plus the five halftime-show events). `final_rebuild.py`, `window_population()` writes the in-window part to the run folder as population.csv. Same columns as population.csv above.
+Every market of the 940 events in the study, before the window filter; written by `extend_population.py` (the 935 events of the earlier population plus the five halftime-show events). `final_rebuild.py`, `window_population()` writes the in-window part to the run folder as population.csv. Same columns as population.csv above.
 
 ## input maker_rebates.parquet
 
@@ -695,6 +695,18 @@ Each row of data/tapes/tapes_part_NN.parquet is one side of one fill, in the ord
 | `transaction_hash` | Polygon transaction of the fill. |
 | `is_taker` | True for the side that took the resting order. |
 | `tape_row` | Position of the row in the market's tape as collected. |
+
+## Side-analysis inputs
+
+These are read only by the scripts in `phase2/`, never by the final run. Each script's docstring names the files it reads and the columns it uses.
+
+| Path | What it holds |
+|---|---|
+| `data/chain/` | Cached public records: Etherscan API v2 token-transfer lists (trimmed to the fields read), Relay bridge request records, Solana launchpad caches, and `labels.csv`, the address labels used by the traces (address, chain, label, source, date checked). |
+| `data/side_wallets/` | 24 Data API wallet histories (22 activity, 2 trades), with the name, pseudonym, bio and profile-image columns dropped. |
+| `phase2/high_wallet_trace_activity/` | Three more activity histories, pulled for the seven-wallet trace, with the same columns dropped. |
+| `data/provisional_2026-10-28/` | The population, market clocks and rankings as they stood on Oct 28, the inputs of the money traces, the phantom-fill check and the solv timing table. Not the final results. |
+| `data/traders_ranked_v3prov_endonly.csv` | The first run's wallet ranking (Oct 29), with the columns of `traders_ranked.csv` as they were then; read by `phase2/trace_first_run_high.py` and quoted for the first run's 83 High wallets. |
 
 ## Gaps
 

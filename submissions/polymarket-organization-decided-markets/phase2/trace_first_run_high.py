@@ -5,7 +5,7 @@ final labels, the decisions file's primary), then classifies it under two rule s
 anything: the final rules (must give 7 High) and "rules as pre-registered (all three amendments
 reverted)" (must give 50). Each of the 83 High wallets of the first run (data/traders_ranked_v3prov_endonly.csv,
 Oct 29) is then followed to where it lands, with the gate its first-run best book reaches now.
-Run from the pipeline folder with the study venv's python. Writes only to the scratchpad.
+Run from the pipeline folder: python ../phase2/trace_first_run_high.py .. <out folder>. Writes only to that folder.
 """
 import json
 import os
@@ -17,6 +17,8 @@ OUT = Path(sys.argv[2]).resolve()
 RUN = CH / "data" / "v4"
 dec = json.loads((CH / "data" / "decisions_final.json").read_text(encoding="utf-8"))
 books_dir = Path(dec["books_dir"])
+if not books_dir.is_absolute():  # read from the study folder, as final_rebuild.py does
+    books_dir = CH / books_dir
 os.environ.update({"PM_DATA": str(RUN), "PM_BOOKS": str(books_dir), "PM_LABEL_SET": "final",
                    "PM_P2P_TEAM_DECIDED": "1" if dec.get("p2p_team_decided") else "0", "PYTHONIOENCODING": "utf-8"})
 sys.path.insert(0, str(CH / "pipeline"))

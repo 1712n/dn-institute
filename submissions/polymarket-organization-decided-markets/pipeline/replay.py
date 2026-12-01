@@ -33,7 +33,9 @@ D = 86400
 CASES = [
     # clock = when the information reached the market (data/public_clock.csv,
     # corrected 2026-10-26); the court's 03:45 is when Google caught the early
-    # publication and was used here until 2026-10-29 (pre-registration §5)
+    # publication and was used here until 2026-10-29, when the plan moved it to the tape's clock.
+    # Maduro: AP put the first explosions in Caracas at about 2 a.m. local (06:00 UTC); 05:50 keeps
+    # every cutoff before that report (data/public_clock.csv)
     ("google_year_in_search", "59297", C.POPULATION_CSV,
      "0xee50a31c3f5a7c77824b12a941a54388a2827ed6", "2025-12-04T03:04:11Z",
      [42 * D, 35 * D, 28 * D, 21 * D, 14 * D, 7 * D, 3 * D, 2 * D, 1 * D, 6 * H, 1 * H, 60]),

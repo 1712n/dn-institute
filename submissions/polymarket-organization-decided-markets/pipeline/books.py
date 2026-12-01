@@ -31,7 +31,7 @@ Pre-outcome features per (wallet, event):
   p_breakeven       market-priced chance the book pays at least its cost: the
                     sum of hypothesis prices (same rules as implied_p_best)
                     over hypotheses whose payoff covers cost. Option (b) of
-                    phase2/preregistration-2026-10-29.md; the primary odds
+                    the rules fixed on 2026-10-29; the primary odds
                     input from 2026-10-29. For independent markets only the
                     best market's own outcome counts (breakeven_method flags
                     which rule applied; n_unpriced_breakeven counts hypotheses
@@ -142,8 +142,8 @@ def load_tapes(con, condition_ids):
 
 
 def correct_fee_rows(tape):
-    """Undo the Data API's fee double count (phase2/phantom-fill-check-2026-10-29.md,
-    pre-registration §5). In fee-charging markets, 11 March to 28 April 2026, a
+    """Undo the Data API's fee double count (phase2/phantom_fill_check.py
+    and its tables). In fee-charging markets, 11 March to 28 April 2026, a
     taker BUY row carries gross shares minus twice the fee at the order price;
     on chain the fee is taken once and the taker paid what the maker legs
     imply. The rule is self-selecting: a transaction-market group with one
@@ -386,7 +386,7 @@ def event_books(pos, pop_event, tape=None, ladder=None):
                 if m in real_hypo:
                     won_best = (real_hypo[m] == (side == "YES"))
 
-        # option (b), pre-registered 2026-10-29 (phase2/preregistration-2026-10-29.md):
+        # option (b), fixed 2026-10-29 before the first tier run:
         # p_breakeven is the market-priced chance that the book pays at least
         # its cost, summed over the hypotheses whose payoff covers cost, each
         # priced by the same rules implied_p_best uses for the tied set. The
@@ -512,7 +512,7 @@ def trading_pnl(tape, pop_event):
 def run(event_ids=None, out_path=None, pop_path=None, mode="end", clip_start=None, fee_fix=True):
     """mode: end (positions at resolution) or peak (at peak exposure).
     clip_start: epoch seconds; fills before it are dropped (the window-clipped
-    variant of pre-registration §4). fee_fix: apply correct_fee_rows."""
+    variant of the plan of 2026-10-29). fee_fix: apply correct_fee_rows."""
     pop = pd.read_csv(pop_path or C.POPULATION_CSV,
                       dtype={"condition_id": str, "token_yes": str, "token_no": str,
                              "event_id": str, "market_id": str})

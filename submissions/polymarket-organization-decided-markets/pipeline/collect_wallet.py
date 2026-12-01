@@ -1,4 +1,4 @@
-"""Pull one wallet's complete public history from the Data API v2:
+"""Pull one wallet's public history from the Data API v2 (up to about 400 pages per feed):
 all trades (both sides, with is_taker flag), all activity including
 deposits, withdrawals, redemptions and rewards, and current positions.
 

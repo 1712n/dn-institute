@@ -24,7 +24,7 @@ a sourced public clock later than t_jump is suspect, and buying after t_jump is
 reaction, not anticipation. Outputs data/market_clock.csv.
 
 2026-10-30: the Data API fee correction (books.correct_fee_rows) is applied to
-the tape before the taker rows are read, as pre-registration §5 requires for the
+the tape before the taker rows are read, as the plan of 2026-10-29 requires for the
 rebuild; the clock files built before then used uncorrected prices. The placebo
 column records the placebo list at build time only; consumers recompute it from
 the current list. Usage: python market_clock.py [out_dir] [--no-fee-fix]
@@ -79,7 +79,7 @@ def clock_for_market(s):
     # surprise: the market did not already expect this winner 48 hours before
     # its final re-pricing. Favorites that dipped and recovered get a row
     # (they crossed 0.5) but no surprise; anticipation.py already keeps only
-    # jump_size >= 0.5, which is the same cut (pre-registration §5, 2026-10-29)
+    # jump_size >= 0.5, which is the same cut (the plan of 2026-10-29, 2026-10-29)
     return {"p_pre": round(p_pre, 4), "surprise": bool(p_pre < 0.5), "t_cross": t_cross, "t_jump": t_jump,
             "jump_size": round(1 - p_pre, 4), "first_mover": first_mover,
             "lead_cross_minus_jump_min": round((t_cross - t_jump) / 60, 1)}

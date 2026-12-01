@@ -1,6 +1,7 @@
-"""Stage 2: trader tiers, the ranking that answers task 4 ("rank traders by
-likelihood"). The rules are fixed in phase2/preregistration-2026-10-29.md §3,
-including the build notes written before the first run; this module applies
+"""Stage 2: trader tiers, the ranking that answers task 4 ("a ranking system
+showing a likelihood of each trader exhibiting an insider behavior").
+The rules were fixed on 2026-10-29, before the first tier run, including the
+build notes; this module applies
 them and does not choose any threshold.
 
 Unit: wallet. Each of a wallet's books (wallet x event) is passed through the
@@ -34,23 +35,23 @@ stage-1 rank shown beside each wallet.
 
 Options added 2026-10-30 for the final rebuild. Each defaults to the rule as
 first built, so a run without them reproduces the provisional tables; each is
-also reported as a sensitivity row (phase2/provisional-eval-2026-10-29.md §5):
+also reported as a sensitivity row (added after the first run):
   pre_cost_def  "gross" (as built), "net" (paying shares still held at the
-                clock, at cost: decision 4, second part), "loo" (the clock
+                clock, at cost: changed after the first run), "loo" (the clock
                 recomputed without the wallet's own transactions when it was a
                 party to the clock fill), "loo_net" (both). Needs the
                 2026-10-30 anticipation file; the universe is the union of the
                 rows of every definition, so rows compare like for like.
   peak_won      "position" (as built: the peak position valued at the
                 outcome) or "actual" (actual trading profit >= 0, which is
-                what pre-registration §1 says: "realized payoff includes sale
+                what the plan of 2026-10-29 says: "realized payoff includes sale
                 proceeds"). Applies only to books whose win comes from the
                 peak pass (build note 6).
   rebate_cover  "profiled" (as first run: activity of the 516 profiled
                 wallets) or "full" (plus data/rebate_check.csv from
                 collect_rebates.py). The rule itself is unchanged.
-  upside_gate   decision 4, first part.
-  p2p_team      decision 1, P2P: its sale event as decided by the team.
+  upside_gate   added after the first run.
+  p2p_team      the P2P sale event as decided by the team (a sensitivity row).
 Out-of-scope events (final label set) and events outside population.csv are
 dropped before any gate.
 
@@ -105,7 +106,7 @@ OPTION_ROWS = {
     "no upside gate (as pre-registered)": {"upside_gate": False},
     "P2P sale event as team-decided": {"p2p_team": True},
     "P2P sale event as control (pre-registered move)": {"p2p_team": False},
-    # added 2026-11-07: the one row that reverts all three amendments of decision 4
+    # added 2026-11-07: the one row that reverts all three changes made after the first run
     # together (no upside gate, early buying gross, rebate test as written), so the
     # rules as pre-registered are shown as one combined variant. The skip test below
     # reads the first key, so upside_gate stays first. peak_won keeps the primary's
@@ -119,7 +120,7 @@ ALLOWED = {"pre_cost_def": set(DEFS), "peak_won": {"position", "actual"},
            "rebate_cover": {"profiled", "full", "full_window"}, "upside_gate": {True, False},
            "p2p_team": {True, False}, "rebate_lp": {True, False}}
 P2P_EVENT = "270550"
-CASES = {  # labeled wallets reported wherever they land (pre-registration §1)
+CASES = {  # labeled wallets reported wherever they land (the plan of 2026-10-29)
     "google (design case)": "0xee50a31c3f5a7c77824b12a941a54388a2827ed6",
     "axiom (held out)": "0x1d9af60c679cd0b577c3c4ccb4b1a4be4174426d",
     "p2p team (held out)": "0xda2931cff103294e80e29e531f91ef2911d328e9",
@@ -266,7 +267,7 @@ def book_table(books_path, peak_path=None, ant_path=None, defs=("gross",), place
         pk = pk.rename(columns={"won_payoff": "won_peak", "event_title": "title_peak", "first_ts": "first_ts_peak"})
         t = t.merge(pk, on=["proxy_wallet", "event_id"], how="left")
         fill = t["won"].isna() & t["won_peak"].notna()
-        # actual trading profit >= 0 (pre-registration §1); the tolerance absorbs float noise only
+        # actual trading profit >= 0 (the plan of 2026-10-29); the tolerance absorbs float noise only
         t["won_peak_actual"] = (t["trading_pnl_usd"] >= -1e-6).where(fill & t["trading_pnl_usd"].notna())
         t.loc[fill, "won"] = t.loc[fill, "won_peak"]
         t.loc[fill, "won_source"] = "peak"

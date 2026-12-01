@@ -1,6 +1,6 @@
 """Report figures 3 to 7, added 2026-11-28, redrawn 2026-11-29.
 
-A side script, listed in phase2/ANALYSES.txt. It takes its colors, type sizes,
+A side script. It takes its colors, type sizes,
 date style and source lines from pipeline/make_figures.py, so all seven figures
 match. It reads only the committed run outputs in data/v4/ and, for figure 3,
 the committed tapes.
@@ -10,7 +10,7 @@ the committed tapes.
       04:15 UTC. Two clocks are marked: the public clock read from the tape
       (data/v4/public_clock.csv, event 59297) and the time the SDNY complaint
       gives for Google catching the early release, "approximately 03:45 UTC"
-      (phase0/sources/sdny_spagnuolo.txt, footnote 1). The buys of wallet
+      (the SDNY complaint, footnote 1). The buys of wallet
       0x6b592c31, which started at the public clock, are drawn on top, with
       their count, span and total computed from the tape.
   fig4_tier_counts.png

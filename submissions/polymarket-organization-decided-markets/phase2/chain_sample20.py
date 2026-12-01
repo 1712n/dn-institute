@@ -35,7 +35,8 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT / "pipeline"))
 import config as C  # noqa: E402
-from books import correct_fee_rows  # noqa: E402
+from books import correct_fee_rows, load_tapes  # noqa: E402  (load_tapes reads the packed parts)
+import duckdb  # noqa: E402
 
 TAG = "2026-11-28"
 CACHE = HERE / f"chain_sample_receipts_{TAG}.json"  # every fetched receipt, transfer logs dropped
@@ -114,6 +115,9 @@ def decode(lg):
             "side": side, "token": str(token), "shares": shares, "usd": usd, "fee": w(lg["data"], 4) / 1e6}
 
 
+_con = duckdb.connect()
+
+
 def draw_sample():
     pop = pd.read_csv(C.DATA / "v4" / "population.csv", dtype=str)
     man = pd.read_csv(C.MANIFEST, dtype={"condition_id": str})
@@ -132,7 +136,7 @@ def draw_sample():
                     break
                 if any(p["condition_id"] == cid for p in picks):
                     continue
-                tape = pd.read_parquet(C.TAPES / f"{cid}.parquet")
+                tape = load_tapes(_con, [cid])
                 inside = tape["timestamp"].between(FEE_LO, FEE_HI - 1)
                 pool = tape[inside] if fee else tape[~inside]
                 if len(pool) < ROWS_PER_MARKET:

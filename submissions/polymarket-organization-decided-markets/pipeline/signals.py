@@ -1,6 +1,6 @@
 """Explainable signals on event-level books, and a transparent score.
 
-What the Google-event test showed (PHASE1-STATUS.md): the adjudicated wallet
+What the Google-event test showed (first stage, Google events): the adjudicated wallet
 was 1st of 10,892 by capital, 3rd by edge, but 9,314th by coherence alone and
 5,693rd by leverage alone, because tiny lottery books are perfectly coherent
 and absurdly levered. Size, coherence and odds-against identify it only

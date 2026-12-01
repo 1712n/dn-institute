@@ -2,8 +2,8 @@
 
 Aggregates every tape per market and sets Gamma's `market_volume` beside three
 candidates: taker notional (size x price over taker rows), both-sided notional
-(every row) and taker-side shares. The note volume-reconciliation-2026-10-29.md
-reads the result: Gamma's figure is shares traded, counted once, not dollars.
+(every row) and taker-side shares. The result: Gamma's figure is shares traded,
+counted once, not dollars.
 Taker shares match it within 1% in 96.2% of the 6,907 markets with both figures.
 
 Reads the tapes as collected or the packed parts (one query over the tape
@@ -73,8 +73,11 @@ def main(out=OUT):
         m[col] = np.where(ok, m[num] / m["market_volume"], np.nan)
     m["avg_taker_price"] = np.where(m["taker_shares"] > 0, m["taker_notional"] / m["taker_shares"], np.nan)
     m["shares_minus_volume"] = np.where(ok, m["taker_shares"] - m["market_volume"], np.nan)
-    m["first_fill_utc"] = pd.to_datetime(m["first_ts"], unit="s", utc=True).dt.strftime("%Y-%m-%d %H:%M:%S")
-    m["last_fill_utc"] = pd.to_datetime(m["last_ts"], unit="s", utc=True).dt.strftime("%Y-%m-%d %H:%M:%S")
+    for ts, col in (("first_ts", "first_fill_utc"), ("last_ts", "last_fill_utc")):
+        # convert only markets with fills: a NaN in the epoch column made pandas raise an
+        # overflow on some runs and not others
+        t = m[ts].dropna().astype("int64")
+        m[col] = pd.to_datetime(t, unit="s", utc=True).dt.strftime("%Y-%m-%d %H:%M:%S").reindex(m.index)
     m["shares_hypothesis"] = m.apply(status, axis=1)
     for c in ("taker_notional", "both_sided_notional", "taker_shares", "market_volume", "event_volume",
               "shares_minus_volume"):

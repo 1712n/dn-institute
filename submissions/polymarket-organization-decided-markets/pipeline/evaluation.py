@@ -4,7 +4,7 @@ outside the data, under both book modes.
 Positives (outside evidence that the wallet traded on non-public information):
   google_charged      charged: SDNY complaint and CFTC             event 59297
   p2p_team            admitted by the team (Cointelegraph, X post) event 270550
-  axiom_known_case    press-alleged; also used by PR 1232          event 225752
+  axiom_known_case    press-alleged                               event 225752
   beast_games_panews  press-flagged by PANews; small dollars       event 151910
   halftime_covers     press-flagged by Covers (2026-02-09)        event 28829
                       (only once the halftime events are in the population)
@@ -13,7 +13,7 @@ Positives (outside evidence that the wallet traded on non-public information):
                       replay (replay.csv in the run folder, rank at its public clock)
 Negatives (outside evidence that the early trade used public information):
   google_0304_sweeper  bought d4vd YES in 40-share clips from 03:04:11 UTC on
-                       2025-12-04, after Google's early publication (own tape read)
+                       2025-12-04, at the first sweep in the tape, which sets the clock
   spotify_first_buyer  first large buyer at the 2025-12-01 19:43 UTC spike;
                        exposed-staging-file story (own tape read; T3 press)
   time_post_leak       every TIME Person of the Year book (event 28833) whose
@@ -50,11 +50,11 @@ TOP_K = (20, 100, 500, 1000)
 CASES = [
     ("google_charged", "positive", "charged (SDNY, CFTC)", "0xee50a31c3f5a7c77824b12a941a54388a2827ed6", "59297"),
     ("p2p_team", "positive", "admitted by the team", "0xda2931cff103294e80e29e531f91ef2911d328e9", "270550"),
-    ("axiom_known_case", "positive", "press-alleged; PR 1232", "0x1d9af60c679cd0b577c3c4ccb4b1a4be4174426d", "225752"),
+    ("axiom_known_case", "positive", "press-alleged", "0x1d9af60c679cd0b577c3c4ccb4b1a4be4174426d", "225752"),
     ("beast_games_panews", "positive", "press-flagged (PANews)", "0xa1f3cf8ba7410956a2955d5300a9be7ff1dbc07e", "151910"),
-    # held out (pre-registration §1), present once the halftime events are added (extend_population.py)
+    # held out (the plan of 2026-10-29), present once the halftime events are added (extend_population.py)
     ("halftime_covers", "positive", "press-flagged (Covers, 2026-02-09)", "0x40d9ac81a425f14d2c490c41ac8969c0cbcfd472", "28829"),
-    ("google_0304_sweeper", "negative", "public leak reader (own tape read)", "0x6b592c31f9a267ffeea69b889ab4b212320ad12a", "59297"),
+    ("google_0304_sweeper", "negative", "first sweep at the leak (clock read from the tape)", "0x6b592c31f9a267ffeea69b889ab4b212320ad12a", "59297"),
     ("spotify_first_buyer", "negative", "public leak reader (own tape read; T3 press)", "0x668d85d791049bf0100e557a72c7ed4dc97297d2", "79118"),
 ]
 TIME_EVENT, TIME_CLOCK = "28833", pd.Timestamp("2025-12-10T21:39:04Z").timestamp()

@@ -1,4 +1,4 @@
-"""The final rebuild (pre-registration §5), in its own folder.
+"""The final rebuild (the plan of 2026-10-29), in its own folder.
 
 The books (build_books.py, with option (b),
 won_payoff, the fee correction and the SOLV and replay clocks) do not depend on
@@ -8,7 +8,7 @@ of them the replay, and never overwrites a provisional table:
 
   1. run folder   data/v4/ (or data/v4_rehearsal/ with --rehearsal), holding
                   population.csv restricted to events whose Gamma closedTime
-                  falls inside the window (pre-registration §4: "events whose
+                  falls inside the window (the plan of 2026-10-29: "events whose
                   resolution date falls inside"; the 100 events that entered on
                   their scheduled endDate alone are listed with the reason in
                   window_excluded_events.csv) and public_clock.csv
@@ -189,7 +189,7 @@ def main(decisions_path, rehearsal=False):
                 "code_changed_during_run": sorted(n for n in set(code) | {p.name for p in HERE.glob("*.py")}
                                                   if code.get(n) != (sha256(HERE / n) if (HERE / n).exists() else None)),
                 "inputs": input_hashes(dec)}
-    (run / "RUN_MANIFEST.json").write_text(json.dumps(manifest, indent=1), encoding="utf-8")
+    (run / "RUN_MANIFEST.json").write_text(json.dumps(manifest, indent=1), encoding="utf-8", newline="\n")
     print(f"done: {len(outputs)} files in {run}; total {sum(timings.values()) / 60:.1f} min", flush=True)
 
 

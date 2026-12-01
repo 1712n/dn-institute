@@ -21,7 +21,7 @@ is about 675 pages of 1,000 logs. Per-wallet topic filters return only that
 wallet's fills and test the maker side directly. Outputs: data/chain/reconciliation.csv
 with, per condition in the sample, the count of on-chain fills on that market's
 two tokens, the count of API rows, how many on-chain fills have a matching API
-row and vice versa, by (wallet, token, side, size within 1e-6).
+row and vice versa, by (wallet, token, side, size rounded to four decimal places).
 
 Refreshing the cache needs ETHERSCAN_API_KEY in the environment; the key is
 never written to disk. Without a key the script runs from the cache only.

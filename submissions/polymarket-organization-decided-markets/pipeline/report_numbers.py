@@ -154,7 +154,7 @@ def main():
             out[f"placebo.{r['mode']}.top{int(r['top_k'])}.observed"] = n(r["placebo_books_observed"])
             out[f"placebo.{r['mode']}.top{int(r['top_k'])}.expected"] = f"{r['expected_at_base_rate']:.1f}"
     base.update(out)
-    path.write_text(json.dumps(base, indent=1), encoding="utf-8")
+    path.write_text(json.dumps(base, indent=1), encoding="utf-8", newline="\n")
     pd.DataFrame(sorted(out.items()), columns=["key", "value"]).to_csv(C.DATA / "report_numbers_keys.csv", index=False)
     print(f"{len(out)} report numbers -> {path} (keys listed in report_numbers_keys.csv)", file=sys.stderr)
 

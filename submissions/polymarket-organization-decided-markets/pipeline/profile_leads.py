@@ -27,7 +27,7 @@ STATUS_ORDER = {"CLOSED": 0, "REDEEMABLE": 1, "OPEN": 2}
 def dedup_positions(p):
     """One row per (token, condition, outcome). collect_wallet.py pulls the
     OPEN, REDEEMABLE and CLOSED lists, and the API returns a resolved position
-    in more than one of them (429 of 507 files; pre-registration §5). Keep the
+    in more than one of them (429 of 507 files; the plan of 2026-10-29). Keep the
     CLOSED row where there is one: its realized_pnl is the final figure."""
     if p.empty:
         return p

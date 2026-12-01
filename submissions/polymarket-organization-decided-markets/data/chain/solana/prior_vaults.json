@@ -1,0 +1,50 @@
+[
+ {
+  "version": "v0.5",
+  "vault": "HACRTvXmZCWrfn3YbJ48A3DbyjDR6pnPY8LmWGQJ9Ngx",
+  "owner": "DYsLzmtdhHAb2QEZ7sYz4c8ZymaffSoTwrYi119Xm25x",
+  "samples": 14,
+  "first_seen": "2025-07-22 00:37:42+00:00",
+  "last_seen": "2025-07-28 12:11:06+00:00"
+ },
+ {
+  "version": "v0.6",
+  "vault": "BZfv3UoZsjaPqMavitbXdw1qgagxD8cgQ4Su7Z9D19x1",
+  "owner": "3x1Nc6zwv3ouVYqWKYMbAi4e2x69cGjTYaXhuJy13LQa",
+  "samples": 8,
+  "first_seen": "2025-10-07 00:00:39+00:00",
+  "last_seen": "2025-10-10 12:00:02+00:00"
+ },
+ {
+  "version": "v0.6",
+  "vault": "231rUj1v1cAQd9e9hCxcJdb8WfzSehqzUy7t4kwQGsJJ",
+  "owner": "6cBSrbs9htbieR52uPyuZsA6aQGUQo6p21VRmbDWdYxh",
+  "samples": 8,
+  "first_seen": "2025-10-15 00:00:07+00:00",
+  "last_seen": "2025-10-18 12:00:06+00:00"
+ },
+ {
+  "version": "v0.6",
+  "vault": "nCqVc4ZumXbiGu9nc5P7p4G7LAHsChNSj8VRJ5zcFFs",
+  "owner": "AcvcpDFo36xGzY6bYTDpWfqZ9cDqvY5kdDTKGpQfEZF4",
+  "samples": 7,
+  "first_seen": "2025-10-19 00:02:35+00:00",
+  "last_seen": "2025-10-22 12:00:40+00:00"
+ },
+ {
+  "version": "v0.6",
+  "vault": "3iqgmJp9w51Gme7Lfu8WaWPCxPanYB7Y9aAFnsaJYNtN",
+  "owner": "AdMZBEk6gT5CxSzcUe2s6G3vAybe8rpfy8NjPbDrH3BV",
+  "samples": 7,
+  "first_seen": "2025-10-24 12:08:46+00:00",
+  "last_seen": "2025-10-27 12:01:02+00:00"
+ },
+ {
+  "version": "v0.6",
+  "vault": "HGp4SJugKVGxqvFmC8kpSpgpnGUJtq5iUfQYcJZSD4gp",
+  "owner": "89RmtP6cwVeqWCLyuro2DtDnXg9ad54AQ2t7ctGHqbRV",
+  "samples": 4,
+  "first_seen": "2025-10-20 12:00:19+00:00",
+  "last_seen": "2025-10-24 00:00:21+00:00"
+ }
+]

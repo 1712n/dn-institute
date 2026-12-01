@@ -5,7 +5,7 @@ cap at the close of its first trading day, plus "no IPO before April". Winner: g
 than $5.4B. The lead's premise (data/leads.csv) was "IPO pricing is set by issuer and
 bankers"; the check was to time its first bet against the price-range filing and pricing.
 
-Clocks, all read 2026-10-29 (phase0/sources/solv_sources_2026-10-29.md):
+Clocks, all read 2026-10-29 (sources in data/public_clock.csv, event 199542):
   PRICED   2026-02-11 04:23 UTC  pricing release ($25.00, trading expected Feb 11)
   CLOSE    2026-02-11 21:00 UTC  first-day close, 16:00 ET ($30.67)
   ARTICLE  2026-02-12 11:50 UTC  first press piece read that states the cap ("$6 billion")

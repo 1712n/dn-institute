@@ -134,9 +134,10 @@ def compare(name, wallet, api, files):
 
 def main():
     pd.set_option("display.width", 220)
-    chain = C.DATA / "chain"
+    chain = C.CANON / "chain"
     con = duckdb.connect()
     con.execute("SET enable_progress_bar=false")
+    con.execute("SET threads=1")  # a fixed summation order, so reruns match to the byte
     con.execute("SET TimeZone='UTC'")
     con.execute(f"""CREATE TABLE t AS SELECT lower(transaction_hash) tx, lower(proxy_wallet) w,
         condition_id c, token_id tok, side, size::DOUBLE size, price::DOUBLE price,
@@ -286,7 +287,7 @@ def main():
     q = ranked_b["usd_fix_share"].dropna()
     print(f"[E] buy cost correction plus sale fee cap, as a share of the book's gross: "
           f"median {q.median():.3%}, 90th pct {q.quantile(0.9):.3%}, max {q.max():.3%}")
-    leads = pd.read_csv(C.DATA / "leads.csv", dtype=str)
+    leads = pd.read_csv(C.CANON / "leads.csv", dtype=str)
     lw = {x.strip().lower() for v in leads["wallet"] for x in v.split(";")}
     hit = bk[bk["proxy_wallet"].isin(lw)]
     print(f"[E] lead or case wallets touched: {len(hit)}")

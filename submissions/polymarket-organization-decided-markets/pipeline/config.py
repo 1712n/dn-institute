@@ -9,6 +9,22 @@ import json
 import os
 from pathlib import Path
 
+import pandas as pd
+
+# Every table is written with LF line endings on every system, so a rebuild on Linux,
+# macOS or Windows gives the same bytes (pandas otherwise uses the system's ending).
+_to_csv_frame, _to_csv_series = pd.DataFrame.to_csv, pd.Series.to_csv
+
+
+def _lf(write):
+    def to_csv(self, *args, **kwargs):
+        kwargs.setdefault("lineterminator", "\n")
+        return write(self, *args, **kwargs)
+    return to_csv
+
+
+pd.DataFrame.to_csv, pd.Series.to_csv = _lf(_to_csv_frame), _lf(_to_csv_series)
+
 GAMMA = "https://gamma-api.polymarket.com"
 DATA_API = "https://data-api.polymarket.com"
 
@@ -92,7 +108,7 @@ EXCLUDE_TAGS = {
     "fed", "fed-rates", "interest-rates",
 }
 
-# Events kept despite a sports tag (pre-registration §5, "the halftime-props
+# Events kept despite a sports tag (the plan of 2026-10-29, "the halftime-props
 # events added, if the sports-tag exception is one line"): the Super Bowl
 # halftime show is decided by its producers and performers, not on the field,
 # and a press-reported wallet (Covers, 2026-02-09) bet on it. Added 2026-10-30.
@@ -173,11 +189,10 @@ DECIDERS = (
 # Final label set (written 2026-10-30, before any final-run result was seen;
 # applied only when LABEL_SET is "final"). "provisional" keeps DECIDERS alone,
 # the labels of every run up to and including the 2026-10-29 provisional
-# rebuild. Sources: pre-registration §5 (the public-data families move, approved
-# 2026-10-29), phase2/label-rules-review-2026-10-28.md (25 draft rules for the
-# titles DECIDERS leaves unclassified) and phase2/label-decisions-2026-10-29.md
-# (seven fixes F1 to F7, written here at their recommended defaults; the
-# answer to decision 1 confirms or changes them before the final run).
+# rebuild. Sources: the plan of 2026-10-29 (the public-data families move, approved
+# 2026-10-29), 25 draft rules for the titles DECIDERS leaves unclassified
+# (reviewed 2026-10-28) and seven label fixes F1 to F7 (written 2026-10-29,
+# confirmed before the final run).
 # Order in population.decider: P2P override (if set), families, DECIDERS,
 # LABEL_RULES, else "unclassified".
 LABEL_SET = os.environ.get("PM_LABEL_SET", "provisional")
@@ -186,7 +201,7 @@ LABEL_SET = os.environ.get("PM_LABEL_SET", "provisional")
 P2P_TEAM_DECIDED = os.environ.get("PM_P2P_TEAM_DECIDED", "0") == "1"
 P2P_TEAM_PATTERN = r"p2p protocol public sale"
 
-# Public-data families (pre-registration §5): the outcome was observable while
+# Public-data families (the plan of 2026-10-29): the outcome was observable while
 # the market ran. Checked against every population title on 2026-10-30.
 PUBLIC_DATA_FAMILIES = (
     ("Public data: sale commitments",
@@ -220,7 +235,7 @@ LABEL_RULES = (
     ("Public price (auction)", "placebo", r"sotheby"),                                                # F5
     ("Company decision (platform ban)", "treatment", r"unbanned from kick"),                          # F7
     ("Nobody (public soft-fork process)", "placebo", r"op_ctv|op_cat"),                               # F7
-    # added 2026-10-30 with the halftime events (pre-registration §5): the
+    # added 2026-10-30 with the halftime events (the plan of 2026-10-29): the
     # producers and performers know the guests and the set list in advance
     ("Halftime show producers and performers", "treatment", r"halftime show"),
     ("Public ranking (LMArena model leaderboard)", "placebo", r"#\d ai model|ai model end of|chatbot arena|#1 ai model this year"),

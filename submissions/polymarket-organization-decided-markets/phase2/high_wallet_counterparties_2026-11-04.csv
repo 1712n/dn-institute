@@ -1,0 +1,41 @@
+counterparty,wallets,n_wallets_high,n_wallets_incl_comparison,directions,chains,rows,usd,first,last,label,known_as,relay_requests_returned,distinct_other_addresses_in_relay,hub,link_b_hits,in_earlier_traces
+0x2c6f8abbc411c8a53f2b73ba0b1b436baaf8e63e,"High #4;comparison (liquidity provider, not High)",1,2,WITHDRAWAL,Arbitrum;Polygon,22,463315.0,2025-08-30 20:36:17+00:00,2026-09-09 18:30:16+00:00,,,12,2,False,,axiom_trace:0x5188fa0e8a77e87bc6a58e6781fdfc4e165cc804
+0x107a3e62969957f4c0be0340f457f1298acfe78e,"High #4;comparison (liquidity provider, not High)",1,2,WITHDRAWAL,Arbitrum;BNB Chain;Polygon,33,160423.0,2025-11-03 11:59:45+00:00,2026-08-20 15:46:01+00:00,,,43,5,False,"sender 0x14c32680 = v4 ranked wallet (rank 1719, Low) (2025-12-04)",axiom_trace:0x5188fa0e8a77e87bc6a58e6781fdfc4e165cc804
+0xaf6ccd55faa9f977f13fbfab6f9ec81dc2028062,High #1,1,1,DEPOSIT;WITHDRAWAL,Polygon,5,5132194.55,2024-05-23 23:15:33+00:00,2026-01-05 10:46:29+00:00,,charged Google wallet (funder Wallet-0xAf6),0,0,False,,
+0x3d8375ac04ff4d0ab74e229e3796912652fb0aea,High #1,1,1,DEPOSIT,Polygon,16,3840832.96,2025-10-13 15:46:07+00:00,2025-11-29 21:22:01+00:00,,charged Google wallet (intermediary Wallet-0x3D8),0,0,False,,
+0x594add86be1a012296e51a293b9190c99f5c96b7,High #2,1,1,WITHDRAWAL,Ethereum;Polygon,20,1106438.51,2025-08-22 19:50:56+00:00,2026-02-26 05:41:54+00:00,,,8,2,False,"sender 0x7177a7f5 = v4 ranked wallet (rank 648, Low) (2025-09-28)",
+0x906f2970757570fd058030e9abadd2517b66ca3a,High #6,1,1,WITHDRAWAL,Ethereum,1,477428.0,2026-02-28 09:08:57+00:00,2026-02-28 09:08:57+00:00,Probable Binance deposit address (no tag; one transaction ever: full balance to Binance 14 37 minutes after Relay funded it),,1,1,True,,axiom_trace:0x1d9af60c679cd0b577c3c4ccb4b1a4be4174426d
+0x8f5bbb2bb8c2ee94639e55d5f41de9b4839c1280,High #1,1,1,DEPOSIT,Polygon,2,299119.62,2024-05-15 14:28:48+00:00,2024-05-15 19:52:48+00:00,Synapse Bridge (Polygon) - public bridge used by many wallets,,0,0,True,,
+0xedac62e9887442d1413b045892a684873d09b6d6,"comparison (liquidity provider, not High)",0,1,WITHDRAWAL,Arbitrum;BNB Chain;Polygon,19,128327.5,2025-11-05 17:52:13+00:00,2026-06-01 13:09:12+00:00,,,21,2,False,,axiom_trace:0x5188fa0e8a77e87bc6a58e6781fdfc4e165cc804
+0xc2f0c857f7180d14d78d9b348bb60ee580b72c41,High #4,1,1,WITHDRAWAL,BNB Chain,9,71050.0,2025-12-27 21:15:49+00:00,2025-12-28 17:56:19+00:00,,,21,3,False,,
+0x5398df60986177a6b42301b80433ce8b9017e1e5,High #6,1,1,DEPOSIT,Arbitrum;Polygon,2,50433.72,2026-02-24 02:21:14+00:00,2026-02-24 21:42:28+00:00,,,2,1,False,,axiom_trace:0x1d9af60c679cd0b577c3c4ccb4b1a4be4174426d
+0xd62dc81001dfed4a6f91b54820a84b5156d5409f,High #2,1,1,DEPOSIT,Polygon,1,48912.46,2025-10-21 02:12:40+00:00,2025-10-21 02:12:40+00:00,,,1,0,False,,
+0x4e502a96d97eab3284be0069f9aba2edf82d5dcf,High #4,1,1,DEPOSIT,Polygon,12,24744.04,2025-09-22 19:10:26+00:00,2025-10-09 13:16:55+00:00,,,12,1,False,,
+0x22f4f0567374ffa4c0401a57b1d0723d43b5713b,"comparison (liquidity provider, not High)",0,1,WITHDRAWAL,BNB Chain,6,20655.0,2025-12-23 19:42:39+00:00,2026-01-31 07:29:10+00:00,,,6,1,False,,axiom_trace:0x5188fa0e8a77e87bc6a58e6781fdfc4e165cc804
+FYeqw1FPpDpAPkGjyGp463LtTuC7WJ5ALj4xd7i4yZCa,High #6,1,1,DEPOSIT,Solana,2,20065.59,2026-02-25 20:44:26+00:00,2026-02-25 21:10:52+00:00,,,2,1,False,,axiom_trace:0x1d9af60c679cd0b577c3c4ccb4b1a4be4174426d
+0xd0a12f288873503f1b1aa42dba7ee38ad54163be,High #5,1,1,DEPOSIT,Polygon,1,16000.0,2026-02-16 17:12:07+00:00,2026-02-16 17:12:07+00:00,,,2,1,False,,
+0x97350f4c4ccd766bb5862e257eadb9a932af5c1c,"comparison (High #5's matched-pair counterparty, not High)",0,1,DEPOSIT,Polygon,1,15600.0,2026-02-16 17:49:59+00:00,2026-02-16 17:49:59+00:00,,,1,1,False,,
+0x2fb28ad23481dd3bd02bcd7aa6f23873e7862f14,"comparison (liquidity provider, not High)",0,1,WITHDRAWAL,BNB Chain,2,11000.0,2026-10-15 17:53:40+00:00,2026-10-15 17:54:52+00:00,,,2,1,False,,axiom_trace:0x5188fa0e8a77e87bc6a58e6781fdfc4e165cc804
+EvUgHCsBHTYqAh4zSWaxuGZHiYGy3RJLhVxNWU9Ux8ny,"comparison (liquidity provider, not High)",0,1,WITHDRAWAL,Solana,2,6000.0,2026-08-24 12:55:27+00:00,2026-08-24 12:56:52+00:00,,,4,2,False,,axiom_trace:0x5188fa0e8a77e87bc6a58e6781fdfc4e165cc804
+JBthF4AGqm3a5RA777S9mejLBKodx9cpS5wdYcHCxZPM,High #6,1,1,WITHDRAWAL,Solana,1,3500.0,2026-02-25 01:00:24+00:00,2026-02-25 01:00:24+00:00,,,1,1,False,,axiom_trace:0x1d9af60c679cd0b577c3c4ccb4b1a4be4174426d
+7DVi17vai2BXGbzUY2hxnY8g5eWJeLL545XR4ZjoxLkE,"comparison (liquidity provider, not High)",0,1,WITHDRAWAL,Solana,1,3000.0,2026-08-13 21:03:33+00:00,2026-08-13 21:03:33+00:00,,,3,2,False,,axiom_trace:0x5188fa0e8a77e87bc6a58e6781fdfc4e165cc804
+0x5188fa0e8a77e87bc6a58e6781fdfc4e165cc804,"comparison (liquidity provider, not High)",0,1,WITHDRAWAL,Polygon,1,752.0,2026-04-01 18:59:25+00:00,2026-04-01 18:59:25+00:00,,"comparison (liquidity provider, not High) (v4 rank 227)",50,8,False,,axiom_trace:0x5188fa0e8a77e87bc6a58e6781fdfc4e165cc804
+0x3389df512dcda8c2be890cef865549dbe446ef32,High #3,1,1,WITHDRAWAL,Arbitrum,1,103.0,2025-11-11 11:22:51+00:00,2025-11-11 11:22:51+00:00,,,7,4,False,"sender 0x7c3db723 = v4 ranked wallet (rank 589, Low) (2025-10-17) | sender 0x7c3db723 = v4 ranked wallet (rank 589, Low) (2026-02-03)",
+GeVsWFZFK958ggeNcBke4jcUMhHG2wFoHZJDXPkUDg8c,"comparison (liquidity provider, not High)",0,1,WITHDRAWAL,Solana,1,100.0,2026-09-06 12:52:34+00:00,2026-09-06 12:52:34+00:00,,,4,2,False,,axiom_trace:0x5188fa0e8a77e87bc6a58e6781fdfc4e165cc804
+0x0e4434c1e3d4b252769f67d32c25854c1c9ec2ef,High #3,1,1,WITHDRAWAL,Polygon,2,20.0,2025-08-26 17:59:05+00:00,2025-08-26 18:00:59+00:00,,,12,2,False,"sender 0x1cc16713 = v4 ranked wallet (rank 72, Medium) (2026-06-21) | sender 0x1cc16713 = v4 ranked wallet (rank 72, Medium) (2026-06-25)",
+0x81d970165234fe89cce378ff0546937db67434e9,High #1,1,1,DEPOSIT,Polygon,1,2.0,2025-12-06 15:13:03+00:00,2025-12-06 15:13:03+00:00,,,0,0,False,,
+0x247f92d932660fe18c8c531d813ee229497312f3,High #1,1,1,DEPOSIT,Polygon,1,1.0,2025-12-19 20:40:13+00:00,2025-12-19 20:40:13+00:00,,,0,0,False,,
+0x4388923b27feb3a8e7d4345a452a9d30c922771b,High #1,1,1,DEPOSIT,Polygon,2,0.6,2025-12-06 15:40:17+00:00,2025-12-06 15:40:29+00:00,,,0,0,False,,
+0x38010c006d98de28d57e73720413354269b61895,High #1,1,1,DEPOSIT,Polygon,4,0.52,2025-12-04 15:19:27+00:00,2025-12-04 15:24:17+00:00,,,0,0,False,,
+0x80dac7a2627003ecf0b300b6f722687b3b31b069,High #1,1,1,DEPOSIT,Polygon,1,0.1,2025-12-04 17:17:07+00:00,2025-12-04 17:17:07+00:00,,,0,0,False,,
+0xdb3022bafaaa4755e4973bb8c0b040641976722b,High #1,1,1,DEPOSIT,Polygon,1,0.1,2025-12-13 22:57:55+00:00,2025-12-13 22:57:55+00:00,,,0,0,False,,
+0xfb548dec862fa6c13f5722fdcd3d38bb1bd72c07,High #1,1,1,DEPOSIT,Polygon,1,0.1,2025-12-04 10:10:43+00:00,2025-12-04 10:10:43+00:00,,,0,0,False,,
+0x681d868393c5b3657be1ae3e3ab5d5f34e9b3318,High #1,1,1,DEPOSIT,Polygon,1,0.06,2025-12-05 00:23:53+00:00,2025-12-05 00:23:53+00:00,,,0,0,False,,
+0x6fb394b8cf65e458b7288f11379220569bb6c801,High #1,1,1,DEPOSIT,Polygon,1,0.02,2025-12-04 23:15:39+00:00,2025-12-04 23:15:39+00:00,,,0,0,False,,
+0x07622674393cefbea76e60060f65073f98b99529,High #1,1,1,DEPOSIT,Polygon,1,0.01,2025-12-04 13:37:29+00:00,2025-12-04 13:37:29+00:00,,,0,0,False,,
+0x1225eb6d96802ec8cd25cf8e6baaf24d63d033bf,High #1,1,1,DEPOSIT,Polygon,1,0.01,2025-12-04 22:11:29+00:00,2025-12-04 22:11:29+00:00,,,0,0,False,,
+0x378b8266535cfe6482418d6ccc286e3452abcaff,High #1,1,1,DEPOSIT,Polygon,1,0.01,2025-12-05 01:53:51+00:00,2025-12-05 01:53:51+00:00,,,0,0,False,,
+0x7b05f8e36980dffe4d784edf664970e623956180,High #1,1,1,DEPOSIT,Polygon,1,0.01,2025-12-04 15:37:43+00:00,2025-12-04 15:37:43+00:00,,"v4 ranked wallet (rank 8726, Explained)",0,0,False,,
+0x896dbbce86e87570e63cfa895703596cd122e27f,High #1,1,1,DEPOSIT,Polygon,1,0.01,2025-12-04 12:36:45+00:00,2025-12-04 12:36:45+00:00,,,0,0,False,,
+0xef0d80a3431ec2fd3357a11442ea90256fb78733,High #1,1,1,DEPOSIT,Polygon,1,0.01,2025-12-04 23:31:01+00:00,2025-12-04 23:31:01+00:00,,,0,0,False,,
+0x6be966b6aca3f7104e36ca1f3b363ce62300b918,High #1,1,1,DEPOSIT,Polygon,1,0.0,2025-12-08 08:37:51+00:00,2025-12-08 08:37:51+00:00,,,0,0,False,,

@@ -68,7 +68,7 @@ def build_placebo(population):
         oos[["event_id", "event_title", "decider", "markets"]].to_csv(C.DATA / "out_of_scope_events.csv", index=False)
         pe = pe[pe["class"] == "public-data"].copy()
         pe["reason"] = pe["decider"].map(PLACEBO_REASONS).fillna(
-            "public data: the outcome was observable while the market ran (pre-registration §5)")
+            "public data: the outcome was observable while the market ran (the plan of 2026-10-29)")
     else:
         pe = pe[pe["decider"].isin(PLACEBO_REASONS)].copy()
         pe["reason"] = pe["decider"].map(PLACEBO_REASONS)

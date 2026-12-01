@@ -148,7 +148,7 @@ def compare(new_run, ref_run):
 
 def main(argv):
     if "--render" in argv:
-        REPORT.write_text(render(), encoding="utf-8")
+        REPORT.write_text(render(), encoding="utf-8", newline="\n")
         print(f"rendered {REPORT}")
         return 0
     if "--compare" in argv:

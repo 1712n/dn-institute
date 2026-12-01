@@ -3,8 +3,8 @@
 The liquidity-provider test in tiers.py marks a wallet as a professional
 market maker when its activity holds at least one MAKER_REBATE row. Activity
 was pulled only for the 516 profiled wallets, so on the first run the rebate
-half of the test covered 53 of 947 High and Medium wallets (pre-registration
-§3, build note 4: a stated coverage limit). This script closes the gap without
+half of the test covered 53 of 947 High and Medium wallets (a coverage limit
+stated in the plan of 2026-10-29). This script closes the gap without
 changing the rule: for every wallet with an anticipation row it asks the Data
 API for MAKER_REBATE activity only (/v2/activity?type=MAKER_REBATE, checked
 2026-10-30 to filter server-side), in priority order:
