@@ -1,0 +1,85 @@
+{
+ "events": 840,
+ "markets": 10759,
+ "books": 1042608,
+ "wallets": 369320,
+ "qualifying_books": 4601,
+ "excluded": {
+  "below_cost_floor": 1030283,
+  "placebo_event": 620103,
+  "riskless": 19498,
+  "price_index_inconsistent": 16082,
+  "market_maker": 12314
+ },
+ "market_makers_tagged": 869,
+ "placebo_events": 416,
+ "winners_in_pooled_top20": 4,
+ "winners_in_pooled_top100": 18,
+ "win_rate_all_qualifying": 0.8009128450336883,
+ "calibration": [
+  {
+   "wallet": "google_charged",
+   "event_id": "59297",
+   "event_rank": 1,
+   "event_books": 175,
+   "pooled_rank": 1,
+   "score": 1.9095800210478444
+  },
+  {
+   "wallet": "google_charged",
+   "event_id": "80791",
+   "event_rank": 7,
+   "event_books": 127,
+   "pooled_rank": 219,
+   "score": 0.6436165216551637
+  },
+  {
+   "wallet": "google_charged",
+   "event_id": "36303",
+   "event_rank": 14,
+   "event_books": 117,
+   "pooled_rank": 275,
+   "score": 0.5898934765265198
+  },
+  {
+   "wallet": "google_charged",
+   "event_id": "59787",
+   "event_rank": 4,
+   "event_books": 9,
+   "pooled_rank": 516,
+   "score": 0.3860636967659396
+  },
+  {
+   "wallet": "google_charged",
+   "event_id": "64121",
+   "event_rank": 4,
+   "event_books": 14,
+   "pooled_rank": 1190,
+   "score": 0.08382260250966346
+  },
+  {
+   "wallet": "google_charged",
+   "event_id": "59790",
+   "event_rank": 1,
+   "event_books": 8,
+   "pooled_rank": 1236,
+   "score": 0.07378116503695888
+  },
+  {
+   "wallet": "google_charged",
+   "event_id": "78423",
+   "event_rank": 11,
+   "event_books": 20,
+   "pooled_rank": 1612,
+   "score": 0.02041100137924733
+  },
+  {
+   "wallet": "google_charged",
+   "event_id": "62580",
+   "event_rank": 101,
+   "event_books": 110,
+   "pooled_rank": 4518,
+   "score": 0.0
+  }
+ ]
+}

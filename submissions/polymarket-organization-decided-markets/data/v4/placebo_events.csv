@@ -1,0 +1,417 @@
+event_id,event_title,decider,markets,reason
+100146,Another 7.0 or above earthquake by...?,Nobody (natural events),2,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+101116,# of views of next MrBeast video on day 1?,Public data: view and subscriber counts,8,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+101122,Will MrBeast hit ___ Million subscribers by January 31?,Public data: view and subscriber counts,9,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+101123,Will MrBeast hit ___ Million subscribers by March 31?,Public data: view and subscriber counts,9,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+101125,Will MrBeast hit ___ Billion views by January 31?,Public data: view and subscriber counts,12,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+101127,Will MrBeast hit ___ Billion views by March 31?,Public data: view and subscriber counts,13,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+101213,Medline IPO Closing Market Cap,Public data: stock price,6,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+101714,Gensyn FDV above ___ one day after launch?,Public data: FDV after launch,7,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+101871,Gensyn public sale total commitments?,Public data: sale commitments,12,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+101878,"2025 December 1st, 2nd, 3rd hottest on record?",Public data: temperature,4,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+101885,December 2025 Temperature Increase (ºC),Public data: temperature,6,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+102052,Elon Musk Net Worth on December 31?,Price level (exclude),8,"price-level market, out of scope"
+102378,US bank failure by January 31?,"Public counter (views, mindshare, fees, traffic)",1,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+102664,Who will win the Aster trading competition?,Public leaderboard (trading competition),81,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+102712,"""Avatar: Fire and Ash"" Rotten Tomatoes score?","Public counter (views, mindshare, fees, traffic)",5,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+103217,# of views of next MrBeast video on week 1?,Public data: view and subscriber counts,7,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+103417,Which company will have the best AI model for math on March 31?,Public ranking (LMArena model leaderboard),18,decided by a continuously public leaderboard; no private lead time
+103423,Which company will have the best AI model for coding on March 31?,Public ranking (LMArena model leaderboard),18,decided by a continuously public leaderboard; no private lead time
+106152,Octra FDV above ___ one day after launch?,Public data: FDV after launch,5,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+108628,Who will win The Block Crypto IQ tournament?,Public leaderboard (trading competition),5,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+110102,Largest Company end of January?,Public ranking (market capitalisation),28,decided by public market prices at a fixed time
+111780,#1 Paid App in the US Apple App Store on December 26?,Public data: app chart,19,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+111794,#1 Free App in the US Apple App Store on December 26?,Public data: app chart,20,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+111796,#2 Free App in the US Apple App Store on December 26?,Public data: app chart,20,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+111963,#1 song on Spotify this week? (December 26),Public data: music chart,26,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+112071,Trove FDV above ___ one day after launch?,Public data: FDV after launch,8,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+112202,Okbet Arena AI trading competition winner?,Public leaderboard (trading competition),6,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+115614,Kodiak FDV above ___ one day after launch?,Public data: FDV after launch,5,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+117732,How many 6.5 or above earthquakes by December 28?,Nobody (natural events),7,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+117921,# of views of next MrBeast video on day 1?,Public data: view and subscriber counts,8,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+119062,#1 Free App in the US Apple App Store on January 2?,Public data: app chart,20,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+119076,#1 song on Spotify this week? (January 2),Public data: music chart,26,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+119077,#1 song on US Spotify this week? (January 2),Public data: music chart,24,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+119603,3rd largest company end of January?,Public ranking (market capitalisation),24,decided by public market prices at a fixed time
+119604,3rd largest company end of March?,Public ranking (market capitalisation),24,decided by public market prices at a fixed time
+119838,# of views of next MrBeast video on week 1?,Public data: view and subscriber counts,7,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+119870,100m views on a MrBeast video in the first week by March 31?,Public data: view and subscriber counts,1,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+119877,50m views on a MrBeast video in the first day by March 31?,Public data: view and subscriber counts,1,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+125857,What will Gold (GC) settle at in January?,Price level (exclude),8,"price-level market, out of scope"
+125859,Gold (GC) above ___ end of January?,Price level (exclude),12,"price-level market, out of scope"
+125867,What will Silver (SI) settle at in January?,Price level (exclude),8,"price-level market, out of scope"
+125869,Silver (SI) above ___ end of January?,Price level (exclude),12,"price-level market, out of scope"
+125873,What will Crude Oil (CL) settle at in January?,Price level (exclude),8,"price-level market, out of scope"
+131166,How many 6.5 or above earthquakes by January 4?,Nobody (natural events),7,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+131171,January 2026 Temperature Increase (ºC),Public data: temperature,6,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+131180,"2026 January 1st, 2nd, 3rd hottest on record?",Public data: temperature,4,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+131185,How many Tornadoes in the US in January?,Nobody (natural events),5,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+131190,Brevis FDV above ___ one day after launch?,Public data: FDV after launch,9,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+131313,Infinex public sale total commitments?,Public data: sale commitments,10,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+131419,Megaquake by March 31?,Nobody (natural events),1,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+131438,Lighter FDV above ___ one day after launch? (2026),Public data: FDV after launch,6,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+133675,Opinion FDV above ___ one day after launch?,Public data: FDV after launch,11,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+133689,Rainbow FDV above ___ one day after launch?,Public data: FDV after launch,8,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+134960,Another 7.0 or above earthquake by...?,Nobody (natural events),2,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+139418,Total commitments for the Ranger public sale on MetaDAO,Public data: sale commitments,15,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+139423,#1 Paid App in the US Apple App Store on January 9?,Public data: app chart,19,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+139443,#1 Free App in the US Apple App Store on January 9?,Public data: app chart,20,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+139453,#2 Free App in the US Apple App Store on January 9?,Public data: app chart,20,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+139458,#1 song on Spotify this week? (January 9),Public data: music chart,22,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+139470,#1 song on US Spotify this week? (January 9),Public data: music chart,22,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+144100,What will the S&P 500 (SPX) opening price be on January 5?,Price level (exclude),6,"price-level market, out of scope"
+145426,How many 6.5 or above earthquakes by January 11?,Nobody (natural events),7,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+145805,What will Bitcoin outperform in February?,Price level (exclude),4,"price-level market, out of scope"
+145887,Trove public sale total commitments?,Public data: sale commitments,9,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+147521,Space public sale total commitments?,Public data: sale commitments,8,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+148012,S&P 500 (SPX) above ___ end of January?,Price level (exclude),6,"price-level market, out of scope"
+148337,What will S&P 500 (SPX) close at in January?,Public data: stock price,7,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+149564,Billboard 200 #1 Album Week of January 17,Public data: music chart,23,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+149654,'Don't Be Dumb' First Week Album Sales?,Public data: music chart,7,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+149794,Measles cases in U.S. by January 31?,Public data (health counts),12,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+151370,#1 Free App in the US Apple App Store on January 16?,Public data: app chart,20,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+151375,#2 Free App in the US Apple App Store on January 16?,Public data: app chart,20,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+151395,# of views of MrBeast's celebrity challenge video on day 1?,Public data: view and subscriber counts,7,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+151645,How many 6.5 or above earthquakes by January 18?,Nobody (natural events),7,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+152019,# of views of next MrBeast video on day 1?,Public data: view and subscriber counts,8,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+153451,#1 song on US Spotify this week? (January 16),Public data: music chart,22,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+153927,Flying Tulip FDV above ___ one day after launch?,Public data: FDV after launch,6,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+153936,Immunefi FDV above ___ one day after launch?,Public data: FDV after launch,7,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+159929,Seeker FDV above ___ one day after launch?,Public data: FDV after launch,8,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+16087,Largest Company end of 2025?,Public ranking (market capitalisation),18,decided by public market prices at a fixed time
+16095,Which company has best AI model end of 2025?,Public ranking (LMArena model leaderboard),17,decided by a continuously public leaderboard; no private lead time
+16099,USDT depeg in 2025?,Price level (exclude),1,"price-level market, out of scope"
+16151,New pandemic in 2025?,Public data (health counts),1,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+161561,# of views of next MrBeast video on week 1?,Public data: view and subscriber counts,7,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+161668,ETHGAS FDV above ___ one day after launch?,Public data: FDV after launch,10,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+161687,Owlto FDV above ___ one day after launch?,Public data: FDV after launch,10,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+16171,Will 2025 be the hottest year on record?,Public data: temperature,1,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+16175,Bird flu vaccine in 2025?,Public data (health counts),1,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+16194,NYSE marketwide circuit breaker in 2025?,"Public counter (views, mindshare, fees, traffic)",1,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+161958,S&P 500 Single-Day Gains and Losses (%) in Q1,Price level (exclude),10,"price-level market, out of scope"
+162001,Q1 S&P 500 Performance,Price level (exclude),9,"price-level market, out of scope"
+16228,AI wins IMO gold medal in 2025?,Third-party AI benchmark,1,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+16388,Magnificent 7 shrinks below 25% of S&P 500 in 2025?,Price level (exclude),1,"price-level market, out of scope"
+164438,Precipitation in Seattle in January?,Nobody (natural events),7,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+166666,alon called coin FDV one day after the call?,Public data: FDV after launch,4,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+166904,Will Silver hit 100 or Bitcoin hit 100k first?,Price level (exclude),1,"price-level market, out of scope"
+168114,#1 Paid App in the US Apple App Store on January 23?,Public data: app chart,19,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+168121,#1 Free App in the US Apple App Store on January 23?,Public data: app chart,20,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+168334,#1 song on US Spotify this week? (January 23),Public data: music chart,22,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+168389,How many 6.5 or above earthquakes by January 25?,Nobody (natural events),7,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+17387,Which companies will have a #1 AI model this year?,Public ranking (LMArena model leaderboard),10,decided by a continuously public leaderboard; no private lead time
+174803,Elsa FDV above ___ one day after launch?,Public data: FDV after launch,5,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+174976,Hyperlend FDV above ___ one day after launch?,Public data: FDV after launch,5,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+175504,Bitway public sale total commitments?,Public data: sale commitments,7,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+175521,Sol Raffle public sale total commitments?,Public data: sale commitments,6,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+177776,How many inches of snow in NYC in January?,Nobody (natural events),7,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+179510,How many inches of snow in NYC this weekend? (Jan 24-26),Nobody (natural events),7,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+179810,Largest Company End of February?,Public ranking (market capitalisation),28,decided by public market prices at a fixed time
+179820,2nd Largest company end of February?,Public ranking (market capitalisation),28,decided by public market prices at a fixed time
+179830,3rd largest company end of February?,Public ranking (market capitalisation),24,decided by public market prices at a fixed time
+183238,#1 Free App in the US Apple App Store on January 30?,Public data: app chart,20,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+183243,#2 Free App in the US Apple App Store on January 30?,Public data: app chart,20,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+183425,#1 song on US Spotify this week? (January 30),Public data: music chart,22,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+183450,#1 song on Spotify this week? (January 30),Public data: music chart,22,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+183496,How many 6.5 or above earthquakes Jan 26 - Feb 1?,Nobody (natural events),7,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+18554,AI model scores ≥ 90% on FrontierMath Benchmark in 2025?,Third-party AI benchmark,1,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+186419,Moonbirds FDV above ___ one day after launch?,Public data: FDV after launch,8,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+189559,Fabric public sale total commitments?,Public data: sale commitments,8,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+189701,# of views on Bad Bunny halftime show (YouTube) in week 1?,Public data: view and subscriber counts,7,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+189850,# of views of next MrBeast video on day 1?,Public data: view and subscriber counts,8,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+190338,Which company has the best AI model end of February?,Public ranking (LMArena model leaderboard),25,decided by a continuously public leaderboard; no private lead time
+190343,Which company has the second best AI model end of February?,Public ranking (LMArena model leaderboard),25,decided by a continuously public leaderboard; no private lead time
+190348,Which company has the third best AI model end of February?,Public ranking (LMArena model leaderboard),25,decided by a continuously public leaderboard; no private lead time
+190364,Which company has the #1 AI model end of February? (Style Control On),Public ranking (LMArena model leaderboard),24,decided by a continuously public leaderboard; no private lead time
+190369,Which company has the #2 AI model end of February? (Style Control On),Public ranking (LMArena model leaderboard),25,decided by a continuously public leaderboard; no private lead time
+190370,Which company has the #3 AI model end of February? (Style Control On),Public ranking (LMArena model leaderboard),25,decided by a continuously public leaderboard; no private lead time
+190417,Measles cases in U.S. by February 28?,Public data (health counts),8,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+190471,Billboard 200 #1 Album Week of February 7,Public data: music chart,20,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+190485,Mezo FDV above ___ one day after launch?,Public data: FDV after launch,9,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+190503,Fabric ($ROBO) FDV above ___ one day after launch?,Public data: FDV after launch,10,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+190673,Total commitments for the Hurupay public sale on MetaDAO,Public data: sale commitments,18,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+191689,Tria FDV above ___ one day after launch?,Public data: FDV after launch,7,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+19221,New Coronavirus Pandemic in 2025?,Public data (health counts),1,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+193393,# of views of next MrBeast video on week 1?,Public data: view and subscriber counts,7,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+193611,February 2026 Temperature Increase (ºC),Public data: temperature,6,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+193622,Precipitation in NYC in February?,Nobody (natural events),6,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+193623,Precipitation in Seattle in February?,Nobody (natural events),7,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+193629,#1 Free App in the US Apple App Store on February 6?,Public data: app chart,20,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+193650,#1 song on US Spotify this week? (February 6),Public data: music chart,22,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+193652,How many 6.5 or above earthquakes February 2 - Feb 8?,Nobody (natural events),7,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+194013,2nd richest person on March 31?,Public ranking (wealth index),37,decided by a public wealth index
+194015,3rd richest person on March 31?,Public ranking (wealth index),37,decided by a public wealth index
+194032,Elon Musk Net Worth on February 28?,Price level (exclude),9,"price-level market, out of scope"
+194749,Another US bank failure by February 28?,"Public counter (views, mindshare, fees, traffic)",1,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+194750,Another US bank failure by March 31?,"Public counter (views, mindshare, fees, traffic)",1,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+196992,S&P 500 (SPX) above ___ end of February?,Price level (exclude),6,"price-level market, out of scope"
+196998,What will S&P 500 (SPX) hit by end of February?,Public data: stock price,11,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+197481,Tesla (TSLA) closes above ___ on February 4?,Public data: stock price,5,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+197603,Charlie Puth 'Whatever's Clever!' First Week Album Sales?,Public data: music chart,5,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+197613,ChatGPT out as #1 Free App in the US Apple App Store by...?,Public data: app chart,5,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+197625,Billboard Hot 100 #1 Song Week of February 14,Public data: music chart,23,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+198350,Microsoft (MSFT) closes above ___ on February 5?,Public data: stock price,5,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+198589,Bitway FDV above ___ one day after launch?,Public data: FDV after launch,6,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+198590,Foresee public sale total commitments?,Public data: sale commitments,7,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+198671,Top Spotify artist in February?,Public data: music chart,29,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+198685,What will Gold (GC) settle at in February?,Price level (exclude),10,"price-level market, out of scope"
+198713,Gold (GC) above ___ end of February?,Price level (exclude),12,"price-level market, out of scope"
+199451,Superform FDV above ___ one day after launch?,Public data: FDV after launch,6,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+199534,Agomab Therapeutics IPO Closing Market Cap,Public data: stock price,7,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+199542,SOLV Energy IPO Closing Market Cap,Public data: stock price,7,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+199547,ARKO Petroleum IPO Closing Market Cap,Public data: stock price,8,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+200178,Microsoft (MSFT) closes above ___ on February 9?,Public data: stock price,5,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+200194,Google (GOOGL) closes above ___ on February 9?,Public data: stock price,5,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+200253,#1 Free App in the US Apple App Store on February 13?,Public data: app chart,20,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+201559,# of views of MrBeast video day 2?,Public data: view and subscriber counts,7,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+203253,# of views of Bad Bunny's Halftime Show video day 1?,Public data: view and subscriber counts,7,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+203337,NVIDIA (NVDA) closes above ___ on February 10?,Public data: stock price,5,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+203474,How many 6.5 or above earthquakes February 9 - Feb 15?,Nobody (natural events),7,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+203494,# of views of MrBeast video day 3?,Public data: view and subscriber counts,6,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+203503,# of views of MrBeast video on week 1? (Lower Brackets),Public data: view and subscriber counts,5,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+203836,Espresso FDV above ___ one day after launch?,Public data: FDV after launch,8,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+204241,# of views of MrBeast video day 4?,Public data: view and subscriber counts,8,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+204342,Billboard Hot 100 #1 Song Week of February 21,Public data: music chart,23,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+204967,# of views of MrBeast video day 5?,Public data: view and subscriber counts,6,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+205290,ChatGPT out as #1 Free App in the US Apple App Store by...?,Public data: app chart,4,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+206695,# of views of MrBeast video day 6?,Public data: view and subscriber counts,5,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+206828,S&P 500 all time high by...?,Price level (exclude),2,"price-level market, out of scope"
+207515,"Flu Hospitalization Rate Week 6, 2026?",Public data (health counts),6,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+20762,ETH flipped in 2025?,Price level (exclude),1,"price-level market, out of scope"
+207850,#1 Free App in the US Apple App Store on February 20?,Public data: app chart,20,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+207928,How many 6.5 or above earthquakes February 16 - February 22?,Nobody (natural events),7,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+210593,# of views of next MrBeast video on day 1?,Public data: view and subscriber counts,8,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+210594,# of views of next MrBeast video on week 1?,Public data: view and subscriber counts,7,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+219309,ChatGPT out as #1 Free App in the US Apple App Store by...?,Public data: app chart,6,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+219449,How many 6.5 or above earthquakes February 23 - March 1?,Nobody (natural events),7,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+22061,Will GELO drop another Billboard top 100 hit in 2025?,Public data: music chart,1,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+221704,How many inches of snow in NYC this weekend?  (February 21 - 23) ,Nobody (natural events),8,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+221785,"# of views of MrBeast ""I Built 10 Schools Around The World"" video day 1?",Public data: view and subscriber counts,10,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+221848,# of views of MrBeast video on week 1? (Lower Brackets),Public data: view and subscriber counts,5,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+221853,# of views of MrBeast video day 2?,Public data: view and subscriber counts,7,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+22443,How many named storms during Atlantic Hurricane Season?,Nobody (natural events),5,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+225527,# of views of MrBeast video day 3?,Public data: view and subscriber counts,7,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+22658,How high will AI score on ARC-AGI-2?,Third-party AI benchmark,4,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+22673,Will Bitcoin activate OP_CTV or OP_CAT in 2025?,Nobody (public soft-fork process),4,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+227683,# of views of MrBeast video day 4?,Public data: view and subscriber counts,7,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+227688,# of views of MrBeast video on week 1? (Even Lower Brackets),Public data: view and subscriber counts,4,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+229975,# of views of MrBeast video day 5?,Public data: view and subscriber counts,6,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+230200,Sentio FDV above ___ one day after launch?,Public data: FDV after launch,6,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+230360,"""Scream 7"" Rotten Tomatoes score?","Public counter (views, mindshare, fees, traffic)",5,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+230552,Elon Musk Net Worth on March 31?,Price level (exclude),9,"price-level market, out of scope"
+230774,What will Bitcoin outperform in March?,Price level (exclude),4,"price-level market, out of scope"
+230791,How many views will ZachXBT’s investigation post get on X?,Public data: view and subscriber counts,12,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+232575,# of views of MrBeast video day 6?,Public data: view and subscriber counts,6,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+232623,"2026 March 1st, 2nd, 3rd hottest on record?",Public data: temperature,4,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+232628,How many Tornadoes in the US in March?,Nobody (natural events),5,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+232661,Precipitation in NYC in March?,Nobody (natural events),6,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+232662,Precipitation in Seattle in March?,Nobody (natural events),7,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+232965,Top Spotify artist in March?,Public data: music chart,40,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+232978,#2 Spotify artist in March?,Public data: music chart,40,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+234379,Amazon (AMZN) closes above ___ on March 2?,Public data: stock price,5,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+234736,Measles cases in U.S. by March 31?,Public data (health counts),9,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+235047,March 2026 Temperature Increase (ºC),Public data: temperature,6,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+241666,Will Gold (GC) hit __ by end of March?,Price level (exclude),20,"price-level market, out of scope"
+242004,Cambria public sale total commitments?,Public data: sale commitments,11,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+242027,Will Silver (SI) hit __ by end of March?,Price level (exclude),21,"price-level market, out of scope"
+242293,Largest Company end of April?,Public ranking (market capitalisation),28,decided by public market prices at a fixed time
+242331,What will Gold (GC) settle at in March?,Price level (exclude),10,"price-level market, out of scope"
+242344,What will Silver (SI) settle at in March?,Price level (exclude),10,"price-level market, out of scope"
+242350,What will Crude Oil (CL) settle at in March?,Price level (exclude),8,"price-level market, out of scope"
+242371,Gold (GC) above ___ end of March?,Price level (exclude),12,"price-level market, out of scope"
+243792,What will S&P 500 (SPX) hit by end of March?,Public data: stock price,15,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+243822,S&P 500 (SPX) above ___ end of March?,Price level (exclude),7,"price-level market, out of scope"
+25491,Will a cat 5 hurricane make US landfall during Hurricane Season 2025?,Nobody (natural events),1,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+26446,Magnitude 6.5+ earthquake in LA before 2026?,Nobody (natural events),1,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+270550,Total commitments for the P2P Protocol public sale on MetaDAO,Public data: sale commitments,27,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+276384,# of views of next MrBeast video on week 1?,Public data: view and subscriber counts,7,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+280825,Perle Labs FDV above ___ one day after launch?,Public data: FDV after launch,6,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+289952,How many 6.5 or above earthquakes March 23 - March 29?,Nobody (natural events),7,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+28997,Lighter market cap (FDV) one day after launch?,Public data: FDV after launch,8,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+29001,Monad FDV one day after launch?,Public data: FDV after launch,9,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+290185,#1 song on Spotify this week? (March 27),Public data: music chart,22,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+290398,Which company has the best AI model end of April?,Public ranking (LMArena model leaderboard),27,decided by a continuously public leaderboard; no private lead time
+290413,Which company has the second best AI model end of April?,Public ranking (LMArena model leaderboard),27,decided by a continuously public leaderboard; no private lead time
+290435,Which company has the third best AI model end of April?,Public ranking (LMArena model leaderboard),27,decided by a continuously public leaderboard; no private lead time
+290459,Which company has the #1 AI model end of April? (Style Control On),Public ranking (LMArena model leaderboard),27,decided by a continuously public leaderboard; no private lead time
+290477,Which company has the #3 AI model end of April? (Style Control On),Public ranking (LMArena model leaderboard),27,decided by a continuously public leaderboard; no private lead time
+300613,Billboard Hot 100 #1 Song Week of April 4,Public data: music chart,23,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+303594,Top Spotify artist in April?,Public data: music chart,40,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+30377,Elon no longer world's richest before 2026?,Public ranking (wealth index),1,decided by a public wealth index
+30387,Another crypto hack over $100m in 2025?,"Public counter (views, mindshare, fees, traffic)",1,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+306964,# of views of next MrBeast video day 5?,Public data: view and subscriber counts,7,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+310298,# of views of next MrBeast video day 6?,Public data: view and subscriber counts,7,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+311332,Another 7.0 or above earthquake by...?,Nobody (natural events),3,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+314273,How many 6.5 or above earthquakes March 30 - April 5?,Nobody (natural events),7,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+314557,P2P.me FDV above ___ one day after launch?,Public data: FDV after launch,9,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+315414,OneFootball Club FDV above ___ one day after launch?,Public data: FDV after launch,10,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+31874,Measles cases in U.S. before 2026?,Public data (health counts),12,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+32426,Will Satoshi move any Bitcoin by ___?,Nobody (dormant coins),2,no decider; dormant-coin movement
+325493,# of views of next MrBeast video on week 1?,Public data: view and subscriber counts,7,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+325501,# of views of next MrBeast video on day 1?,Public data: view and subscriber counts,8,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+326093,Fluent FDV above ___ one day after launch?,Public data: FDV after launch,8,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+329934,When will the first eaglet hatch?,Nobody (natural events),15,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+333041,Genius FDV above ___ one day after launch?,Public data: FDV after launch,8,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+333603,Which company has the best Coding AI model end of April?,Public ranking (LMArena model leaderboard),27,decided by a continuously public leaderboard; no private lead time
+333678,Which company has the best Math AI model end of April?,Public ranking (LMArena model leaderboard),28,decided by a continuously public leaderboard; no private lead time
+336122,How many 5.5 or above earthquakes April 6 - April 12?,Nobody (natural events),8,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+336641,Another crypto hack over $100m by December 31?,"Public counter (views, mindshare, fees, traffic)",1,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+336761,Pharos Network FDV above ___ one day after launch?,Public data: FDV after launch,9,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+336836,"# of views of Taylor Swift's ""Elizabeth Taylor"" video on week 1?",Public data: view and subscriber counts,6,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+340383,How many 6.5 or above earthquakes April 6 - 12?,Nobody (natural events),7,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+346780,# of views of MrBeast video day 2?,Public data: view and subscriber counts,7,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+350370,# of views of MrBeast video day 3?,Public data: view and subscriber counts,7,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+351305,Fluent public sale total commitments?,Public data: sale commitments,23,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+353923,# of views of MrBeast video day 4?,Public data: view and subscriber counts,7,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+355561,What will Crude Oil (CL) settle at on April 8?,Price level (exclude),6,"price-level market, out of scope"
+357415,# of views of MrBeast video day 5?,Public data: view and subscriber counts,7,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+35754,Top Spotify Artist 2025,Public data: music chart,36,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+361087,# of views of MrBeast video day 6?,Public data: view and subscriber counts,6,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+364607,How many 5.5 or above earthquakes April 13 - April 19?,Nobody (natural events),8,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+37219,How many straight weeks will 'The Life of a Showgirl' be #1?,Public data: music chart,21,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+375275,# of views of next MrBeast video on week 1?,Public data: view and subscriber counts,7,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+375276,# of views of next MrBeast video on day 1?,Public data: view and subscriber counts,8,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+376011,"Who will the ""Finding Satoshi"" documentary identify as Satoshi?",Nobody (dormant coins),26,no decider; dormant-coin movement
+37994,Will 2025 be the second hottest year on record?,Public data: temperature,1,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+389271,How many major Space Weather events this week? (April 19 - April 25),Nobody (natural events),8,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+396344,# of views of MrBeast video day 2?,Public data: view and subscriber counts,7,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+399442,# of views of MrBeast video day 3?,Public data: view and subscriber counts,7,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+40053,Will MrBeast reach 450 million subscribers in 2025?,Public data: view and subscriber counts,1,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+40280,"2025 September 1st, 2nd, 3rd hottest on record?",Public data: temperature,4,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+403977,Pharos public sale total commitments?,Public data: sale commitments,17,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+43346,Richest person on December 31?,Public ranking (wealth index),34,decided by a public wealth index
+43866,September 2025 Temperature Increase (ºC),Public data: temperature,6,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+48364,Rainbow FDV above ___ one day after launch?,Public data: FDV after launch,5,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+49892,Will another MrBeast video get 100m+ week 1 views by...?,Public data: view and subscriber counts,4,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+51604,Richest person on October 31?,Public ranking (wealth index),24,decided by a public wealth index
+51813,Megaquake by December 31?,Nobody (natural events),1,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+52033,Kinetiq FDV above ___ one day after launch?,Public data: FDV after launch,8,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+52620,Will Sora be the #1 Free App in the US Apple App Store on...?,Public data: app chart,7,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+53220,Elon Musk Net Worth on October 31?,Price level (exclude),8,"price-level market, out of scope"
+53297,Top Spotify Album 2025,Public data: music chart,31,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+53746,Which company's AI will first hit 1500 on Chatbot Arena by June 30?,Public ranking (LMArena model leaderboard),32,decided by a continuously public leaderboard; no private lead time
+56504,First to 5k: Gold or ETH?,Price level (exclude),1,"price-level market, out of scope"
+56544,Football.Fun FDV above ___ one day after launch?,Public data: FDV after launch,6,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+56959,"2025 October 1st, 2nd, 3rd hottest on record?",Public data: temperature,4,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+57259,Another 7.0 or above earthquake by...?,Nobody (natural events),3,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+57429,October 2025 Temperature Increase (ºC),Public data: temperature,6,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+57463,Which company has best AI model end of November?,Public ranking (LMArena model leaderboard),15,decided by a continuously public leaderboard; no private lead time
+57466,Which company has second best AI model end of November?,Public ranking (LMArena model leaderboard),15,decided by a continuously public leaderboard; no private lead time
+57573,Which company has second best AI model end of December?,Public ranking (LMArena model leaderboard),18,decided by a continuously public leaderboard; no private lead time
+57575,Which company has top AI model end of December? (Style Control On),Public ranking (LMArena model leaderboard),18,decided by a continuously public leaderboard; no private lead time
+57576,Which company has top AI model end of November? (Style Control On),Public ranking (LMArena model leaderboard),18,decided by a continuously public leaderboard; no private lead time
+57723,2nd Largest company end of 2025?,Public ranking (market capitalisation),17,decided by public market prices at a fixed time
+57758,How many 7.0 or above earthquakes by December 31?,Nobody (natural events),7,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+58457,Will Zcash flip Monero by December 31?,Price level (exclude),1,"price-level market, out of scope"
+59603,Will any AI model reach 1500+ on Chatbot Arena by Dec 31?,Public ranking (LMArena model leaderboard),1,decided by a continuously public leaderboard; no private lead time
+60501,# of views of next Stokes Twins video on week 1?,Public data: view and subscriber counts,7,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+60552,BNB all time high by December 31?,Price level (exclude),1,"price-level market, out of scope"
+61918,Canton FDV above ___ one day after launch?,Public data: FDV after launch,6,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+62209,Alpha Arena AI trading competition winner?,Public leaderboard (trading competition),7,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+62216,Alpha Arena AI trading competition biggest loser? ,Public leaderboard (trading competition),7,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+62474,Navan IPO: Day 1 Closing Market Cap,Public data: stock price,7,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+63143,# of views of next MrBeast video on week 1?,Public data: view and subscriber counts,7,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+63980,Melissa US landfall at what category?,Nobody (natural events),5,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+64609,Stable FDV above ___ one day after launch?,Public data: FDV after launch,3,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+64793,Stablecoins depeg by December 31?,Price level (exclude),10,"price-level market, out of scope"
+67222,# of views of next MrBeast video on day 1?,Public data: view and subscriber counts,8,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+69537,#1 Free App in the US Apple App Store on November 7?,Public data: app chart,24,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+69542,#1 Paid App in the US Apple App Store on November 7?,Public data: app chart,25,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+72037,#1 Free App in the US Apple App Store on November 14?,Public data: app chart,19,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+72069,Another crypto hack over $100m by ___?,"Public counter (views, mindshare, fees, traffic)",2,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+72198,"""The Running Man"" Rotten Tomatoes score?","Public counter (views, mindshare, fees, traffic)",3,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+72207,"""Wicked: For Good"" Rotten Tomatoes score?","Public counter (views, mindshare, fees, traffic)",3,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+72840,Will MrBeast hit ___ Million subscribers by December 31?,Public data: view and subscriber counts,4,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+73304,# of views of next MrBeast video on week 1?,Public data: view and subscriber counts,7,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+73835,edgeX FDV above ___ one day after launch?,Public data: FDV after launch,11,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+74949,Which company will have the best AI model for coding at the end of 2025?,Public ranking (LMArena model leaderboard),18,decided by a continuously public leaderboard; no private lead time
+75529,Which company will have the best AI model for math at the end of 2025?,Public ranking (LMArena model leaderboard),18,decided by a continuously public leaderboard; no private lead time
+77911,Who will win the Defi App trading competition?,Public leaderboard (trading competition),22,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+77993,# of views of next MrBeast video on day 1?,Public data: view and subscriber counts,8,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+78016,Based FDV above ___ one day after launch?,Public data: FDV after launch,11,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+78989,Total commitments for the Solomon public sale on MetaDAO,Public data: sale commitments,19,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+79034,Top Spotify Song 2025,Public data: music chart,27,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+79039,Largest Company end of March?,Public ranking (market capitalisation),28,decided by public market prices at a fixed time
+79089,Richest person on March 31?,Public ranking (wealth index),37,decided by a public wealth index
+79112,#2 Most Streamed Spotify Artist 2025,Public data: music chart,36,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+79118,#3 Most Streamed Spotify Artist 2025,Public data: music chart,36,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+79164,Will MrBeast hit ___ Billion views by December 31?,Public data: view and subscriber counts,8,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+79207,US bank failure by March 31?,"Public counter (views, mindshare, fees, traffic)",1,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+79872,Will more people travel on Thanksgiving than last year?,"Public counter (views, mindshare, fees, traffic)",1,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+79899,Paradex FDV above ___ one day after launch?,Public data: FDV after launch,10,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+79927,Number of TSA passengers November 23-30?,"Public counter (views, mindshare, fees, traffic)",7,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+79967,#1 Free App in the US Apple App Store on November 21?,Public data: app chart,23,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+79972,#1 Paid App in the US Apple App Store on November 21?,Public data: app chart,20,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+80826,Who will win the Orderly trading competition?,Public leaderboard (trading competition),17,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+81652,2nd Most Streamed Spotify Song 2025,Public data: music chart,27,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+81653,3rd Most Streamed Spotify Song 2025,Public data: music chart,27,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+83173,Infinex FDV above ___ one day after launch?,Public data: FDV after launch,11,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+83652,Monad public sale total commitments above ___ ?,Public data: sale commitments,14,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+83739,"2025 November 1st, 2nd, 3rd hottest on record?",Public data: temperature,4,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+83837,S&P 500 all time high by December 31?,Price level (exclude),1,"price-level market, out of scope"
+83921,Monad public sale total commitments?,Public data: sale commitments,10,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+83947,Mag 7: 52-Week High by December 31?,Price level (exclude),7,"price-level market, out of scope"
+83983,Sotheby's Leonard A. Lauder Auction,Public price (auction),13,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+84622,VOOI FDV above ___ one day after launch?,Public data: FDV after launch,9,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+84634,VOOI public sale total commitments,Public data: sale commitments,6,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+84775,November 2025 Temperature Increase (ºC),Public data: temperature,6,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+84788,Aztec FDV above ___ one day after launch?,Public data: FDV after launch,7,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+84910,Harmonix FDV above ___ one day after launch?,Public data: FDV after launch,6,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+84921,USD.AI FDV above ___ one day after launch?,Public data: FDV after launch,14,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+84940,Ranger FDV above ___ one day after launch?,Public data: FDV after launch,6,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+84946,Zama FDV above ___ one day after launch?,Public data: FDV after launch,9,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+84947,Sentient FDV above ___ one day after launch?,Public data: FDV after launch,7,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+85485,How high will Polymarket's mindshare go?,"Public counter (views, mindshare, fees, traffic)",5,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+85572,"Crypto Twitter mindshare ATH by March 31, 2026?","Public counter (views, mindshare, fees, traffic)",12,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+85778,# of views of next MrBeast video on week 1?,Public data: view and subscriber counts,7,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+86439,#1 Free App in the US Apple App Store on November 28?,Public data: app chart,22,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+86515,Alpha Arena Season 1.5 AI trading competition winner?,Public leaderboard (trading competition),9,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+86516,Alpha Arena Season 1.5 AI trading competition biggest loser? ,Public leaderboard (trading competition),9,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+86620,What will Apple (AAPL) hit before 2026?,Public data: stock price,13,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+86621,What will Microsoft (MSFT) hit before 2026?,Public data: stock price,13,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+86622,What will NVIDIA (NVDA) hit before 2026?,Public data: stock price,13,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+86623,What will Google (GOOGL) hit before 2026?,Public data: stock price,13,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+86624,What will Tesla (TSLA) hit before 2026?,Public data: stock price,13,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+86625,What will Amazon (AMZN) hit before 2026?,Public data: stock price,13,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+86626,What will Netflix (NFLX) hit before 2026?,Public data: stock price,13,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+86643,What will Amazon (AMZN) close at in 2025?,Public data: stock price,12,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+86644,What will Netflix (NFLX) close at in 2025?,Public data: stock price,10,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+87026,Where will it snow this December?,Nobody (natural events),10,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+89344,Genesis Cup Winner,Public leaderboard (trading competition),28,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+89394,Top performing Magnificent 7 company week of November 24?,Price level (exclude),7,"price-level market, out of scope"
+89480,3rd Largest company end of 2025?,Public ranking (market capitalisation),17,decided by public market prices at a fixed time
+89513,# of views of next MrBeast video on day 1?,Public data: view and subscriber counts,8,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+89531,What will Tesla (TSLA) close at in 2025?,Public data: stock price,10,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+89532,What will Google (GOOGL) close at in 2025?,Public data: stock price,12,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+89541,What will NVIDIA (NVDA) close at in 2025?,Public data: stock price,14,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+89542,What will Microsoft (MSFT) close at in 2025?,Public data: stock price,10,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+89543,What will Apple (AAPL) close at in 2025?,Public data: stock price,13,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+90274,Makina public sale total commitments,Public data: sale commitments,8,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+91089,#1 Free App in the US Apple App Store on December 5?,Public data: app chart,22,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+91090,#2 Free App in the US Apple App Store on December 5?,Public data: app chart,22,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+91919,Fogo FDV above ___ one day after launch?,Public data: FDV after launch,6,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+94322,Aztec public sale total commitments?,Public data: sale commitments,11,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+95161,Another 7.0 or above earthquake by...?,Nobody (natural events),2,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+95762,# of views of next MrBeast video on week 1?,Public data: view and subscriber counts,7,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+95954,Which company has the top AI model end of January? (Style Control On),Public ranking (LMArena model leaderboard),23,decided by a continuously public leaderboard; no private lead time
+95957,Which company has the top AI model end of March? (Style Control On),Public ranking (LMArena model leaderboard),23,decided by a continuously public leaderboard; no private lead time
+95995,Which company has the #2 AI model end of December? (Style Control On),Public ranking (LMArena model leaderboard),23,decided by a continuously public leaderboard; no private lead time
+95996,Which company has the #2 AI model end of January? (Style Control On),Public ranking (LMArena model leaderboard),23,decided by a continuously public leaderboard; no private lead time
+95999,Which company has the #2 AI model end of March? (Style Control On),Public ranking (LMArena model leaderboard),23,decided by a continuously public leaderboard; no private lead time
+96004,Which company has the #3 AI model end of December? (Style Control On),Public ranking (LMArena model leaderboard),23,decided by a continuously public leaderboard; no private lead time
+96013,Which company has the #3 AI model end of January? (Style Control On),Public ranking (LMArena model leaderboard),23,decided by a continuously public leaderboard; no private lead time
+96015,Which company has the #3 AI model end of March? (Style Control On),Public ranking (LMArena model leaderboard),23,decided by a continuously public leaderboard; no private lead time
+96016,Which company has the best AI model end of January?,Public ranking (LMArena model leaderboard),25,decided by a continuously public leaderboard; no private lead time
+96022,Which company has the best AI model end of March?,Public ranking (LMArena model leaderboard),25,decided by a continuously public leaderboard; no private lead time
+96024,Which company has the second best AI model end of January?,Public ranking (LMArena model leaderboard),25,decided by a continuously public leaderboard; no private lead time
+96025,Which company has the second best AI model end of March?,Public ranking (LMArena model leaderboard),25,decided by a continuously public leaderboard; no private lead time
+96039,Which company has the third best AI model end of December?,Public ranking (LMArena model leaderboard),25,decided by a continuously public leaderboard; no private lead time
+96040,Which company has the third best AI model end of January?,Public ranking (LMArena model leaderboard),25,decided by a continuously public leaderboard; no private lead time
+96041,Which company has the third best AI model end of March?,Public ranking (LMArena model leaderboard),25,decided by a continuously public leaderboard; no private lead time
+96113,BasedPals Arena Winner,Public leaderboard (trading competition),106,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+96603,How many Tornadoes in the US in 2025?,Nobody (natural events),6,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+96604,Precipitation in NYC in December?,Nobody (natural events),6,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+96761,HumidiFi FDV above ___ one day after launch?,Public data: FDV after launch,9,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+98166,#1 Free App in the US Apple App Store on December 12?,Public data: app chart,22,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+98335,Will Spotify's top song on Christmas be 'All I Want For Christmas Is You'?,Public data: music chart,1,public data: the outcome was observable while the market ran (the plan of 2026-10-29)
+98945,Almanak FDV above ___ one day after launch?,Public data: FDV after launch,7,public data: the outcome was observable while the market ran (the plan of 2026-10-29)

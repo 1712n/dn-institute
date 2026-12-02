@@ -1,0 +1,9 @@
+mode,top_k,books_in_clocked_events,books_with_1000_pre_clock,mostly_after_clock,mostly_before_clock
+end,20,15,7,1,6
+end,100,69,30,3,27
+end,500,348,109,20,89
+end,1000,644,203,38,165
+peak,20,16,9,1,8
+peak,100,69,29,3,26
+peak,500,327,107,18,89
+peak,1000,643,230,32,198

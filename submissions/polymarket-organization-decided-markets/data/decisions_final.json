@@ -1,0 +1,11 @@
+{
+ "population": "population_940.csv",
+ "books_dir": "data/books",
+ "p2p_team_decided": false,
+ "primary": {
+  "upside_gate": true,
+  "pre_cost_def": "net",
+  "peak_won": "actual",
+  "rebate_cover": "full_window"
+ }
+}

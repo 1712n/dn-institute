@@ -1,0 +1,244 @@
+{
+ "started_utc": "2026-11-30T20:19:09+00:00",
+ "finished_utc": "2026-11-30T21:13:43+00:00",
+ "rehearsal": false,
+ "decisions": {
+  "population": "population_940.csv",
+  "books_dir": "<outside the study folder>/books_v4",
+  "p2p_team_decided": false,
+  "primary": {
+   "upside_gate": true,
+   "pre_cost_def": "net",
+   "peak_won": "actual",
+   "rebate_cover": "full_window"
+  }
+ },
+ "books_dir": "<outside the study folder>/books_v4",
+ "books": {
+  "books.parquet": "0e807e6366135841baa2b6e530d23750ca851b181892ffc1044a238ff5e2318b",
+  "books_peak.parquet": "c96d6bfbfaf1ee1ec393e8f148cccb9c9b64c49302b255b86e3113d30cddccb6",
+  "books_clip.parquet": "b5f694046bcd6bcd6bafd91904983a0d4cabebe99f91b67dd837e7e060ef994d"
+ },
+ "label_set": "final",
+ "timings_s": {
+  "labels": 2.4,
+  "market_clock": 176.1,
+  "anticipation": 185.1,
+  "phase1_end": 133.0,
+  "phase1_peak": 210.3,
+  "phase1_clip": 123.5,
+  "tiers": 41.5,
+  "enrich_traders": 2.3,
+  "heuristics": 5.8,
+  "replay": 2267.6,
+  "evaluation": 19.2,
+  "inca_filter": 1.4,
+  "track_record": 101.1,
+  "report_numbers": 1.9
+ },
+ "outputs": {
+  "anticipation.csv": {
+   "bytes": 3805419,
+   "sha256": "f31813a17b9d6df5a45f124b16eb583582c2af2142896a5edfae9dd5a458b30a"
+  },
+  "calibration.csv": {
+   "bytes": 446,
+   "sha256": "2556692761063ff2d200e5171ae36f37a1deebb84fc2c94d1f5d4b0e8bb33e48"
+  },
+  "calibration_clip.csv": {
+   "bytes": 445,
+   "sha256": "2d20254144a65e4c520b7daf1459f4da6bf33522a0d7d8c1e542092925de8a4d"
+  },
+  "calibration_peak.csv": {
+   "bytes": 450,
+   "sha256": "02bf0ce509a001bde73cd47399bf622eec118ba828c685215caf7a974146ae45"
+  },
+  "decider_repeat.csv": {
+   "bytes": 27294,
+   "sha256": "3b90630a696f3248ea5435073b562783a2f14dc1be54d01397baa1c7497194f4"
+  },
+  "evaluation.csv": {
+   "bytes": 4643,
+   "sha256": "5c952173fc6daec78db221582e05682ae4f35fed7db7bc198a1092e89d1831ea"
+  },
+  "evaluation_placebo.csv": {
+   "bytes": 401,
+   "sha256": "d3159155586c30abad33604907bfc823024221e234ceff00124bb2cc885d8dbb"
+  },
+  "evaluation_reaction.csv": {
+   "bytes": 266,
+   "sha256": "d1d18f95c0e0074058f7ba830fe5aad14ee8cc6b6a49d166340d43392ee2b3e9"
+  },
+  "heuristics.csv": {
+   "bytes": 9001,
+   "sha256": "6a4c534f92f7c48aa816f9d3f91fd5170eeb1d0460122deb584dcab84886c23d"
+  },
+  "inca_filter.csv": {
+   "bytes": 96225,
+   "sha256": "09ac3a2987773e348bf875e37427ea8e5e5e3f3b29255a9bc4bc470d2fff748c"
+  },
+  "market_clock.csv": {
+   "bytes": 557086,
+   "sha256": "d8045d8f91e2d78e4c1c599fe81b5626c42f8c17ecaa8cb2f9e132b256a741b5"
+  },
+  "market_makers.csv": {
+   "bytes": 32807755,
+   "sha256": "116c849a1ccfc162ac5f188791c674fa15d198471b8eb0b2499cf5b60a51f39e"
+  },
+  "market_makers_clip.csv": {
+   "bytes": 28901679,
+   "sha256": "adf342e1862afdd0cf5b477c39c650bffc2a5e04604682e641c08d90ce1634f2"
+  },
+  "market_makers_peak.csv": {
+   "bytes": 45569305,
+   "sha256": "61f0dfa497ede3462821ecadbe2bd01b24e74f4a998b2508284f17754651f5c1"
+  },
+  "out_of_scope_events.csv": {
+   "bytes": 1620,
+   "sha256": "85201d448fc775b460cfa9dabff31843022bd95e68841d79d87b29c2d6ae7886"
+  },
+  "placebo_events.csv": {
+   "bytes": 67851,
+   "sha256": "7dcd1d83195369fc07fa03b9b9a0bb38ea604692e6aadf692a23bca3941b1191"
+  },
+  "population.csv": {
+   "bytes": 6643034,
+   "sha256": "d3690a35fdadd25f283fac2710bf3fd4671027d642f27f6374856052e894db35"
+  },
+  "public_clock.csv": {
+   "bytes": 4431,
+   "sha256": "0d1b6ab3fb5f5c0e8eb52d322198f58fa85d98b4dd83935e7687cca0614cb05d"
+  },
+  "ranked.csv": {
+   "bytes": 2810592,
+   "sha256": "631b08f33b03f7129e610e52ba88cbaf047f9b079fbdac40feb6d8967027b7cb"
+  },
+  "ranked_clip.csv": {
+   "bytes": 2694719,
+   "sha256": "7aecd80ce99086a2f742ce7aff44fa5ceba91be80d7369e61fcc015caa3e6db0"
+  },
+  "ranked_peak.csv": {
+   "bytes": 4336907,
+   "sha256": "22022e0874bd5e72608d8d9536dae53dcc0151bdb62e743cfbe8671446f5e688"
+  },
+  "replay.csv": {
+   "bytes": 2949,
+   "sha256": "a7db1dcbfa0ed8c197c2a3c90e993e5c5f4b4b0a7a6b8f78ea84ed9845d109b8"
+  },
+  "report_numbers.json": {
+   "bytes": 17103,
+   "sha256": "9a5419440ec74152bfb2991c1b631c274ee4b812de92de5cf12e8022e826da51"
+  },
+  "report_numbers_clip.json": {
+   "bytes": 1725,
+   "sha256": "fd4b071820e4b44bea6990d051e9ebf3f574874cbc47ed2f973ac896c50f6b0e"
+  },
+  "report_numbers_keys.csv": {
+   "bytes": 13293,
+   "sha256": "577ea168862f69c1e2ab835c720722ab7e9771b5ff08369a1264987e466bedcb"
+  },
+  "report_numbers_peak.json": {
+   "bytes": 1731,
+   "sha256": "cd6231d4134ce4bdd212b76f7d7ef8bb99dcd28e9efac265bd94634ec7da37cb"
+  },
+  "sensitivity.csv": {
+   "bytes": 645,
+   "sha256": "510d5beae192bf0d8059eb86d910e059d909ef31ed91661f434cae046d6faf2a"
+  },
+  "sensitivity_clip.csv": {
+   "bytes": 635,
+   "sha256": "5a524c7f38cbb687a13941d8eefb5672318e0908bf134765be23ca899a2d9f6e"
+  },
+  "sensitivity_peak.csv": {
+   "bytes": 646,
+   "sha256": "1106c7218d4e8fbd5974f83a68bd8dbbf4a39ac39701b6e9e670e269f7b3c938"
+  },
+  "tier_books.csv": {
+   "bytes": 5023329,
+   "sha256": "577459e971ef436a9e1615705dfce2a94cd4fd7c3570ed8aee0d8c9734e84315"
+  },
+  "tiers_sensitivity.csv": {
+   "bytes": 1875,
+   "sha256": "898f15c6aaee7a9a8b2ea919f322bd16b98d3b20fb10286c56ee7bffea87c270"
+  },
+  "top_by_event.csv": {
+   "bytes": 356486,
+   "sha256": "7da78f043219c1e9a5dd412c23b96b1c7c83aabe194fc60bfc5ca7e138c86a91"
+  },
+  "top_by_event_clip.csv": {
+   "bytes": 340633,
+   "sha256": "50040ce571f03a246e10a4b6cf002d14cfa3dff7732070ec252161d0bf471e5d"
+  },
+  "top_by_event_peak.csv": {
+   "bytes": 393310,
+   "sha256": "c516bfc4cb3db0abf4123261ec3fc50ac9fda8cfcacc7cb784df65c7b361fb68"
+  },
+  "track_record.csv": {
+   "bytes": 87966,
+   "sha256": "337000e5b74d4ef0e03e417cd2b2d1ab8e8fc38c7021fb619a68f312ff6988f1"
+  },
+  "traders_ranked.csv": {
+   "bytes": 4159238,
+   "sha256": "5546db2c39433da229b323bb46fc3a04c8e8d17458213b5b2e57fee2c900bd7f"
+  },
+  "window_excluded_events.csv": {
+   "bytes": 13032,
+   "sha256": "57a44f99103c0faff27a5339e8b2b3e894135abd789c65079f523ffd260dcc96"
+  }
+ },
+ "code": {
+  "anticipation.py": "60202aed9d12b6e07e2cc20c43ea3d038cd3c63b3fd2077cc531c3646758ba21",
+  "books.py": "f7f3c48abb7fc485f20072accbc39a8e2a3def9504b1049c01277adf34e1fe3c",
+  "build_books.py": "4bb8e2237116371682f1e0fbc435c8136841535b0d17033e00d2119e041ad3f5",
+  "check.py": "f39f4cf482bb48fc9367c4157c49a81d95dd4b13fc56852c37f9b6f04972cff9",
+  "collect_event.py": "a7b82ee2900b062b2a5cc3d260cade408e6a0de258e0c025a79a0c32c308b026",
+  "collect_rebates.py": "86f82dbebdf4d6a40b14e6b9b61841b23cccb51e3fa3c602d26e8a1e2986e8f7",
+  "collect_trades.py": "59b14fdd8c11975b8e61975da444ae73831f4b2907f6114cd5d7593d0303d8a4",
+  "collect_wallet.py": "24031422e54abb1c09027f5d48ab15f70102a6553b7e3270436f2a5c060e4248",
+  "collect_wallets_batch.py": "4e3ecfcd07730491a4ee0bc9ad38c62d5459afd74a0f6ec0a5bb28ea7a5a1e50",
+  "config.py": "b6148150c4c989365413943ac438ad52d145cb82de8ad315aa648ed0456df538",
+  "controls.py": "f79a956080613753db83efa42f400f606fefc4aaac7ae68fe73e3f62c9e3aa37",
+  "enrich_traders.py": "3931dde5d16be0adbbb3a4f0fdf6f426e7785a906e674e25f096f9d57e0fb586",
+  "evaluation.py": "3097347ce06d2f373b287c672a78b937f6e40885bf3c152a664947f89c1bb85c",
+  "extend_population.py": "8839637ef6b8bf094ff4265f9856acd2655c71103c8934e7b936c8d761c7d048",
+  "final_rebuild.py": "000428860433ce3a6e344244f81d3d61f20aac575758124398fe7a8de05fb4b7",
+  "heuristics.py": "ff32364a63699e03c59b5a358d1f9c78b82127cc82cd603aa5c47581c84e14fc",
+  "inca_filter.py": "97f57960cf42e9c85faeafca5c8f22eaf0062494c3a25356b3367954367dbc91",
+  "make_figures.py": "93dabb63ed67cdb46b264a84ee9a6ba835729287fa5a34588f7028fb3072f85d",
+  "market_clock.py": "e80541b583f1e601d954e8c881dfd7a22c9eedea686cdac815a52433537b7212",
+  "overnight.py": "d76d8a215a39943f5dcd5a343bddc010eee720ec92a14eecffd4bf7b800ce4aa",
+  "package.py": "fcbd6fd3cee7cae38a2e961324f9bd144b6d3162f741c9db7dfdd9c153a94523",
+  "population.py": "c5e91097660dbb02fbc6eb2219b6788c4446f0efa0a93fffbbec61fa2ad6d5c5",
+  "prepush_lint.py": "f848732fafee78efd288515caa1010516d64f017716b53ef144f25f8fbb045f7",
+  "profile_leads.py": "b6caeb967e5bf9b949dd1b4ffea7906e73579fc72ac1bfcaf9124efb3426c2e9",
+  "rank.py": "c37a501826887260ee5fc4a49d6571098f6522ec3b6a7eff0c81d042159cef8c",
+  "rebate_rows.py": "a0a8c5b3a7daef91c0d4878f915dad190471f08e1a42b5e6efbb791a539b9ddd",
+  "rebuild.py": "dafb2f4e0ffc4613d3b2d1e1f379d2d0619ba31298ec03da4cab3fb2e14df9c7",
+  "reconcile_chain.py": "ffcca3f2251531c90da40e3c188250058e0e837ceb984afa3ee33a307e0643a4",
+  "relocate.py": "fe52b8f18d564808105dba7ae742e69d334f3735269917ca19281bf155ec10d5",
+  "replay.py": "684e6fbd12e8fc6e03cdd051b80e61d3f63a5da18805401d9737f561f87244f0",
+  "report_numbers.py": "337b79981e12955f2d33ba8012a9ec8807df91f70a65b94210c41aa02c375ac0",
+  "run_phase1.py": "1965fab662f61a161797e8ef4394b87358bf365456a1cbe47d6181347bae74da",
+  "signals.py": "c83be6e28f58c93e32847a54230df106bed3ef9535bf783166c9913abd045111",
+  "sweep_closed.py": "91dea0980714e109e1d294ec7689c7aedd3c98d26e9ad086acc65d43c5d9e34c",
+  "test_pipeline.py": "d0eea88ff5d5c56261cbe1c547af1fa7978d4fc468eb3b6d9302125038e53614",
+  "tiers.py": "197fd97d2314e0eb9dd25f3f6591c40d60ba4c863a3deb83cc5ecf6466b306f5",
+  "trace.py": "b175ae17d263ac4893c94119d123d0d1c9c0f0b8c5a7ab101fbb6a4bc431ee7c",
+  "track_record.py": "0038f5a698e05958a476848405fb3aadccce670c4257feb3b1275494ff5b77d7"
+ },
+ "code_changed_during_run": [],
+ "inputs": {
+  "data/population_940.csv": "d29ea6ee2392bdd5e5882e4abd9e2e777b2c48003c4a2f8202080f89111da640",
+  "data/public_clock.csv": "0d1b6ab3fb5f5c0e8eb52d322198f58fa85d98b4dd83935e7687cca0614cb05d",
+  "data/calibration_population.csv": "2a432b84ebf68aaec38c1c5fd754badc6d5f4898702cc42540f7f0991c758aae",
+  "data/rebate_check.csv": "32134c5e7f77324318fd547fa0dce589ec3ab6c2596c3fdf68d41944091c64c9",
+  "data/maker_rebates.parquet": "6fa6b7847c4c7e4e5284a485841a5a6e2fc21f367b56c637c4e39eee45244418",
+  "data/activity_wallets.csv": "7b7bcc1beabb335f13dd2abee0007ffb979ce30562ba4bb7f02cb6d6f817e890",
+  "data/leads.csv": "f2d9ac3bbc6dc8f900af24fc662a422f86e6a6eef98e5d1dfb7838a53c6bff75",
+  "data/leads_profile.csv": "02c400785ec1ffa29f5da40c364af1c8a0ebf6986a005a108fc2633d79887668",
+  "data/tapes_manifest.csv": "747c72a26f7a21ba6c67ceadb96aa95fb94e73cba3efa01508024bf189ee7449",
+  "phase2/money_trace_links_2026-10-28.csv": "94ffee20563b6ebad46d2cf30854105f81828b92b05d87d71e8a6a85e281ceb4",
+  "phase2/axiom_links_2026-10-29.csv": "d0264f6df8903703768f76eb3553d418c7e9907391063ae707c00145927bac25",
+  "phase0/data/events_window_v2.jsonl": "f421f0da41b0c4986cacb02e22d48ef235d6ce8c6bd8f4ca1a0faa3aa197fddb"
+ }
+}

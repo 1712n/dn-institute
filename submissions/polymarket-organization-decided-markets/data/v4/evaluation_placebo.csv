@@ -1,0 +1,9 @@
+mode,top_k,placebo_books_observed,expected_at_base_rate,ratio,placebo_share_of_qualifying,qualifying_without_placebo_exclusion
+end,20,10,10.2,0.98,0.511,9969
+end,100,56,51.1,1.1,0.511,9969
+end,500,251,255.5,0.98,0.511,9969
+end,1000,499,511.0,0.98,0.511,9969
+peak,20,10,10.6,0.94,0.5295,16077
+peak,100,53,53.0,1.0,0.5295,16077
+peak,500,263,264.8,0.99,0.5295,16077
+peak,1000,537,529.5,1.01,0.5295,16077

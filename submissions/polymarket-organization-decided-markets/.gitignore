@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+*.log
+pipeline/local_paths.json
+data/books/
+data/v4_rehearsal/
+data/wallets/
+data/rebates/
+data/tapes/0x*.parquet
