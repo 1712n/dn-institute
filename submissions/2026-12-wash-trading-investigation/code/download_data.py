@@ -45,14 +45,16 @@ def download_dataset(dest: Path, force: bool = False) -> Path:
                 break
             out.write(chunk)
 
-    os.replace(tmp, dest)
-    size = dest.stat().st_size
-    digest = sha256_file(dest)
+    # Verify the download before it replaces the target, so a bad download never overwrites a file
+    size = tmp.stat().st_size
+    digest = sha256_file(tmp)
     if size != EXPECTED_BYTES or digest != EXPECTED_SHA256:
+        tmp.unlink()
         raise RuntimeError(
             f"Dataset integrity check failed: got size={size} sha256={digest}, "
             f"expected size={EXPECTED_BYTES} sha256={EXPECTED_SHA256}"
         )
+    os.replace(tmp, dest)
     print(f"Download verified: {size:,} bytes, sha256={digest}")
     return dest
 

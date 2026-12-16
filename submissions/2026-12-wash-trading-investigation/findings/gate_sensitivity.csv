@@ -1,0 +1,14 @@
+gate_varied,min_trade_lift,min_reciprocity,min_trades,max_q,edges_passing,tier1_edges_kept,other_pairs_admitted,other_pairs,component_sizes
+base,25.0,0.35,20,1e-10,46,46,0,,10;2
+min_trade_lift,10.0,0.35,20,1e-10,47,46,1,6233-10021,10;2;2
+min_trade_lift,15.0,0.35,20,1e-10,46,46,0,,10;2
+min_trade_lift,40.0,0.35,20,1e-10,46,46,0,,10;2
+min_reciprocity,25.0,0.0,20,1e-10,50,46,4,1177-1295;1295-4761;1295-6948;3375-7458,10;4;2;2
+min_reciprocity,25.0,0.1,20,1e-10,46,46,0,,10;2
+min_reciprocity,25.0,0.2,20,1e-10,46,46,0,,10;2
+min_reciprocity,25.0,0.5,20,1e-10,41,41,0,,10;2
+min_trades,25.0,0.35,5,1e-10,47,46,1,1878-3405,10;2;2
+min_trades,25.0,0.35,10,1e-10,47,46,1,1878-3405,10;2;2
+min_trades,25.0,0.35,30,1e-10,34,34,0,,10;2
+max_q,25.0,0.35,20,1e-05,46,46,0,,10;2
+max_q,25.0,0.35,20,1e-20,46,46,0,,10;2
