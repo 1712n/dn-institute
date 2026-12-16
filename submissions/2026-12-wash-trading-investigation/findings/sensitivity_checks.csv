@@ -1,0 +1,3 @@
+check_name,total_trades,k10_internal_trades,k10_internal_vol_usd,k10_agg_trade_lift,k10_edges_found,k10_combined_net_base,pair_58_8240_trades,pair_58_8240_vol_usd,pair_58_8240_trade_lift
+RAW_DATASET_ALL_ROWS,634866,1623,2539978.39,58.52,45,0.0,474,78900.3,378.62
+DEDUP_EXACT_ROWS_REMOVED,628170,1623,2539978.39,58.54,45,738.4,474,78900.3,376.14

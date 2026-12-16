@@ -1,0 +1,6 @@
+duckdb>=1.0.0
+pandas>=2.0.0
+numpy>=1.26.0
+scipy>=1.11.0
+networkx>=3.2
+matplotlib>=3.8.0
