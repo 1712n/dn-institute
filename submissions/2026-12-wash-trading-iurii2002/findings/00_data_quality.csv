@@ -1,0 +1,16 @@
+,value
+rows_in,634866
+n_accounts,10631
+rows_dropped_invalid,0
+exact_duplicate_rows,6696
+rows_used,634866
+t_start,2026-09-21 00:00:02.652000
+t_end,2026-09-27 23:59:10.774000
+n_orders,311376
+base_volume,45302999.9
+quote_volume,429234828.53669
+self_trades,0
+max_gap_minutes,162.51923333333335
+gaps_over_30min,2026-09-22 14:14:57.950000 -> 2026-09-22 16:57:29.104000 (163 min); 2026-09-23 14:23:07.731000 -> 2026-09-23 15:28:58.041000 (66 min); 2026-09-21 16:04:36.865000 -> 2026-09-21 16:43:28.922000 (39 min)
+universe_accounts,2194
+universe_trade_coverage_both_sides,0.9800814890406409
