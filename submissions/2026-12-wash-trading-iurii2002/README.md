@@ -17,7 +17,7 @@ This code carries out `plan.md` on the trade tape in `data/`. It also runs uncha
 **Get the data first.** The trade tape is not committed to this repository. Download it from the [Google Drive link in issue #1236](https://drive.google.com/file/d/1TvQLS_0W6YV-oW1-b-FYUP-H0pt9Pjlh/view?usp=drive_link) and save it, uncompressed, as `data/xms-challenge-data.csv` inside this folder (`data/` is git-ignored). The file used for the committed results has 634,866 rows plus a header (`time_exchange,price,base_amount,taker_side,user_taker_id,user_maker_id`) and SHA-256 `4de240c561fbc8c87d929693bb0c2d849a7a4dc10607b1103d2ba1c05d2f4414`. Check it with `sha256sum data/xms-challenge-data.csv`.
 
 ```bash
-# Python >= 3.12
+# Python >= 3.12, but not 3.14.1 (networkx 3.7 excludes it)
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
@@ -115,7 +115,7 @@ load + validate ─► Stage 1 screen ─► Stage 2 core tests ─► Stage 3 F
 3. **Circulation cycles** allow ±10% size tolerance (`cycle_size_tol`). Exact-size cycles found none in the ring, where legs differ slightly.
 4. **Round-trip P&L** is the median |realised P&L| per member over that member's case volume (bps). The plan asks for "~zero P&L". The price change of a single lot over minutes mostly reflects market volatility, so it is not used for this test.
 5. **Group flat against the market** is a core test for groups, as the plan requires (net of the whole group against outsiders ≤ 10%). A group with no outside trades passes it.
-6. **Account ids** are read as text and factorised internally, so string ids work too and `001` stays distinct from `1`. Rows with a missing account id, side, time, or a missing, non-positive or infinite price or size are dropped and counted in `00_data_quality.csv`. Outputs always show the original ids.
+6. **Account ids** are read as text, used exactly as written (no trimming) and factorised internally, so string ids work too, `001` stays distinct from `1` and `desk` from ` desk`. Rows with a missing account id, side, time, or a missing, non-positive or infinite price or size are dropped and counted in `00_data_quality.csv`. Outputs always show the original ids.
 
 ## 4. Output files
 

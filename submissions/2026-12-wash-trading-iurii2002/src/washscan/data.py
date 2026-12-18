@@ -21,13 +21,14 @@ def load_trades(path: str, cfg: Config) -> tuple[pd.DataFrame, dict]:
         "price": pd.to_numeric(raw[cfg.col_price], errors="coerce").astype(float),
         "qty": pd.to_numeric(raw[cfg.col_qty], errors="coerce").astype(float),
         "side": raw[cfg.col_side].astype(str).str.upper().str.strip(),
-        "taker_id": raw[cfg.col_taker].str.strip(),
-        "maker_id": raw[cfg.col_maker].str.strip(),
+        "taker_id": raw[cfg.col_taker],               # ids are used exactly as written: no trimming,
+        "maker_id": raw[cfg.col_maker],               # so "desk" and " desk" stay distinct accounts
     })
     qc = {"rows_in": len(raw), "n_accounts": 0}   # n_accounts filled in once ids are coded
 
     # invalid rows are dropped before account ids are coded, so a blank id never becomes an account
-    no_id = df["taker_id"].isna() | df["maker_id"].isna() | df["taker_id"].eq("") | df["maker_id"].eq("")
+    blank = lambda s: s.isna() | s.str.strip().eq("")            # empty or whitespace-only id
+    no_id = blank(df["taker_id"]) | blank(df["maker_id"])
     bad_num = ~(np.isfinite(df["price"]) & np.isfinite(df["qty"]) & (df["price"] > 0) & (df["qty"] > 0))
     bad = ~df["side"].isin(["BUY", "SELL"]) | bad_num | df["time"].isna() | no_id
     qc["rows_dropped_invalid"] = int(bad.sum())
@@ -39,12 +40,14 @@ def load_trades(path: str, cfg: Config) -> tuple[pd.DataFrame, dict]:
     df["taker"] = codes[: len(df)]
     df["maker"] = codes[len(df):]
     df = df.drop(columns=["taker_id", "maker_id"])
-    # keep original ids for output: integers only when every id is a canonical integer ("42", not "042")
+    # keep original ids for output: integers only when every id is a canonical int64 ("42", not "042",
+    # "-0" or a number too large for int64); otherwise every id stays the original string
     uniq = pd.Index(uniq).astype(str)
-    if uniq.str.fullmatch(r"-?(0|[1-9][0-9]*)").all():
-        orig = uniq.astype(np.int64)
-    else:
-        orig = uniq
+    orig = uniq
+    if uniq.str.fullmatch(r"0|-?[1-9][0-9]*").all():
+        lo, hi = np.iinfo(np.int64).min, np.iinfo(np.int64).max
+        if all(lo <= int(x) <= hi for x in uniq):
+            orig = uniq.astype(np.int64)
     qc["n_accounts"] = len(uniq)
 
     dup = df.duplicated(["time", "price", "qty", "side", "taker", "maker"])

@@ -22,13 +22,20 @@ def main():
     ap.add_argument("--permutations", type=int, default=None, help="override n_permutations (>= 100)")
     ap.add_argument("--seed", type=int, default=None)
     a = ap.parse_args()
-    cfg = Config.load(a.config)
+    try:
+        cfg = Config.load(a.config)
+    except KeyError as e:
+        ap.error(f"{a.config}: {e}")
     if a.permutations is not None:
         if a.permutations < 100:
             ap.error("--permutations must be at least 100")
         cfg.n_permutations = a.permutations
     if a.seed is not None:
         cfg.seed = a.seed
+    try:
+        cfg.check()                       # after every override, so JSON values are checked too
+    except ValueError as e:
+        ap.error(str(e))
     run(a.data, a.out, cfg)
 
 

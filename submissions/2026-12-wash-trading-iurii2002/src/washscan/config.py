@@ -88,6 +88,16 @@ class Config:
                     setattr(cfg, k, tuple(v) if isinstance(v, list) else v)
         return cfg
 
+    def check(self) -> None:
+        """Reject settings that make the tests meaningless, whatever their source (defaults, JSON or CLI)."""
+        n = self.n_permutations
+        if isinstance(n, bool) or not isinstance(n, int) or n < 100:
+            raise ValueError(f"n_permutations must be an integer of at least 100, got {n!r}")
+        # the smallest permutation p-value is 1/(n+1); a case can only pass if it falls below perm_alpha
+        if 1 / (n + 1) >= self.perm_alpha:
+            raise ValueError(f"n_permutations={n} cannot reach p < perm_alpha={self.perm_alpha}; "
+                             f"use at least {int(1 / self.perm_alpha)}")
+
     def dump(self, path: str) -> None:
         with open(path, "w") as fh:
             json.dump(asdict(self), fh, indent=2)

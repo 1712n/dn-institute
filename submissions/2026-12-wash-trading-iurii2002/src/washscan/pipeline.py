@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import time
 
 import numpy as np
@@ -26,6 +27,7 @@ def log(msg: str) -> None:
 
 
 def run(data_path: str, out_dir: str, cfg: Config) -> dict:
+    cfg.check()
     fdir = os.path.join(out_dir, "findings")
     rdir = os.path.join(out_dir, "report")
     gdir = os.path.join(rdir, "figures")
@@ -100,6 +102,12 @@ def run(data_path: str, out_dir: str, cfg: Config) -> dict:
         else:
             case_list.append((f"CR{j + 1:02d}", "group", mem))
 
+    if not case_list:
+        # no candidate and no control can be formed: the tape is too thin for the method to say anything
+        raise SystemExit(f"no case to test: the tape gives no candidate pair or group and no control group "
+                         f"(too few accounts with >= {cfg.min_account_trades} trades). "
+                         f"Lower min_account_trades in a --config file.")
+
     # permutation null over every pair key any case needs
     keys = np.unique(np.concatenate([within_keys(m, n_acc) for _, _, m in case_list]))
     log(f"permutation null: {cfg.n_permutations} shuffles over {len(keys)} pair keys")
@@ -159,6 +167,10 @@ def run(data_path: str, out_dir: str, cfg: Config) -> dict:
     # trade-level review files for every flagged case
     rdir_cases = os.path.join(fdir, "case_reviews")
     os.makedirs(rdir_cases, exist_ok=True)
+    # remove case files of an earlier run, so the folder always matches the current verdicts
+    for f in os.listdir(rdir_cases):
+        if re.fullmatch(r"[PG]\d{3}_trades\.csv", f):
+            os.remove(os.path.join(rdir_cases, f))
     summaries = []
     for r in real[real.verdict != "cleared"].itertuples():
         t = review_table(df, r.members, oid)
