@@ -101,7 +101,7 @@ Each case from Stage 2 is checked against legitimate explanations:
 The same checks are run on control groups: the largest market makers, and random groups of accounts of similar size. The test must not flag them.
 
 ## 8. Stage 4: verdict and deliverables
-- **Verdict per case**: *wash trading* (Stage 2 tests pass and no legitimate explanation fits), *not wash* (explained), or *monitor* (suspicious but weak). Every case lists its evidence.
+- **Verdict per case**: *wash trading* (Stage 2 tests pass and no legitimate explanation fits), *not wash* (explained), or *monitor* (suspicious but weak). Every case lists its evidence. In the output files these are labelled *flagged*, *cleared* and *monitor*: a verdict is a flag for review, since trade data cannot establish who owns an account.
 - **Deliverables**:
   - `findings/` CSVs: the counterparty map, partner table, suspects, A1–A3 results, wash accounts and wash trades (trade ids), all with token and USD volume;
   - `REPORT.md`: method, findings, evidence, charts, alternative explanations, limitations;

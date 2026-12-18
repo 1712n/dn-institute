@@ -209,26 +209,43 @@ def group_vs_market(tp: Tape, it: np.ndarray, im: np.ndarray, mem: np.ndarray) -
 
 def cycles3(tp: Tape, mask: np.ndarray, window: float, size_tol: float = 0.10) -> int:
     """Count A->B->C->A transfers (seller -> buyer) of similar size (within ±size_tol) within
-    `window` seconds. Each starting trade is counted at most once."""
+    `window` seconds. Each starting trade is counted at most once.
+
+    Second legs are looked up by seller and closing legs by (seller, buyer), so only trades that
+    could continue the cycle are visited, instead of rescanning the whole window per first leg."""
     idx = np.flatnonzero(mask)
     if len(idx) < 3:
         return 0
     o = np.argsort(tp.t[idx], kind="stable")
     t, s, b, q = tp.t[idx][o], tp.seller[idx][o], tp.buyer[idx][o], tp.qty[idx][o]
     end = np.searchsorted(t, t + window, side="right")
-    close = lambda x, y: abs(x / y - 1) <= size_tol
-    n = 0
+    by_seller: dict = {}
+    by_leg: dict = {}
+    for n in range(len(t)):
+        by_seller.setdefault(s[n], []).append(n)
+        by_leg.setdefault((s[n], b[n]), []).append(n)
+    by_seller = {k: np.asarray(v) for k, v in by_seller.items()}
+    by_leg = {k: np.asarray(v) for k, v in by_leg.items()}
+
+    n_hit = 0
     for k in range(len(t)):
-        a, bb, qk = s[k], b[k], q[k]
+        a, bb, qk, e = s[k], b[k], q[k], end[k]
+        second = by_seller.get(bb)
+        if second is None:
+            continue
+        lo, hi = np.searchsorted(second, k, side="right"), np.searchsorted(second, e, side="left")
         hit = False
-        for l in range(k + 1, end[k]):
-            if s[l] == bb and b[l] != a and b[l] != bb and close(q[l], qk):
-                c = b[l]
-                for m in range(l + 1, end[k]):
-                    if s[m] == c and b[m] == a and close(q[m], qk):
-                        hit = True
-                        break
-            if hit:
+        for l in second[lo:hi]:
+            c = b[l]
+            if c == a or c == bb or abs(q[l] / qk - 1) > size_tol:
+                continue
+            closing = by_leg.get((c, a))
+            if closing is None:
+                continue
+            m0, m1 = np.searchsorted(closing, l, side="right"), np.searchsorted(closing, e, side="left")
+            qm = q[closing[m0:m1]]
+            if np.any(np.abs(qm / qk - 1) <= size_tol):
+                hit = True
                 break
-        n += hit
-    return n
+        n_hit += hit
+    return n_hit

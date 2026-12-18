@@ -51,9 +51,6 @@ def supporting(case: dict, cfg: Config) -> dict:
                                         <= cfg.price_max_ratio * case.get("market_baseline_dev_bps", 0) + 1e-9)
     s["ind_mirror_sizes"] = bool(case.get("mirror_share", 0) >= 0.5)
     s["ind_cycles"] = bool(case.get("cycles3", 0) >= cfg.min_cycles)
-    # group as a whole flat against the rest of the market (combined position unchanged)
-    s["ind_group_flat_vs_market"] = bool(case["kind"] == "group"
-                                         and case.get("outside_net_ratio", 1) <= cfg.max_net)
     s["n_supporting"] = int(sum(v for k, v in s.items() if k.startswith("ind_")))
     return s
 
@@ -69,28 +66,33 @@ def core_tests(case: dict, cfg: Config) -> dict:
     else:
         c["t_against_chance"] = bool(case.get("lift_perm", 0) >= cfg.strong_lift)
         c["t_dependence"] = bool(case["inside_share_median"] >= cfg.group_min_inside_share)
+        # plan A3: the group as a whole is also flat against the rest of the market.
+        # A group with no outside trades has nothing to be net against, so it passes.
+        r = case.get("outside_net_ratio", np.nan)
+        c["t_flat_vs_market"] = bool(r <= cfg.max_net) if pd.notna(r) else case.get("outside_qty", 0) == 0
     c["core_pass"] = all(c.values())
     return c
 
 
 def verdict(case: dict, cfg: Config) -> tuple[str, str]:
-    """§8: wash trading / not wash / monitor, with the reason."""
+    """§8: flagged (for review as likely wash trading) / monitor / cleared, with the reason."""
     legit = [k[3:] for k in ("fp_one_off_transfer", "fp_hub_dependence", "fp_all_market_makers")
              if case.get(k)]
     if case["core_pass"] and not legit and case["n_supporting"] >= 1:
-        return "wash trading", "all core tests pass; supporting: " + ", ".join(
+        return "flagged", "all core tests pass; supporting: " + ", ".join(
             k[4:] for k in case if k.startswith("ind_") and case[k])
     if case["core_pass"] and legit:
         return "monitor", "core tests pass but legitimate explanation fits: " + ", ".join(legit)
     if case["core_pass"]:
         return "monitor", "core tests pass but no supporting indicator"
-    failed = [k[2:] for k in ("t_significant", "t_against_chance", "t_dependence", "t_flat") if not case[k]]
+    failed = [k[2:] for k in ("t_significant", "t_against_chance", "t_dependence", "t_flat", "t_flat_vs_market")
+              if not case.get(k, True)]
     if legit:
-        return "not wash", "explained: " + ", ".join(legit) + "; failed: " + ", ".join(failed)
+        return "cleared", "explained: " + ", ".join(legit) + "; failed: " + ", ".join(failed)
     # significant and dependent but not flat -> could be partial wash or directional flow
     if case["t_significant"] and case["t_against_chance"] and case.get("net_max", 1) <= 3 * cfg.max_net:
         return "monitor", "failed: " + ", ".join(failed)
-    return "not wash", "failed: " + ", ".join(failed)
+    return "cleared", "failed: " + ", ".join(failed)
 
 
 # --------------------------------------------------------------------------- controls
@@ -103,11 +105,18 @@ def control_groups(acc: pd.DataFrame, universe: pd.Index, ref_sizes: list[int], 
     out += [("control_mm", [int(m)]) for m in mms]          # partners filled in by caller
     u = acc.loc[universe]
     u = u[u.trades >= cfg.min_account_trades]
-    dec = pd.qcut(u.qty.rank(method="first"), 10, labels=False)
+    if len(u) == 0:
+        return out
+    dec = pd.qcut(u.qty.rank(method="first"), min(10, len(u)), labels=False)
     for i in range(cfg.n_control_groups):
         k = ref_sizes[i % len(ref_sizes)] if ref_sizes else 3
+        if k > len(u):
+            continue                                  # no size-matched control can be formed on this tape
         v = ref_vols[i % len(ref_vols)] if ref_vols else float(u.qty.median())
         d = int(dec.iloc[np.argmin(np.abs(u.qty.to_numpy() - v))])
         pool = dec.index[dec == d].to_numpy()
-        out.append(("control_random", sorted(int(x) for x in rng.choice(pool, size=min(k, len(pool)), replace=False))))
+        if len(pool) < k:
+            # decile too small for the group size: use the k accounts closest in volume instead
+            pool = u.index[np.argsort(np.abs(u.qty.to_numpy() - v), kind="stable")[:k]].to_numpy()
+        out.append(("control_random", sorted(int(x) for x in rng.choice(pool, size=k, replace=False))))
     return out

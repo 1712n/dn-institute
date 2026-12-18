@@ -8,7 +8,8 @@ from .config import Config
 
 
 def load_trades(path: str, cfg: Config) -> tuple[pd.DataFrame, dict]:
-    raw = pd.read_csv(path)
+    # account ids are read as text, so "001" and "1" stay distinct accounts
+    raw = pd.read_csv(path, dtype={cfg.col_taker: str, cfg.col_maker: str})
     need = [cfg.col_time, cfg.col_price, cfg.col_qty, cfg.col_side, cfg.col_taker, cfg.col_maker]
     missing = [c for c in need if c not in raw.columns]
     if missing:
@@ -17,27 +18,35 @@ def load_trades(path: str, cfg: Config) -> tuple[pd.DataFrame, dict]:
     df = pd.DataFrame({
         "trade_id": np.arange(len(raw)),               # row number in the source file
         "time": pd.to_datetime(raw[cfg.col_time]),
-        "price": raw[cfg.col_price].astype(float),
-        "qty": raw[cfg.col_qty].astype(float),
+        "price": pd.to_numeric(raw[cfg.col_price], errors="coerce").astype(float),
+        "qty": pd.to_numeric(raw[cfg.col_qty], errors="coerce").astype(float),
         "side": raw[cfg.col_side].astype(str).str.upper().str.strip(),
+        "taker_id": raw[cfg.col_taker].str.strip(),
+        "maker_id": raw[cfg.col_maker].str.strip(),
     })
-    qc = {"rows_in": len(raw)}
+    qc = {"rows_in": len(raw), "n_accounts": 0}   # n_accounts filled in once ids are coded
+
+    # invalid rows are dropped before account ids are coded, so a blank id never becomes an account
+    no_id = df["taker_id"].isna() | df["maker_id"].isna() | df["taker_id"].eq("") | df["maker_id"].eq("")
+    bad_num = ~(np.isfinite(df["price"]) & np.isfinite(df["qty"]) & (df["price"] > 0) & (df["qty"] > 0))
+    bad = ~df["side"].isin(["BUY", "SELL"]) | bad_num | df["time"].isna() | no_id
+    qc["rows_dropped_invalid"] = int(bad.sum())
+    df = df[~bad].copy()
 
     # account ids -> compact integer codes (works for string ids too)
-    ids = pd.concat([raw[cfg.col_taker], raw[cfg.col_maker]]).astype(str)
+    ids = pd.concat([df["taker_id"], df["maker_id"]])
     codes, uniq = pd.factorize(ids, sort=True)
-    df["taker"] = codes[: len(raw)]
-    df["maker"] = codes[len(raw):]
-    # keep original ids for output (int when possible)
-    try:
+    df["taker"] = codes[: len(df)]
+    df["maker"] = codes[len(df):]
+    df = df.drop(columns=["taker_id", "maker_id"])
+    # keep original ids for output: integers only when every id is a canonical integer ("42", not "042")
+    uniq = pd.Index(uniq).astype(str)
+    if uniq.str.fullmatch(r"-?(0|[1-9][0-9]*)").all():
         orig = uniq.astype(np.int64)
-    except (ValueError, TypeError):
+    else:
         orig = uniq
     qc["n_accounts"] = len(uniq)
 
-    bad = ~df["side"].isin(["BUY", "SELL"]) | (df["qty"] <= 0) | (df["price"] <= 0) | df["time"].isna()
-    qc["rows_dropped_invalid"] = int(bad.sum())
-    df = df[~bad].copy()
     dup = df.duplicated(["time", "price", "qty", "side", "taker", "maker"])
     qc["exact_duplicate_rows"] = int(dup.sum())   # kept: partial fills can repeat legitimately
 

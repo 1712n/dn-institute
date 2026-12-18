@@ -13,12 +13,12 @@ from .config import Config
 from .data import account_table, load_trades
 from .indicators import Tape
 from .review import review_summary, review_table
-from .stage1 import counterparty_map, focus_universe, funnel, over_represented, pair_key
+from .stage1 import counterparty_map, expected_pairs, focus_universe, funnel, over_represented, pair_key
 from .stage2 import (PermutationNull, a2_candidates, a3_groups, describe_case, perm_p, self_trades,
                      strong_lift, within_keys)
 from .stage3 import control_groups, core_tests, legit_checks, mm_profile, supporting, verdict
 
-VERDICT_RANK = {"wash trading": 0, "monitor": 1, "not wash": 2}
+VERDICT_RANK = {"flagged": 0, "monitor": 1, "cleared": 2}
 
 
 def log(msg: str) -> None:
@@ -47,7 +47,8 @@ def run(data_path: str, out_dir: str, cfg: Config) -> dict:
     universe = focus_universe(acc, cfg.universe_cut)
     log(f"focus universe {cfg.universe_cut:.0%}: {len(universe)} accounts")
     log("counterparty map + expected volume under random matching")
-    cmap = counterparty_map(df, acc, n_acc)
+    exp_pairs = expected_pairs(df, n_acc)
+    cmap = counterparty_map(df, acc, n_acc, exp_pairs)
     tested = over_represented(cmap, universe, cfg)
     fun, sus = funnel(acc, universe, tested, cfg)
     log(f"suspects: {len(sus)}")
@@ -105,9 +106,11 @@ def run(data_path: str, out_dir: str, cfg: Config) -> dict:
     pn = PermutationNull(df, n_acc, cfg.seed)
     null = pn.pair_volumes(keys, cfg.n_permutations)
     obs_key = cmap.qty.reindex(keys).fillna(0.0).to_numpy()
-    exp_key = cmap.exp_qty.reindex(keys).fillna(0.0).to_numpy()
+    # expectations come from every pair random matching can produce: a group pair that never traded
+    # still has expected volume, and leaving it out would inflate the group's lift
+    exp_key = exp_pairs.ev.reindex(keys).fillna(0.0).to_numpy()
     trd_key = cmap.trades.reindex(keys).fillna(0.0).to_numpy()
-    expn_key = cmap.exp_trades.reindex(keys).fillna(0.0).to_numpy()
+    expn_key = exp_pairs.en.reindex(keys).fillna(0.0).to_numpy()
 
     # ------------------------------------------------------------------ Stage 2 + 3 per case
     tp = Tape(df, n_acc)
@@ -143,11 +146,11 @@ def run(data_path: str, out_dir: str, cfg: Config) -> dict:
         " ".join(g.case_id for g in grp.itertuples() if set(r.members) <= set(g.members)) if r.kind == "pair" else ""
         for r in real.itertuples()]
     # does the sensitivity grid keep the accounts finally flagged as wash?
-    wash_acc = {m for r in real[real.verdict == "wash trading"].itertuples() for m in r.members}
+    wash_acc = {m for r in real[real.verdict == "flagged"].itertuples() for m in r.members}
     sens["flagged_wash_accounts"] = len(wash_acc)
     sens["flagged_wash_accounts_still_suspect"] = [len(wash_acc & st) for st in sens_sets]
     log("verdicts: " + json.dumps(real.verdict.value_counts().to_dict()) +
-        " | controls flagged as wash: %d/%d" % ((ctrl.verdict == "wash trading").sum(), len(ctrl)))
+        " | controls flagged: %d/%d" % ((ctrl.verdict == "flagged").sum(), len(ctrl)))
 
     # ------------------------------------------------------------------ outputs
     ctrl["part_of_group"] = ""
@@ -157,7 +160,7 @@ def run(data_path: str, out_dir: str, cfg: Config) -> dict:
     rdir_cases = os.path.join(fdir, "case_reviews")
     os.makedirs(rdir_cases, exist_ok=True)
     summaries = []
-    for r in real[real.verdict != "not wash"].itertuples():
+    for r in real[real.verdict != "cleared"].itertuples():
         t = review_table(df, r.members, oid)
         t.to_csv(os.path.join(rdir_cases, f"{r.case_id}_trades.csv"), index=False)
         summaries.append({"case_id": r.case_id, "verdict": r.verdict, **review_summary(t)})
@@ -238,7 +241,7 @@ def write_findings(fdir, df, acc, universe, cmap, tested, fun, sus, sens, a1_sum
 
     # flagged trades: strongest verdict per trade
     rows = []
-    for r in real[real.verdict != "not wash"].itertuples():
+    for r in real[real.verdict != "cleared"].itertuples():
         idx = np.flatnonzero(masks[r.case_id])
         rows.append(pd.DataFrame({"row": idx, "case_id": r.case_id, "verdict": r.verdict}))
     if rows:
@@ -260,7 +263,7 @@ def write_findings(fdir, df, acc, universe, cmap, tested, fun, sus, sens, a1_sum
 
     # flagged accounts
     acc_rows = []
-    for r in real[real.verdict != "not wash"].itertuples():
+    for r in real[real.verdict != "cleared"].itertuples():
         for m in r.members:
             acc_rows.append({"acc": m, "case_id": r.case_id, "verdict": r.verdict,
                              "case_qty": r.inside_share_by_member[m] * acc.qty[m]})
@@ -284,6 +287,8 @@ def write_findings(fdir, df, acc, universe, cmap, tested, fun, sus, sens, a1_sum
         fa = fa.sort_values(["verdict", "flagged_volume_base"],
                             key=lambda s: s.map(VERDICT_RANK) if s.name == "verdict" else -s)
     else:
-        fa = pd.DataFrame()
+        fa = pd.DataFrame(columns=["account", "verdict", "cases", "flagged_volume_base", f"flagged_volume_{Q}",
+                                   "volume_base", f"volume_{Q}", "trades", "n_counterparties", "maker_share",
+                                   "net_ratio", "flagged_share_of_account_volume"])
     fa.to_csv(os.path.join(fdir, "14_flagged_accounts.csv"), index=False)
     return {"flagged_trades": t, "flagged_accounts": fa, "cases_out": co}

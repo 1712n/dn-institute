@@ -93,7 +93,7 @@ def main():
     make_tape(data)
     subprocess.run([sys.executable, os.path.join(ROOT, "run_all.py"), "--data", data, "--out", out], check=True)
     fa = pd.read_csv(os.path.join(out, "findings", "14_flagged_accounts.csv"))
-    wash = set(fa[fa.verdict == "wash trading"].account.astype(int)) if len(fa) else set()
+    wash = set(fa[fa.verdict == "flagged"].account.astype(int)) if len(fa) else set()
     planted = {9001, 9002, 9101, 9102, 9103, 9104, 9105}
     print("\nflagged as wash:", sorted(wash))
     print("planted        :", sorted(planted))

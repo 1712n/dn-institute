@@ -15,10 +15,11 @@ def _md(df: pd.DataFrame, floatfmt: str = "{:,.3f}") -> str:
     for c in d.columns:
         if pd.api.types.is_float_dtype(d[c]):
             d[c] = d[c].map(lambda x: "" if pd.isna(x) else floatfmt.format(x))
-    cols = list(map(str, d.columns))
+    cols = [str(c).replace("|", "\\|") for c in d.columns]
     lines = ["| " + " | ".join(cols) + " |", "|" + "---|" * len(cols)]
+    esc = lambda x: str(x).replace("|", "\\|").replace("\r", " ").replace("\n", " ")
     for row in d.astype(str).itertuples(index=False):
-        lines.append("| " + " | ".join(row) + " |")
+        lines.append("| " + " | ".join(map(esc, row)) + " |")
     return "\n".join(lines) + "\n"
 
 
@@ -73,7 +74,7 @@ def write(path, qc, fun, sus, sens, a1_summary, cands, real, ctrl, out, figs, oi
     w(f"![controls]({figs['controls']})\n\n")
     c = ctrl.copy()
     c["members"] = c.members.apply(lambda m: " ".join(map(str, oid(m))))
-    w(f"Controls flagged as wash: **{(c.verdict == 'wash trading').sum()} / {len(c)}**; "
+    w(f"Controls flagged: **{(c.verdict == 'flagged').sum()} / {len(c)}**; "
       f"monitor: {(c.verdict == 'monitor').sum()}.\n\n")
     w(_md(c[["case_id", "kind", "members", "trades", "lift_perm", "perm_p", "inside_share_median", "net_max",
              "verdict", "reason"]]))

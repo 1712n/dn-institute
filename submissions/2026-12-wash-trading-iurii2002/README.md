@@ -17,7 +17,7 @@ This code carries out `plan.md` on the trade tape in `data/`. It also runs uncha
 **Get the data first.** The trade tape is not committed to this repository. Download it from the [Google Drive link in issue #1236](https://drive.google.com/file/d/1TvQLS_0W6YV-oW1-b-FYUP-H0pt9Pjlh/view?usp=drive_link) and save it, uncompressed, as `data/xms-challenge-data.csv` inside this folder (`data/` is git-ignored). The file used for the committed results has 634,866 rows plus a header (`time_exchange,price,base_amount,taker_side,user_taker_id,user_maker_id`) and SHA-256 `4de240c561fbc8c87d929693bb0c2d849a7a4dc10607b1103d2ba1c05d2f4414`. Check it with `sha256sum data/xms-challenge-data.csv`.
 
 ```bash
-# Python >= 3.10
+# Python >= 3.12
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
@@ -31,7 +31,7 @@ The run is deterministic: `seed = 7` controls the permutation null and the choic
 ```
 suspects: 59
 A2 candidate pairs: 157 (mutual 4); A3 groups: 10
-verdicts: {"not wash": 9, "wash trading": 5} | controls flagged as wash: 0/60
+verdicts: {"cleared": 9, "flagged": 5} | controls flagged: 0/60
 ```
 
 ## 2. Run on a new data sample
@@ -103,10 +103,10 @@ load + validate ─► Stage 1 screen ─► Stage 2 core tests ─► Stage 3 F
 | §8 verdict | `stage3.verdict` | see below |
 | §8 manual review | `review.py`, `review_case.py` | trade-level table for each flagged case |
 
-**Verdict rule (Stage 4).**
-- **wash trading**: all core tests pass (significant, against chance, mutual dependence, flat), *and* no legitimate explanation fits (one-off transfer, hub dependence, all members market makers), *and* at least one supporting indicator is present.
+**Verdict rule (Stage 4).** A verdict is a flag for review, not a finding of wash trading: trade data alone cannot show who owns an account.
+- **flagged**: all core tests pass (significant, against chance, mutual dependence, every member flat, and for groups the group as a whole flat against the rest of the market), *and* no legitimate explanation fits (one-off transfer, hub dependence, all members market makers), *and* at least one supporting indicator is present.
 - **monitor**: core tests pass but a legitimate explanation fits or no supporting indicator is present; or the case is significant and against chance with net ≤ 30%.
-- **not wash**: otherwise. The reason column lists the tests that failed and the explanations that fit.
+- **cleared**: otherwise. The reason column lists the tests that failed and the explanations that fit.
 
 ### Implementation choices where the plan left room (all configurable)
 
@@ -114,8 +114,8 @@ load + validate ─► Stage 1 screen ─► Stage 2 core tests ─► Stage 3 F
 2. **Dense components are not split.** Louvain cut the 10-account clique in this data into 7 + 3. Components with density ≥ 0.5 are therefore kept as one group (`dense_component`).
 3. **Circulation cycles** allow ±10% size tolerance (`cycle_size_tol`). Exact-size cycles found none in the ring, where legs differ slightly.
 4. **Round-trip P&L** is the median |realised P&L| per member over that member's case volume (bps). The plan asks for "~zero P&L". The price change of a single lot over minutes mostly reflects market volatility, so it is not used for this test.
-5. **Group flat against the market** is a supporting indicator, not a core test: a wash ring can also accumulate a position from the market.
-6. **Account ids** are factorised internally, so string ids work too. Outputs always show the original ids.
+5. **Group flat against the market** is a core test for groups, as the plan requires (net of the whole group against outsiders ≤ 10%). A group with no outside trades passes it.
+6. **Account ids** are read as text and factorised internally, so string ids work too and `001` stays distinct from `1`. Rows with a missing account id, side, time, or a missing, non-positive or infinite price or size are dropped and counted in `00_data_quality.csv`. Outputs always show the original ids.
 
 ## 4. Output files
 
@@ -131,8 +131,8 @@ load + validate ─► Stage 1 screen ─► Stage 2 core tests ─► Stage 3 F
 | `09_a2_pair_cases.csv`, `10_a3_group_cases.csv` | every tested case with all Stage 2 and 3 metrics |
 | `11_controls.csv` | control cases, same metrics |
 | `12_case_verdicts.csv` | all real cases, sorted by verdict |
-| `13_flagged_trades.csv` | trade ids (`trade_id` = 0-based data row of the source CSV) of every wash or monitor case, de-duplicated, with base and USD volume |
-| `14_flagged_accounts.csv` | accounts in wash or monitor cases: flagged volume and its share of the account's volume |
+| `13_flagged_trades.csv` | trade ids (`trade_id` = 0-based data row of the source CSV) of every flagged or monitor case, de-duplicated, with base and USD volume |
+| `14_flagged_accounts.csv` | accounts in flagged or monitor cases: flagged volume and its share of the account's volume |
 | `case_reviews/` | trade-level review per flagged case, plus `summary.csv` |
 | `config_used.json` | thresholds used |
 

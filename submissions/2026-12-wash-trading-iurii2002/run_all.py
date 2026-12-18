@@ -23,7 +23,9 @@ def main():
     ap.add_argument("--seed", type=int, default=None)
     a = ap.parse_args()
     cfg = Config.load(a.config)
-    if a.permutations:
+    if a.permutations is not None:
+        if a.permutations < 100:
+            ap.error("--permutations must be at least 100")
         cfg.n_permutations = a.permutations
     if a.seed is not None:
         cfg.seed = a.seed

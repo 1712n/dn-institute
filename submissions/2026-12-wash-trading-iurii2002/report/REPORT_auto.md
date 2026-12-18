@@ -137,10 +137,10 @@ Over-represented pairs touching a suspect: 157; mutually dependent (both shares 
 
 | case_id | verdict | members | trades | volume_base | volume_usd | lift | perm_p | inside_share_min | net_max | modal_size | modal_size_share | mirror_share | rt_matched_share | rt_median_hold_s | rt_median_abs_bps | modal_second_ratio | price_median_abs_dev_bps | reason |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| P001 | wash trading | 10189 4476 | 110 | 18,871.900 | 178,219.211 | 19.457 | 0.005 | 0.186 | 0.005 | 141.500 | 0.018 | 0.018 | 0.995 | 11,071.209 | 140.667 | 3.273 | 0.589 | all core tests pass; supporting: scripted_timing, at_prevailing_price |
-| P002 | wash trading | 10189 9812 | 83 | 13,484.100 | 127,161.616 | 14.293 | 0.005 | 0.150 | 0.012 | 70.400 | 0.036 | 0.000 | 0.988 | 32,813.223 | 217.797 | 3.614 | 0.755 | all core tests pass; supporting: scripted_timing, at_prevailing_price |
-| P003 | wash trading | 4476 9812 | 74 | 12,027.800 | 113,689.721 | 15.948 | 0.005 | 0.119 | 0.004 | 106.100 | 0.027 | 0.054 | 0.996 | 62,850.605 | 377.455 | 3.243 | 0.930 | all core tests pass; supporting: scripted_timing, at_prevailing_price |
-| P004 | wash trading | 58 8240 | 474 | 8,461.200 | 78,900.297 | 65.151 | 0.005 | 0.483 | 0.000 | 16.800 | 0.051 | 1.000 | 1.000 | 300.040 | 24.963 | 10.253 | 1.527 | all core tests pass; supporting: round_trips, scripted_timing, at_prevailing_price, mirror_sizes |
+| P001 | flagged | 10189 4476 | 110 | 18,871.900 | 178,219.211 | 19.457 | 0.005 | 0.186 | 0.005 | 141.500 | 0.018 | 0.018 | 0.995 | 11,071.209 | 140.667 | 3.273 | 0.589 | all core tests pass; supporting: scripted_timing, at_prevailing_price |
+| P002 | flagged | 10189 9812 | 83 | 13,484.100 | 127,161.616 | 14.293 | 0.005 | 0.150 | 0.012 | 70.400 | 0.036 | 0.000 | 0.988 | 32,813.223 | 217.797 | 3.614 | 0.755 | all core tests pass; supporting: scripted_timing, at_prevailing_price |
+| P003 | flagged | 4476 9812 | 74 | 12,027.800 | 113,689.721 | 15.948 | 0.005 | 0.119 | 0.004 | 106.100 | 0.027 | 0.054 | 0.996 | 62,850.605 | 377.455 | 3.243 | 0.930 | all core tests pass; supporting: scripted_timing, at_prevailing_price |
+| P004 | flagged | 58 8240 | 474 | 8,461.200 | 78,900.297 | 65.151 | 0.005 | 0.483 | 0.000 | 16.800 | 0.051 | 1.000 | 1.000 | 300.040 | 24.963 | 10.253 | 1.527 | all core tests pass; supporting: round_trips, scripted_timing, at_prevailing_price, mirror_sizes |
 
 
 ### A3 groups
@@ -150,16 +150,16 @@ Over-represented pairs touching a suspect: 157; mutually dependent (both shares 
 
 | case_id | verdict | members | size | trades | volume_base | volume_usd | lift_perm | perm_p | inside_share_median | net_max | outside_net_ratio | cycles3 | modal_size_share | rt_matched_share | rt_median_hold_s | reason |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| G001 | wash trading | 10189 1515 1818 248 2935 4476 6435 6524 7375 9812 | 10 | 1623 | 268,427.300 | 2,539,978.389 | 62.202 | 0.005 | 0.658 | 0.005 | 0.000 | 88.000 | 0.003 | 0.998 | 739.545 | all core tests pass; supporting: round_trips, at_prevailing_price, cycles, group_flat_vs_market |
-| G002 | not wash | 2557 4023 7458 8792 | 4 | 26 | 12,657.500 | 119,415.312 | 39.721 | 0.005 | 0.165 | 1.000 | 0.026 | 0.000 | 0.346 | 0.000 |  | failed: dependence, flat |
-| G003 | not wash | 1878 191 2632 2837 287 3491 5193 8317 9930 | 9 | 77 | 13,351.300 | 125,128.273 | 13.571 | 0.005 | 0.190 | 1.000 | 0.000 | 0.000 | 0.792 | 0.489 | 180,007.948 | explained: hub_dependence; failed: dependence, flat |
-| G004 | not wash | 4022 4807 7716 8077 9007 9634 | 6 | 47 | 6,312.500 | 59,850.307 | 17.409 | 0.005 | 0.189 | 1.000 | 0.021 | 0.000 | 0.915 | 0.380 | 177,067.189 | explained: hub_dependence; failed: dependence, flat |
-| G005 | not wash | 1177 1295 5256 5840 6948 8664 | 6 | 102 | 5,506.700 | 54,375.283 | 9.973 | 0.005 | 0.242 | 1.000 | 0.004 | 0.000 | 0.020 | 0.093 | 102.057 | failed: against_chance, dependence, flat |
-| G006 | not wash | 10340 1357 136 6642 7695 8002 8186 | 7 | 1358 | 5,010.700 | 46,690.658 | 1.844 | 0.005 | 0.042 | 1.000 | 0.038 | 0.000 | 0.243 | 0.831 | 176,459.009 | explained: hub_dependence; failed: against_chance, dependence, flat |
-| G007 | not wash | 10197 10407 1131 5478 6048 6717 6981 7206 8459 | 9 | 475 | 2,217.300 | 21,430.173 | 1.187 | 0.050 | 0.020 | 1.000 | 0.147 | 0.000 | 0.128 | 0.690 | 35,788.065 | explained: hub_dependence; failed: significant, against_chance, dependence, flat |
-| G008 | not wash | 1126 1312 2335 4823 8635 8665 9260 | 7 | 438 | 3,143.300 | 31,119.928 | 3.117 | 0.005 | 0.045 | 0.327 | 0.026 | 2.000 | 0.176 | 0.846 | 19,216.604 | failed: against_chance, dependence, flat |
-| G009 | not wash | 1799 2700 8148 8164 | 4 | 21 | 916.700 | 8,454.437 | 44.344 | 0.005 | 0.013 | 1.000 | 0.081 | 0.000 | 0.333 | 0.000 |  | failed: dependence, flat |
-| G010 | not wash | 3362 5297 7036 7710 | 4 | 27 | 752.500 | 6,979.957 | 4.514 | 0.045 | 0.007 | 1.000 | 0.014 | 0.000 | 0.185 | 0.089 | 125,944.535 | explained: hub_dependence; failed: significant, against_chance, dependence, flat |
+| G001 | flagged | 10189 1515 1818 248 2935 4476 6435 6524 7375 9812 | 10 | 1623 | 268,427.300 | 2,539,978.389 | 62.202 | 0.005 | 0.658 | 0.005 | 0.000 | 88.000 | 0.003 | 0.998 | 739.545 | all core tests pass; supporting: round_trips, at_prevailing_price, cycles |
+| G002 | cleared | 2557 4023 7458 8792 | 4 | 26 | 12,657.500 | 119,415.312 | 39.721 | 0.005 | 0.165 | 1.000 | 0.026 | 0.000 | 0.346 | 0.000 |  | failed: dependence, flat |
+| G003 | cleared | 1878 191 2632 2837 287 3491 5193 8317 9930 | 9 | 77 | 13,351.300 | 125,128.273 | 13.571 | 0.005 | 0.190 | 1.000 | 0.000 | 0.000 | 0.792 | 0.489 | 180,007.948 | explained: hub_dependence; failed: dependence, flat |
+| G004 | cleared | 4022 4807 7716 8077 9007 9634 | 6 | 47 | 6,312.500 | 59,850.307 | 17.409 | 0.005 | 0.189 | 1.000 | 0.021 | 0.000 | 0.915 | 0.380 | 177,067.189 | explained: hub_dependence; failed: dependence, flat |
+| G005 | cleared | 1177 1295 5256 5840 6948 8664 | 6 | 102 | 5,506.700 | 54,375.283 | 9.973 | 0.005 | 0.242 | 1.000 | 0.004 | 0.000 | 0.020 | 0.093 | 102.057 | failed: against_chance, dependence, flat |
+| G006 | cleared | 10340 1357 136 6642 7695 8002 8186 | 7 | 1358 | 5,010.700 | 46,690.658 | 1.844 | 0.005 | 0.042 | 1.000 | 0.038 | 0.000 | 0.243 | 0.831 | 176,459.009 | explained: hub_dependence; failed: against_chance, dependence, flat |
+| G007 | cleared | 10197 10407 1131 5478 6048 6717 6981 7206 8459 | 9 | 475 | 2,217.300 | 21,430.173 | 1.187 | 0.050 | 0.020 | 1.000 | 0.147 | 0.000 | 0.128 | 0.690 | 35,788.065 | explained: hub_dependence; failed: significant, against_chance, dependence, flat, flat_vs_market |
+| G008 | cleared | 1126 1312 2335 4823 8635 8665 9260 | 7 | 438 | 3,143.300 | 31,119.928 | 3.117 | 0.005 | 0.045 | 0.327 | 0.026 | 2.000 | 0.176 | 0.846 | 19,216.604 | failed: against_chance, dependence, flat |
+| G009 | cleared | 1799 2700 8148 8164 | 4 | 21 | 916.700 | 8,454.437 | 44.344 | 0.005 | 0.013 | 1.000 | 0.081 | 0.000 | 0.333 | 0.000 |  | failed: dependence, flat |
+| G010 | cleared | 3362 5297 7036 7710 | 4 | 27 | 752.500 | 6,979.957 | 4.514 | 0.045 | 0.007 | 1.000 | 0.014 | 0.000 | 0.185 | 0.089 | 125,944.535 | explained: hub_dependence; failed: significant, against_chance, dependence, flat |
 
 
 ## 4. Stage 3: controls
@@ -167,79 +167,79 @@ Over-represented pairs touching a suspect: 157; mutually dependent (both shares 
 ![controls](figures/05_cases_vs_controls.png)
 
 
-Controls flagged as wash: **0 / 60**; monitor: 0.
+Controls flagged: **0 / 60**; monitor: 0.
 
 
 | case_id | kind | members | trades | lift_perm | perm_p | inside_share_median | net_max | verdict | reason |
 |---|---|---|---|---|---|---|---|---|---|
-| CM01 | pair | 6233 5010 | 646 | 2.796 | 0.005 | 0.167 | 0.189 | not wash | explained: hub_dependence; failed: against_chance, dependence, flat |
-| CG01 | group | 5010 6233 8063 | 1147 | 3.214 | 0.005 | 0.228 | 0.189 | not wash | explained: hub_dependence; failed: against_chance, dependence, flat |
-| CM02 | pair | 5914 6233 | 1156 | 0.359 | 1.000 | 0.023 | 0.216 | not wash | explained: hub_dependence, all_market_makers; failed: significant, against_chance, dependence, flat |
-| CG02 | group | 5914 6216 6233 | 2114 | 0.910 | 0.970 | 0.060 | 0.166 | not wash | explained: hub_dependence; failed: significant, against_chance, dependence, flat |
-| CM03 | pair | 6994 8063 | 157 | 2.362 | 0.005 | 0.045 | 0.227 | not wash | explained: hub_dependence; failed: against_chance, dependence, flat |
-| CG03 | group | 6216 6994 8063 | 481 | 2.704 | 0.005 | 0.061 | 0.327 | not wash | explained: hub_dependence; failed: against_chance, dependence, flat |
-| CM04 | pair | 7936 544 | 60 | 10.845 | 0.005 | 0.156 | 0.072 | not wash | explained: hub_dependence; failed: against_chance, dependence |
-| CG04 | group | 5010 544 7936 | 80 | 7.677 | 0.005 | 0.146 | 0.631 | not wash | failed: against_chance, dependence, flat |
-| CM05 | pair | 10416 6233 | 4452 | 0.222 | 1.000 | 0.041 | 0.169 | not wash | explained: hub_dependence, all_market_makers; failed: significant, against_chance, dependence, flat |
-| CG05 | group | 10416 6233 965 | 7605 | 0.298 | 1.000 | 0.094 | 0.160 | not wash | explained: hub_dependence; failed: significant, against_chance, dependence, flat |
-| CR06 | group | 1776 2026 2935 3074 3477 5011 541 8892 9047 9370 | 125 | 0.405 | 1.000 | 0.004 | 1.000 | not wash | failed: significant, against_chance, dependence, flat |
-| CR07 | group | 1024 4290 5459 971 | 0 | inf | 1.000 | 0.000 |  | not wash | failed: significant, dependence, flat |
-| CR08 | group | 10361 1108 2792 4920 6481 6602 6957 7639 7695 | 0 | 0.000 | 1.000 | 0.000 |  | not wash | failed: significant, against_chance, dependence, flat |
-| CR09 | group | 1049 2250 4858 6957 78 8236 | 0 | 0.000 | 1.000 | 0.000 |  | not wash | failed: significant, against_chance, dependence, flat |
-| CR10 | group | 10049 3036 3243 3256 4807 767 | 0 | inf | 1.000 | 0.000 |  | not wash | failed: significant, dependence, flat |
-| CR11 | group | 10254 201 2713 4317 5561 6293 6604 | 0 | 0.000 | 1.000 | 0.000 |  | not wash | failed: significant, against_chance, dependence, flat |
-| CR12 | group | 10036 1050 3052 3120 3248 4488 6962 8643 9762 | 1 | 3.101 | 0.095 | 0.000 | 1.000 | not wash | explained: one_off_transfer; failed: significant, against_chance, dependence, flat |
-| CR13 | group | 2353 3574 4667 5144 7944 8871 9838 | 0 | 0.000 | 1.000 | 0.000 |  | not wash | failed: significant, against_chance, dependence, flat |
-| CR14 | group | 3545 3648 6604 8038 | 0 | 0.000 | 1.000 | 0.000 |  | not wash | failed: significant, against_chance, dependence, flat |
-| CR15 | group | 1470 6161 6298 92 | 1 | 98.424 | 0.015 | 0.007 | 1.000 | not wash | explained: one_off_transfer; failed: significant, dependence, flat |
-| CR16 | group | 1017 2026 2344 4455 544 582 594 6035 9595 9905 | 591 | 0.590 | 1.000 | 0.020 | 1.000 | not wash | explained: hub_dependence; failed: significant, against_chance, dependence, flat |
-| CR17 | group | 4163 5704 5868 8336 | 0 | 0.000 | 1.000 | 0.000 |  | not wash | failed: significant, against_chance, dependence, flat |
-| CR18 | group | 10541 1671 1735 2946 4073 4858 56 7578 9930 | 0 | 0.000 | 1.000 | 0.000 |  | not wash | failed: significant, against_chance, dependence, flat |
-| CR19 | group | 1049 1475 7941 8512 8886 98 | 0 | inf | 1.000 | 0.000 |  | not wash | failed: significant, dependence, flat |
-| CR20 | group | 110 1239 2706 2994 4926 7818 | 0 | 0.000 | 1.000 | 0.000 |  | not wash | failed: significant, against_chance, dependence, flat |
-| CR21 | group | 283 4115 5150 5193 6755 7472 800 | 0 | inf | 1.000 | 0.000 |  | not wash | failed: significant, dependence, flat |
-| CR22 | group | 3284 3574 3942 5114 5569 6428 7580 9684 9794 | 0 | 0.000 | 1.000 | 0.000 |  | not wash | explained: hub_dependence; failed: significant, against_chance, dependence, flat |
-| CR23 | group | 10503 1420 251 5529 5694 6109 6476 | 0 | 0.000 | 1.000 | 0.000 |  | not wash | failed: significant, against_chance, dependence, flat |
-| CR24 | group | 2890 3405 5193 7748 | 0 | inf | 1.000 | 0.000 |  | not wash | failed: significant, dependence, flat |
-| CR25 | group | 10275 7989 8817 9399 | 0 | 0.000 | 1.000 | 0.000 |  | not wash | failed: significant, against_chance, dependence, flat |
-| CR26 | group | 1002 10416 1226 4893 5851 5875 6212 7224 7541 8826 | 821 | 0.462 | 1.000 | 0.023 | 1.000 | not wash | explained: hub_dependence; failed: significant, against_chance, dependence, flat |
-| CR27 | group | 1479 1886 1922 8986 | 0 | 0.000 | 1.000 | 0.000 |  | not wash | failed: significant, against_chance, dependence, flat |
-| CR28 | group | 1705 1943 1982 4035 4300 433 7979 8721 919 | 0 | 0.000 | 1.000 | 0.000 |  | not wash | failed: significant, against_chance, dependence, flat |
-| CR29 | group | 1657 2250 508 6119 771 8663 | 0 | inf | 1.000 | 0.000 |  | not wash | failed: significant, dependence, flat |
-| CR30 | group | 10396 2033 2804 2849 3366 7623 | 0 | inf | 1.000 | 0.000 |  | not wash | failed: significant, dependence, flat |
-| CR31 | group | 10099 1438 1855 2338 2439 4115 5028 | 0 | 0.000 | 1.000 | 0.000 |  | not wash | failed: significant, against_chance, dependence, flat |
-| CR32 | group | 2639 287 4823 4837 7494 7666 899 9762 9968 | 9 | 1.507 | 0.219 | 0.003 | 1.000 | not wash | explained: hub_dependence; failed: significant, against_chance, dependence, flat |
-| CR33 | group | 3367 3956 4504 6109 6981 9161 9415 | 0 | 0.000 | 1.000 | 0.000 |  | not wash | failed: significant, against_chance, dependence, flat |
-| CR34 | group | 2439 330 5701 9724 | 0 | 0.000 | 1.000 | 0.000 |  | not wash | failed: significant, against_chance, dependence, flat |
-| CR35 | group | 3044 3757 5464 8534 | 3 | 0.155 | 0.746 | 0.000 | 1.000 | not wash | explained: one_off_transfer; failed: significant, against_chance, dependence, flat |
-| CR36 | group | 1831 1847 2398 3931 413 4812 589 5914 6212 6524 | 274 | 1.323 | 0.040 | 0.037 | 1.000 | not wash | explained: hub_dependence; failed: significant, against_chance, dependence, flat |
-| CR37 | group | 10474 3310 3375 7516 | 0 | 0.000 | 1.000 | 0.000 |  | not wash | failed: significant, against_chance, dependence, flat |
-| CR38 | group | 236 3212 5732 7109 7979 8073 8793 913 9350 | 0 | 0.000 | 1.000 | 0.000 |  | not wash | failed: significant, against_chance, dependence, flat |
-| CR39 | group | 175 2876 3089 3129 4870 913 | 0 | 0.000 | 1.000 | 0.000 |  | not wash | failed: significant, against_chance, dependence, flat |
-| CR40 | group | 3496 5220 6274 767 8607 9843 | 0 | inf | 1.000 | 0.000 |  | not wash | failed: significant, dependence, flat |
-| CR41 | group | 1320 1968 1989 3266 3648 3993 7553 | 0 | 0.000 | 1.000 | 0.000 |  | not wash | failed: significant, against_chance, dependence, flat |
-| CR42 | group | 3192 3524 3970 4488 4753 6423 7820 9161 9641 | 5 | 0.306 | 0.662 | 0.000 | 1.000 | not wash | failed: significant, against_chance, dependence, flat |
-| CR43 | group | 3120 4302 4837 5694 6086 6249 8416 | 1 | 2.881 | 0.348 | 0.000 | 1.000 | not wash | explained: one_off_transfer, hub_dependence; failed: significant, against_chance, dependence, flat |
-| CR44 | group | 10400 2614 3106 4305 | 2 | 1.341 | 0.308 | 0.002 | 1.000 | not wash | explained: one_off_transfer; failed: significant, against_chance, dependence, flat |
-| CR45 | group | 3228 4968 8336 8614 | 0 | inf | 1.000 | 0.000 |  | not wash | failed: significant, dependence, flat |
-| CR46 | group | 10263 1414 1562 1698 2284 413 4991 828 8778 9048 | 252 | 0.978 | 0.478 | 0.013 | 1.000 | not wash | explained: hub_dependence; failed: significant, against_chance, dependence, flat |
-| CR47 | group | 10347 1214 2137 6832 | 0 | inf | 1.000 | 0.000 |  | not wash | failed: significant, dependence, flat |
-| CR48 | group | 1376 2776 3212 4870 6602 6957 8512 9646 9703 | 0 | 0.000 | 1.000 | 0.000 |  | not wash | failed: significant, against_chance, dependence, flat |
-| CR49 | group | 2727 2733 3657 5689 846 8763 | 0 | inf | 1.000 | 0.000 |  | not wash | failed: significant, dependence, flat |
-| CR50 | group | 1239 2592 2724 3593 8595 9314 | 0 | inf | 1.000 | 0.000 |  | not wash | failed: significant, dependence, flat |
-| CR51 | group | 10398 1491 2981 4635 6111 6403 7955 | 0 | 0.000 | 1.000 | 0.000 |  | not wash | failed: significant, against_chance, dependence, flat |
-| CR52 | group | 10321 1243 2556 3126 3192 5144 6086 6478 8578 | 5 | 0.921 | 0.269 | 0.001 | 1.000 | not wash | failed: significant, against_chance, dependence, flat |
-| CR53 | group | 4079 4867 6962 7136 8569 9684 9841 | 0 | 0.000 | 1.000 | 0.000 |  | not wash | failed: significant, against_chance, dependence, flat |
-| CR54 | group | 1007 4136 6427 7515 | 0 | 0.000 | 1.000 | 0.000 |  | not wash | failed: significant, against_chance, dependence, flat |
-| CR55 | group | 4043 5179 7791 8969 | 0 | 0.000 | 1.000 | 0.000 |  | not wash | failed: significant, against_chance, dependence, flat |
+| CM01 | pair | 6233 5010 | 646 | 2.796 | 0.005 | 0.167 | 0.189 | cleared | explained: hub_dependence; failed: against_chance, dependence, flat |
+| CG01 | group | 5010 6233 8063 | 1147 | 3.214 | 0.005 | 0.228 | 0.189 | cleared | explained: hub_dependence; failed: against_chance, dependence, flat |
+| CM02 | pair | 5914 6233 | 1156 | 0.359 | 1.000 | 0.023 | 0.216 | cleared | explained: hub_dependence, all_market_makers; failed: significant, against_chance, dependence, flat |
+| CG02 | group | 5914 6216 6233 | 2114 | 0.910 | 0.970 | 0.060 | 0.166 | cleared | explained: hub_dependence; failed: significant, against_chance, dependence, flat |
+| CM03 | pair | 6994 8063 | 157 | 2.362 | 0.005 | 0.045 | 0.227 | cleared | explained: hub_dependence; failed: against_chance, dependence, flat |
+| CG03 | group | 6216 6994 8063 | 481 | 2.704 | 0.005 | 0.061 | 0.327 | cleared | explained: hub_dependence; failed: against_chance, dependence, flat |
+| CM04 | pair | 7936 544 | 60 | 10.845 | 0.005 | 0.156 | 0.072 | cleared | explained: hub_dependence; failed: against_chance, dependence |
+| CG04 | group | 5010 544 7936 | 80 | 7.677 | 0.005 | 0.146 | 0.631 | cleared | failed: against_chance, dependence, flat |
+| CM05 | pair | 10416 6233 | 4452 | 0.222 | 1.000 | 0.041 | 0.169 | cleared | explained: hub_dependence, all_market_makers; failed: significant, against_chance, dependence, flat |
+| CG05 | group | 10416 6233 965 | 7605 | 0.298 | 1.000 | 0.094 | 0.160 | cleared | explained: hub_dependence; failed: significant, against_chance, dependence, flat |
+| CR06 | group | 1776 2026 2935 3074 3477 5011 541 8892 9047 9370 | 125 | 0.405 | 1.000 | 0.004 | 1.000 | cleared | failed: significant, against_chance, dependence, flat |
+| CR07 | group | 1024 4290 5459 971 | 0 | inf | 1.000 | 0.000 |  | cleared | failed: significant, dependence, flat |
+| CR08 | group | 10361 1108 2792 4920 6481 6602 6957 7639 7695 | 0 | 0.000 | 1.000 | 0.000 |  | cleared | failed: significant, against_chance, dependence, flat, flat_vs_market |
+| CR09 | group | 1049 2250 4858 6957 78 8236 | 0 | 0.000 | 1.000 | 0.000 |  | cleared | failed: significant, against_chance, dependence, flat |
+| CR10 | group | 10049 3036 3243 3256 4807 767 | 0 | inf | 1.000 | 0.000 |  | cleared | failed: significant, dependence, flat, flat_vs_market |
+| CR11 | group | 10254 201 2713 4317 5561 6293 6604 | 0 | 0.000 | 1.000 | 0.000 |  | cleared | failed: significant, against_chance, dependence, flat |
+| CR12 | group | 10036 1050 3052 3120 3248 4488 6962 8643 9762 | 1 | 3.101 | 0.095 | 0.000 | 1.000 | cleared | explained: one_off_transfer; failed: significant, against_chance, dependence, flat |
+| CR13 | group | 2353 3574 4667 5144 7944 8871 9838 | 0 | 0.000 | 1.000 | 0.000 |  | cleared | failed: significant, against_chance, dependence, flat |
+| CR14 | group | 3545 3648 6604 8038 | 0 | 0.000 | 1.000 | 0.000 |  | cleared | failed: significant, against_chance, dependence, flat, flat_vs_market |
+| CR15 | group | 1470 6161 6298 92 | 1 | 98.424 | 0.015 | 0.007 | 1.000 | cleared | explained: one_off_transfer; failed: significant, dependence, flat, flat_vs_market |
+| CR16 | group | 1017 2026 2344 4455 544 582 594 6035 9595 9905 | 591 | 0.590 | 1.000 | 0.020 | 1.000 | cleared | explained: hub_dependence; failed: significant, against_chance, dependence, flat |
+| CR17 | group | 4163 5704 5868 8336 | 0 | 0.000 | 1.000 | 0.000 |  | cleared | failed: significant, against_chance, dependence, flat, flat_vs_market |
+| CR18 | group | 10541 1671 1735 2946 4073 4858 56 7578 9930 | 0 | 0.000 | 1.000 | 0.000 |  | cleared | failed: significant, against_chance, dependence, flat |
+| CR19 | group | 1049 1475 7941 8512 8886 98 | 0 | inf | 1.000 | 0.000 |  | cleared | failed: significant, dependence, flat |
+| CR20 | group | 110 1239 2706 2994 4926 7818 | 0 | 0.000 | 1.000 | 0.000 |  | cleared | failed: significant, against_chance, dependence, flat, flat_vs_market |
+| CR21 | group | 283 4115 5150 5193 6755 7472 800 | 0 | inf | 1.000 | 0.000 |  | cleared | failed: significant, dependence, flat |
+| CR22 | group | 3284 3574 3942 5114 5569 6428 7580 9684 9794 | 0 | 0.000 | 1.000 | 0.000 |  | cleared | explained: hub_dependence; failed: significant, against_chance, dependence, flat |
+| CR23 | group | 10503 1420 251 5529 5694 6109 6476 | 0 | 0.000 | 1.000 | 0.000 |  | cleared | failed: significant, against_chance, dependence, flat |
+| CR24 | group | 2890 3405 5193 7748 | 0 | inf | 1.000 | 0.000 |  | cleared | failed: significant, dependence, flat, flat_vs_market |
+| CR25 | group | 10275 7989 8817 9399 | 0 | 0.000 | 1.000 | 0.000 |  | cleared | failed: significant, against_chance, dependence, flat, flat_vs_market |
+| CR26 | group | 1002 10416 1226 4893 5851 5875 6212 7224 7541 8826 | 821 | 0.462 | 1.000 | 0.023 | 1.000 | cleared | explained: hub_dependence; failed: significant, against_chance, dependence, flat |
+| CR27 | group | 1479 1886 1922 8986 | 0 | 0.000 | 1.000 | 0.000 |  | cleared | failed: significant, against_chance, dependence, flat |
+| CR28 | group | 1705 1943 1982 4035 4300 433 7979 8721 919 | 0 | 0.000 | 1.000 | 0.000 |  | cleared | failed: significant, against_chance, dependence, flat |
+| CR29 | group | 1657 2250 508 6119 771 8663 | 0 | inf | 1.000 | 0.000 |  | cleared | failed: significant, dependence, flat, flat_vs_market |
+| CR30 | group | 10396 2033 2804 2849 3366 7623 | 0 | inf | 1.000 | 0.000 |  | cleared | failed: significant, dependence, flat |
+| CR31 | group | 10099 1438 1855 2338 2439 4115 5028 | 0 | 0.000 | 1.000 | 0.000 |  | cleared | failed: significant, against_chance, dependence, flat |
+| CR32 | group | 2639 287 4823 4837 7494 7666 899 9762 9968 | 9 | 1.507 | 0.219 | 0.003 | 1.000 | cleared | explained: hub_dependence; failed: significant, against_chance, dependence, flat |
+| CR33 | group | 3367 3956 4504 6109 6981 9161 9415 | 0 | 0.000 | 1.000 | 0.000 |  | cleared | failed: significant, against_chance, dependence, flat, flat_vs_market |
+| CR34 | group | 2439 330 5701 9724 | 0 | 0.000 | 1.000 | 0.000 |  | cleared | failed: significant, against_chance, dependence, flat, flat_vs_market |
+| CR35 | group | 3044 3757 5464 8534 | 3 | 0.155 | 0.746 | 0.000 | 1.000 | cleared | explained: one_off_transfer; failed: significant, against_chance, dependence, flat |
+| CR36 | group | 1831 1847 2398 3931 413 4812 589 5914 6212 6524 | 274 | 1.323 | 0.040 | 0.037 | 1.000 | cleared | explained: hub_dependence; failed: significant, against_chance, dependence, flat |
+| CR37 | group | 10474 3310 3375 7516 | 0 | 0.000 | 1.000 | 0.000 |  | cleared | failed: significant, against_chance, dependence, flat |
+| CR38 | group | 236 3212 5732 7109 7979 8073 8793 913 9350 | 0 | 0.000 | 1.000 | 0.000 |  | cleared | failed: significant, against_chance, dependence, flat |
+| CR39 | group | 175 2876 3089 3129 4870 913 | 0 | 0.000 | 1.000 | 0.000 |  | cleared | failed: significant, against_chance, dependence, flat |
+| CR40 | group | 3496 5220 6274 767 8607 9843 | 0 | inf | 1.000 | 0.000 |  | cleared | failed: significant, dependence, flat |
+| CR41 | group | 1320 1968 1989 3266 3648 3993 7553 | 0 | 0.000 | 1.000 | 0.000 |  | cleared | failed: significant, against_chance, dependence, flat |
+| CR42 | group | 3192 3524 3970 4488 4753 6423 7820 9161 9641 | 5 | 0.306 | 0.662 | 0.000 | 1.000 | cleared | failed: significant, against_chance, dependence, flat |
+| CR43 | group | 3120 4302 4837 5694 6086 6249 8416 | 1 | 2.881 | 0.348 | 0.000 | 1.000 | cleared | explained: one_off_transfer, hub_dependence; failed: significant, against_chance, dependence, flat |
+| CR44 | group | 10400 2614 3106 4305 | 2 | 1.341 | 0.308 | 0.002 | 1.000 | cleared | explained: one_off_transfer; failed: significant, against_chance, dependence, flat, flat_vs_market |
+| CR45 | group | 3228 4968 8336 8614 | 0 | inf | 1.000 | 0.000 |  | cleared | failed: significant, dependence, flat |
+| CR46 | group | 10263 1414 1562 1698 2284 413 4991 828 8778 9048 | 252 | 0.978 | 0.478 | 0.013 | 1.000 | cleared | explained: hub_dependence; failed: significant, against_chance, dependence, flat |
+| CR47 | group | 10347 1214 2137 6832 | 0 | inf | 1.000 | 0.000 |  | cleared | failed: significant, dependence, flat |
+| CR48 | group | 1376 2776 3212 4870 6602 6957 8512 9646 9703 | 0 | 0.000 | 1.000 | 0.000 |  | cleared | failed: significant, against_chance, dependence, flat, flat_vs_market |
+| CR49 | group | 2727 2733 3657 5689 846 8763 | 0 | inf | 1.000 | 0.000 |  | cleared | failed: significant, dependence, flat, flat_vs_market |
+| CR50 | group | 1239 2592 2724 3593 8595 9314 | 0 | inf | 1.000 | 0.000 |  | cleared | failed: significant, dependence, flat, flat_vs_market |
+| CR51 | group | 10398 1491 2981 4635 6111 6403 7955 | 0 | 0.000 | 1.000 | 0.000 |  | cleared | failed: significant, against_chance, dependence, flat, flat_vs_market |
+| CR52 | group | 10321 1243 2556 3126 3192 5144 6086 6478 8578 | 5 | 0.921 | 0.269 | 0.001 | 1.000 | cleared | failed: significant, against_chance, dependence, flat |
+| CR53 | group | 4079 4867 6962 7136 8569 9684 9841 | 0 | 0.000 | 1.000 | 0.000 |  | cleared | failed: significant, against_chance, dependence, flat, flat_vs_market |
+| CR54 | group | 1007 4136 6427 7515 | 0 | 0.000 | 1.000 | 0.000 |  | cleared | failed: significant, against_chance, dependence, flat |
+| CR55 | group | 4043 5179 7791 8969 | 0 | 0.000 | 1.000 | 0.000 |  | cleared | failed: significant, against_chance, dependence, flat, flat_vs_market |
 
 
 ## 5. Stage 4: verdicts
 
 | verdict | cases | trades | volume_base | volume_usd |
 |---|---|---|---|---|
-| not wash | 9 | 2571 | 49,868.500 | 473,444.329 |
-| wash trading | 5 | 2364 | 321,272.300 | 3,037,949.235 |
+| cleared | 9 | 2571 | 49,868.500 | 473,444.329 |
+| flagged | 5 | 2364 | 321,272.300 | 3,037,949.235 |
 
 
 De-duplicated flagged trades (`findings/13_flagged_trades.csv`):
@@ -247,7 +247,7 @@ De-duplicated flagged trades (`findings/13_flagged_trades.csv`):
 
 | verdict | trades | volume_base | volume_usd | share_of_market_volume |
 |---|---|---|---|---|
-| wash trading | 2097 | 276,888.5000 | 2,618,878.6869 | 0.0061 |
+| flagged | 2097 | 276,888.5000 | 2,618,878.6869 | 0.0061 |
 
 
 ![timeline](figures/07_timeline.png)
@@ -272,26 +272,26 @@ De-duplicated flagged trades (`findings/13_flagged_trades.csv`):
 
 | case_id | verdict | trades | first | last | median_gap_s | share_reversed_same_size | median_abs_dev_bps | final_positions | max_abs_position |
 |---|---|---|---|---|---|---|---|---|---|
-| P001 | wash trading | 110 | 2026-09-21 00:50:01.815000 | 2026-09-27 23:56:48.487000 | 2,712.493 | 0.018 | 0.589 | {'10189': -93.9, '4476': 93.9} | {'10189': 841.5, '4476': 841.5} |
-| P002 | wash trading | 83 | 2026-09-21 01:30:33.087000 | 2026-09-27 23:56:49.375000 | 5,135.182 | 0.000 | 0.755 | {'10189': -161.9, '9812': 161.9} | {'10189': 1174.0, '9812': 1174.0} |
-| P003 | wash trading | 74 | 2026-09-21 00:11:43.646000 | 2026-09-27 23:56:47.958000 | 6,874.159 | 0.054 | 0.930 | {'4476': 43.0, '9812': -43.0} | {'4476': 1417.6, '9812': 1417.6} |
-| P004 | wash trading | 474 | 2026-09-24 00:00:04.792000 | 2026-09-25 23:20:03.166000 | 300.865 | 1.000 | 1.527 | {'58': 0.0, '8240': 0.0} | {'58': 19.6, '8240': 19.6} |
-| G001 | wash trading | 1623 | 2026-09-21 00:11:43.646000 | 2026-09-27 23:56:49.375000 | 96.424 | 0.005 | 0.809 | {'10189': -21.7, '1515': 3.1, '1818': -78.5, '248': -1.5, '2935': -206.3, '4476': -3.5, '6435': -62.4, '6524': 248.7, '7375': 249.9, '9812': -127.8} | {'10189': 792.5, '1515': 713.5, '1818': 606.3, '248': 537.6, '2935': 823.5, '4476': 711.6, '6435': 642.1, '6524': 949.3, '7375': 892.9, '9812': 679.9} |
+| P001 | flagged | 110 | 2026-09-21 00:50:01.815000 | 2026-09-27 23:56:48.487000 | 2,712.493 | 0.018 | 0.589 | {'10189': -93.9, '4476': 93.9} | {'10189': 841.5, '4476': 841.5} |
+| P002 | flagged | 83 | 2026-09-21 01:30:33.087000 | 2026-09-27 23:56:49.375000 | 5,135.182 | 0.000 | 0.755 | {'10189': -161.9, '9812': 161.9} | {'10189': 1174.0, '9812': 1174.0} |
+| P003 | flagged | 74 | 2026-09-21 00:11:43.646000 | 2026-09-27 23:56:47.958000 | 6,874.159 | 0.054 | 0.930 | {'4476': 43.0, '9812': -43.0} | {'4476': 1417.6, '9812': 1417.6} |
+| P004 | flagged | 474 | 2026-09-24 00:00:04.792000 | 2026-09-25 23:20:03.166000 | 300.865 | 1.000 | 1.527 | {'58': 0.0, '8240': 0.0} | {'58': 19.6, '8240': 19.6} |
+| G001 | flagged | 1623 | 2026-09-21 00:11:43.646000 | 2026-09-27 23:56:49.375000 | 96.424 | 0.005 | 0.809 | {'10189': -21.7, '1515': 3.1, '1818': -78.5, '248': -1.5, '2935': -206.3, '4476': -3.5, '6435': -62.4, '6524': 248.7, '7375': 249.9, '9812': -127.8} | {'10189': 792.5, '1515': 713.5, '1818': 606.3, '248': 537.6, '2935': 823.5, '4476': 711.6, '6435': 642.1, '6524': 949.3, '7375': 892.9, '9812': 679.9} |
 
 
 ### Flagged accounts
 
 | account | verdict | cases | flagged_volume_base | flagged_volume_usd | volume_base | volume_usd | trades | n_counterparties | maker_share | net_ratio | flagged_share_of_account_volume |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 4476 | wash trading | G001 P001 P003 | 71,912.500 | 680,539.135 | 101,286.700 | 956,969.000 | 1160 | 92 | 0.384 | 0.054 | 0.710 |
-| 10189 | wash trading | G001 P001 P002 | 66,399.100 | 627,716.661 | 89,604.800 | 846,388.942 | 990 | 107 | 0.359 | 0.037 | 0.741 |
-| 9812 | wash trading | G001 P002 P003 | 63,366.800 | 600,863.757 | 86,768.300 | 822,082.459 | 1002 | 102 | 0.412 | 0.030 | 0.730 |
-| 1818 | wash trading | G001 | 51,697.500 | 492,358.640 | 79,350.600 | 753,361.025 | 992 | 100 | 0.372 | 0.041 | 0.652 |
-| 7375 | wash trading | G001 | 50,877.100 | 483,520.321 | 76,699.000 | 726,536.924 | 891 | 101 | 0.367 | 0.030 | 0.663 |
-| 6524 | wash trading | G001 | 50,473.500 | 476,229.147 | 76,029.200 | 715,113.215 | 893 | 102 | 0.361 | 0.077 | 0.664 |
-| 6435 | wash trading | G001 | 47,871.000 | 450,656.315 | 73,868.600 | 695,897.473 | 938 | 99 | 0.334 | 0.079 | 0.648 |
-| 2935 | wash trading | G001 | 46,008.300 | 435,484.338 | 71,549.700 | 676,247.039 | 839 | 93 | 0.350 | 0.044 | 0.643 |
-| 248 | wash trading | G001 | 44,557.100 | 422,880.103 | 68,269.300 | 648,855.662 | 850 | 99 | 0.322 | 0.062 | 0.653 |
-| 1515 | wash trading | G001 | 43,691.700 | 409,708.362 | 67,669.800 | 635,423.286 | 1008 | 96 | 0.329 | 0.033 | 0.646 |
-| 58 | wash trading | P004 | 8,461.200 | 78,900.297 | 17,528.000 | 165,017.916 | 630 | 95 | 0.515 | 0.000 | 0.483 |
-| 8240 | wash trading | P004 | 8,461.200 | 78,900.297 | 17,459.800 | 163,985.096 | 629 | 100 | 0.525 | 0.000 | 0.485 |
+| 4476 | flagged | G001 P001 P003 | 71,912.500 | 680,539.135 | 101,286.700 | 956,969.000 | 1160 | 92 | 0.384 | 0.054 | 0.710 |
+| 10189 | flagged | G001 P001 P002 | 66,399.100 | 627,716.661 | 89,604.800 | 846,388.942 | 990 | 107 | 0.359 | 0.037 | 0.741 |
+| 9812 | flagged | G001 P002 P003 | 63,366.800 | 600,863.757 | 86,768.300 | 822,082.459 | 1002 | 102 | 0.412 | 0.030 | 0.730 |
+| 1818 | flagged | G001 | 51,697.500 | 492,358.640 | 79,350.600 | 753,361.025 | 992 | 100 | 0.372 | 0.041 | 0.652 |
+| 7375 | flagged | G001 | 50,877.100 | 483,520.321 | 76,699.000 | 726,536.924 | 891 | 101 | 0.367 | 0.030 | 0.663 |
+| 6524 | flagged | G001 | 50,473.500 | 476,229.147 | 76,029.200 | 715,113.215 | 893 | 102 | 0.361 | 0.077 | 0.664 |
+| 6435 | flagged | G001 | 47,871.000 | 450,656.315 | 73,868.600 | 695,897.473 | 938 | 99 | 0.334 | 0.079 | 0.648 |
+| 2935 | flagged | G001 | 46,008.300 | 435,484.338 | 71,549.700 | 676,247.039 | 839 | 93 | 0.350 | 0.044 | 0.643 |
+| 248 | flagged | G001 | 44,557.100 | 422,880.103 | 68,269.300 | 648,855.662 | 850 | 99 | 0.322 | 0.062 | 0.653 |
+| 1515 | flagged | G001 | 43,691.700 | 409,708.362 | 67,669.800 | 635,423.286 | 1008 | 96 | 0.329 | 0.033 | 0.646 |
+| 58 | flagged | P004 | 8,461.200 | 78,900.297 | 17,528.000 | 165,017.916 | 630 | 95 | 0.515 | 0.000 | 0.483 |
+| 8240 | flagged | P004 | 8,461.200 | 78,900.297 | 17,459.800 | 163,985.096 | 629 | 100 | 0.525 | 0.000 | 0.485 |

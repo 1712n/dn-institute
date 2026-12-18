@@ -4,7 +4,7 @@
 
 ## 1. Conclusion
 
-The data contains **two independent wash-trading schemes**. Together they account for **2,097 trades, 276,889 base units, USD 2.62 M: 0.61% of the week's volume and 0.33% of its trades**.
+The screen flags **two independent patterns for review as likely wash trading**. Together they account for **2,097 trades, 276,889 base units, USD 2.62 M: 0.61% of the week's volume and 0.33% of its trades**. These are flags, not proof: trade data cannot show who owns or controls an account, and §5 sets out the alternative explanations for each case. The pipeline also flags three pairs, P001 to P003. These are pairs inside the G001 ring, so they are counted under G001 and are not separate cases.
 
 | case | accounts | trades | volume (base / USD) | what it is | evidence |
 |---|---|---|---|---|---|
@@ -13,7 +13,7 @@ The data contains **two independent wash-trading schemes**. Together they accoun
 
 No self-trades (taker = maker) were found. The other 9 candidate groups the screen surfaced are explained by legitimate activity: one-way block orders sweeping a liquidity provider, and small accounts that depend on high-frequency market makers (§5). Not one of the 60 control cases (largest market makers, random volume-matched groups) was flagged.
 
-The wash share is small and steady at 0.5–1.0% of daily volume (`report/figures/07_timeline.png`). Neither scheme has visible price impact. The likely motive is **volume inflation** (leaderboards, fee tiers, volume-based rebates or rewards, or making the pair look liquid), not price manipulation.
+The flagged share is small and steady at 0.5–1.0% of daily volume (`report/figures/07_timeline.png`). Neither pattern has visible price impact. If these are wash trades, the likely motive is **volume inflation** (leaderboards, fee tiers, volume-based rebates or rewards, or making the pair look liquid), not price manipulation.
 
 ![timeline](report/figures/07_timeline.png)
 
@@ -28,14 +28,14 @@ The wash share is small and steady at 0.5–1.0% of daily volume (`report/figure
 | orders (timestamp, taker, side) | 311,376; 26% of orders fill against more than one maker |
 | **gaps in the tape** | **22 Sep 14:15–16:57 (163 min)**, 23 Sep 14:23–15:29 (66 min), 21 Sep 16:05–16:43 (39 min) |
 
-The gaps are either exchange outages or missing data, and the data cannot tell which. They do not affect the findings: both schemes are active on either side of the gaps. USD volume = price × base amount, assuming the quote currency is USD.
+The gaps are either exchange outages or missing data, and the data cannot tell which. They do not affect the findings: both flagged patterns are active on either side of the gaps. USD volume = price × base amount, assuming the quote currency is USD.
 
 ## 3. Method in brief
 
 1. **Stage 1: screen by elimination** (plan §5). For every pair of accounts, compare the volume they traded with each other against the volume they would trade if each taker picked its counterparty at random among the makers active in the same 5-minute window. A partner is *over-represented* if the excess is significant (Poisson, Bonferroni over 18,416 pairs, p < 0.01), large (lift ≥ 3) and repeated (≥ 5 trades). Accounts keep going only if ≥ 10% of their volume is excess volume with such partners.
-2. **Stage 2: core tests** on the suspects. A1: self-trades. A2: pairs that depend on each other. A3: groups. Each test checks against a permutation null (makers shuffled within the same 5-minute window and side, 200 times), checks that ownership does not change (net ≤ 10%), and looks at standard sizes, mirrored legs, FIFO round trips and A→B→C→A cycles.
+2. **Stage 2: core tests** on the suspects. A1: self-trades. A2: pairs that depend on each other. A3: groups. Each test checks against a permutation null (makers shuffled within the same 5-minute window and side, 200 times), checks that ownership does not change (net ≤ 10%; for a group, also the group as a whole against the rest of the market), and looks at standard sizes, mirrored legs, FIFO round trips and A→B→C→A cycles.
 3. **Stage 3: false-positive checks**: market-maker profile, one-off transfer, hub dependence, directional flow, round-trip holding time and P&L, price against the prevailing price, timing. The same tests run on **control cases**.
-4. **Stage 4: verdict** per case (wash / monitor / not wash), with the reason. Then a trade-level review of every wash case (`findings/case_reviews/`).
+4. **Stage 4: verdict** per case (flagged / monitor / cleared), with the reason. A flag means the case should be reviewed as likely wash trading. Then a trade-level review of every flagged case (`findings/case_reviews/`).
 
 ## 4. Stage 1 results
 
@@ -50,13 +50,13 @@ Accounts inside the universe trade with each other in 98.0% of all volume. Most 
 
 ![pairs](report/figures/02_pairs_observed_vs_expected.png)
 
-Above, every circled point is a pair inside a wash case. They sit 10–65× above the chance line, while the main cloud of pairs follows lift ≈ 1.
+Above, every circled point is a pair inside a flagged case. They sit 10–65× above the chance line, while the main cloud of pairs follows lift ≈ 1.
 
-**Sensitivity** (`findings/06_sensitivity.csv`). The suspect count moves with the cut-offs: from 11 (90% universe, lift 5, excess 20%) to 130 (99%, lift 2, excess 5%). The **12 wash accounts remain suspects under every lift and excess-share setting at the 99% and 95% universe cuts**. At 90%, the pair 58 / 8240 drops out because the accounts fall below the volume cut-off, not because the evidence changes.
+**Sensitivity** (`findings/06_sensitivity.csv`). The suspect count moves with the cut-offs: from 11 (90% universe, lift 5, excess 20%) to 130 (99%, lift 2, excess 5%). The **12 flagged accounts remain suspects under every lift and excess-share setting at the 99% and 95% universe cuts**. At 90%, the pair 58 / 8240 drops out because the accounts fall below the volume cut-off, not because the evidence changes.
 
 ## 5. Findings
 
-### 5.1 G001: a ten-account wash ring (strong evidence)
+### 5.1 G001: a ten-account ring flagged as likely wash trading (strong evidence)
 
 ![network](report/figures/04_network.png)
 
@@ -68,7 +68,7 @@ Above, every circled point is a pair inside a wash case. They sit 10–65× abov
 | lift against expected volume / trades | 15× / 31× | ≥ 10 |
 | median member share inside the ring | 66% (range 64–74%) | ≥ 25% |
 | net position of each member inside the ring | **≤ 0.5%** of its ring volume | ≤ 10% |
-| net of the ring as a whole against the rest of the market | **0.000** (buys = sells to the unit) | supporting |
+| net of the ring as a whole against the rest of the market | **0.000** (buys = sells to the unit) | ≤ 10% |
 | size-matched (±10%) A→B→C→A cycles within 10 min | 88 | supporting |
 | FIFO round trips | 99.8% of volume matched, median holding 12 min, median member P&L 4.6 bps of volume | ≤ 1 h, ≤ 10 bps |
 | price vs prevailing (last trade by anyone else) | 0.8 bps median deviation (market baseline 1.7 bps) | at or inside baseline |
@@ -90,7 +90,7 @@ time (UTC)          price   qty    seller -> buyer
 
 The lots pass from member to member in bursts. They are similar in size, close in time and at one price. Ring fills are large (median 145 base) while the same accounts trade with outsiders in small fills (median 25). Every order that touches the ring holds exactly one ring fill, which makes up most of the order (median 79% of its size). In two-thirds of these orders the remainder fills against the big market makers. In other words, the taker fills against a fellow member's resting order first and then takes a little from the book. Fills within a timestamp are not ordered by price in this tape, so nothing is inferred from their sequence.
 
-**Behaviour.** The ring is active in 147 of the 167 hours that have any trades. It follows the market's daily rhythm (hour-of-day correlation 0.67) and its timing is not scripted: interval CV 2.95, and no strong preferred second (2× uniform, against 10× for P004). It trades less as the week goes on (316–379 ring trades a day on 21–23 Sep, 88–180 a day afterwards). Its outside volume, 254 k base over 6,317 trades, goes mostly to the five largest market makers (6233, 5914, 10416, 8168, 6994), and over the week the ring's combined net with them is **exactly zero**.
+**Behaviour.** The ring is active in 147 of the 167 hours that have any trades. It follows the market's daily rhythm (hour-of-day correlation 0.67) and its timing is not scripted: interval CV 2.95, and no strong preferred second (2× uniform, against 10× for P004). It trades less as the week goes on (316–379 ring trades a day on 21–23 Sep, 88–180 a day afterwards). Its outside volume, 254 k base over 6,317 trades, goes mostly (90%) to its five largest outside counterparties, all of them large market makers (6233, 5914, 10416, 8168, 6994). Over the week the ring's combined net against all outsiders is **exactly zero**.
 
 **Per account** (`findings/14_flagged_accounts.csv`):
 
@@ -111,10 +111,10 @@ The ten accounts look almost identical: similar size, ~100 counterparties, 32–
 
 **Alternative explanations considered.**
 - *Independent traders who happen to meet.* Ruled out statistically. The permutation null keeps every account's activity in each 5-minute window and only reassigns who meets whom. The largest of 200 shuffles produces 7.1 k base of ring volume, against 268 k observed.
-- *A market-making firm running ten sub-accounts that cross by accident* (no self-match prevention). Possible, but the beneficial owner would still be the same, so these trades would still be wash trades. The design also argues against accident: ring lots are ~6× the members' normal fill size, and the ring is exactly flat against the market.
+- *A market-making firm running ten sub-accounts that cross by accident* (no self-match prevention). Possible, but the beneficial owner would still be the same, so these trades would still count as wash trades. The design also argues against accident: ring lots are ~6× the members' normal fill size, and the ring is exactly flat against the market.
 - *Ten clients running the same third-party bot or copy-trading strategy.* This is the main alternative for a ring whose timing is not scripted. Shared strategies would put the accounts at similar prices at similar times, but they would not explain why the accounts are each other's counterparties 62 times more often than chance, why each is flat *within the ring*, or why the ring's net against everyone else is exactly zero. Linking the accounts (KYC, IP addresses, device, funding) would settle it.
 
-### 5.2 P004: a scripted wash pair (very strong evidence)
+### 5.2 P004: a scripted pair flagged as likely wash trading (very strong evidence)
 
 ![P004](report/figures/06_case_P004.png)
 
@@ -126,7 +126,7 @@ time (UTC)            price   qty  taker_side  taker  maker   position of 58
 2026-09-24 00:05:02  9.2900  19.1  SELL        8240   58        0.0
 2026-09-24 00:10:02  9.2302  19.3  SELL        8240   58      +19.3
 2026-09-24 00:14:55  9.2398  19.3  SELL          58   8240      0.0
-2026-09-24 00:19:57  9.2931  19.5  BUY         8240   58      +19.5
+2026-09-24 00:19:57  9.2931  19.5  BUY         8240   58      -19.5
 2026-09-24 00:25:01  9.2710  19.5  BUY           58   8240      0.0
 ```
 
@@ -136,11 +136,17 @@ time (UTC)            price   qty  taker_side  taker  maker   position of 58
 - Taker and maker roles alternate (58 takes 258 times, 8240 takes 216), so maker/taker volume is printed for both accounts.
 - Both accounts also trade with ~95 outsiders across the whole week, and **both are exactly flat over the week** (net 0.0).
 
-No legitimate explanation fits a fixed 5-minute cadence of reversed, identical lots that leaves no position, no P&L and no exposure. This is a textbook wash pair.
+We found no legitimate trading reason for a fixed 5-minute cadence of reversed, identical lots that leaves no position, no P&L and no exposure. The pattern matches a textbook wash pair.
+
+**Alternative explanations considered.**
+- *One operator running a bot across two of its own accounts* (for example, a market-making or test script without self-match prevention). This would explain the cadence, but the owner would be the same on both sides, so the trades would still count as wash trades.
+- *Two parties running a pre-arranged volume swap.* This fits the data equally well, and it is also wash trading under most venue rules.
+- *A venue-side test or system fault* that generated fills between two accounts. The 48-hour window with a clean start and stop is consistent with this. The venue's own logs would settle it.
+- Only account linkage (KYC, IP, device, funding) and the order history can tell these apart.
 
 ### 5.3 Cases examined and cleared
 
-| case | members | why it was surfaced | why it is not wash |
+| case | members | why it was surfaced | why it was cleared |
 |---|---|---|---|
 | G002 | 7458 + 2557, 4023, 8792 (similar one-sided pairs: 7738, 4968) | 7458 was hit far more than chance by these accounts | **one-way block orders**: 26 fills from 6 orders, each sweeping 7458's resting liquidity in one direction (net 100%); no flow comes back |
 | G003, G004, G010 | hubs 1878, 4022, 7710 (market-maker profile) | small accounts depend on one maker | **hub dependence**: one-way for the small accounts, a small part of the hub's book |
@@ -149,7 +155,7 @@ No legitimate explanation fits a fixed 5-minute cadence of reversed, identical l
 | G008 | 7 accounts around 8665 | many weak links | lift vs permutation 3×, members not flat |
 | G009 | 4 accounts | 21 trades | 4 orders, one direction |
 
-The wash accounts' links to the big market makers (6994 and 8168, lift 3–4) are another pattern that appears in the candidate list. They were not tested as pairs because they are one-sided: 8–12% of each ring member's volume, but under 0.5% of the market maker's.
+The flagged accounts' links to the big market makers (6994 and 8168, lift 3–4) are another pattern that appears in the candidate list. They were not tested as pairs because they are one-sided: 8–12% of each ring member's volume, but under 0.5% of the market maker's.
 
 ## 6. Validation
 
@@ -157,25 +163,25 @@ The wash accounts' links to the big market makers (6994 and 8168, lift 3–4) ar
 - **Seeds:** seeds 7, 11 and 23 give identical verdicts.
 - **Lift definition:** the A2/A3 test accepts either volume or trade-count lift (README, implementation choice 1). Using the plan's volume lift alone gives identical verdicts on this data.
 - **Synthetic self-check** (`tests/synthetic_check.py`): a tape with a planted wash pair, a planted 5-account ring and a legitimate one-way block buyer. The pipeline flags exactly the 7 planted accounts and not the block buyer.
-- **Manual review:** every trade of both wash cases is in `findings/case_reviews/`. The sub-pairs P001–P003 are three pairs of the G001 ring that also pass the pair test alone; they are not separate schemes.
+- **Manual review:** every trade of both flagged cases is in `findings/case_reviews/`. The sub-pairs P001–P003 are three pairs of the G001 ring that also pass the pair test alone; they are not separate cases.
 
 ![controls](report/figures/05_cases_vs_controls.png)
 
 ## 7. Strength of evidence and limitations
 
-**Strength.** P004 is as strong as trade data alone can be. G001 is strong: the statistics are unambiguous, and the flatness and circulation pattern have no legitimate reading. Ownership is the one open question, and only account data can answer it. Neither case is a borderline call under any cut-off tested.
+**Strength.** P004 is as strong as trade data alone can be. G001 is strong: the statistics are unambiguous, and we found no legitimate reading of the flatness and circulation pattern. Both remain flags for review: ownership is the open question, and only account data can answer it. Neither case is a borderline call under any cut-off tested.
 
 **Limitations.**
 - **Account ≠ owner.** Without KYC, IP, device or funding data, the analysis cannot prove common ownership or collusion. It shows trading that is consistent with no change in beneficial ownership.
 - **No order book or cancel data.** Spoofing and layering are out of scope. Wash trades that go through the public book in ways that do not leave a counterparty pattern (for example, across many anonymous accounts) are invisible.
 - **The random-matching null is simplified.** It ignores price-time priority, order sizes and price levels. Within a 5-minute window, two accounts quoting at the same level can meet more often than the null predicts. The thresholds (lift ≥ 10, mutual dependence, flatness) are set high to absorb this, and the controls confirm that ordinary market makers stay well below them.
 - **p-value floor.** With 200 permutations the smallest possible p is 0.005. Both cases sit at that floor; more permutations (`--permutations 2000`) would only tighten it.
-- **Coverage.** One pair, one venue, one week, with gaps on 21–23 Sep. Accounts below the 99% volume cut (8,437 small accounts, ~1% of volume) and accounts with < 20 trades are not screened, so small wash schemes among them would be missed. Cross-venue wash trading cannot be seen.
+- **Coverage.** One pair, one venue, one week, with gaps on 21–23 Sep. Accounts below the 99% volume cut (8,437 small accounts, ~1% of volume) and accounts with < 20 trades are not screened, so small wash patterns among them would be missed. Cross-venue wash trading cannot be seen.
 - **Small cases.** Pairs with fewer than 5 trades and groups that trade mostly with outsiders fall below the tests by design. These are the "one-off transfer" cases, which are not wash trading in the sense used here.
 
 ## 8. Recommended next steps
 
-1. Escalate G001 and P004. Request account linkage data for the 12 accounts (KYC, IP, device, deposit and withdrawal addresses) and their order and cancel history.
+1. Escalate G001 and P004 for review. Request account linkage data for the 12 accounts (KYC, IP, device, deposit and withdrawal addresses) and their order and cancel history.
 2. Check whether the 12 accounts benefit from volume-based programmes (fee tiers, rebates, competitions) during the week. That would confirm the motive.
 3. Run the same pipeline on adjacent weeks and other pairs (`README.md`, §2). P004 lasted only 48 hours, so the operator may be running it elsewhere or at other times.
 

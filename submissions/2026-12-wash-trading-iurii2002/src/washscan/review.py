@@ -14,8 +14,10 @@ def review_table(df: pd.DataFrame, members, oid) -> pd.DataFrame:
     mask = (df.taker.isin(members) & df.maker.isin(members) & (df.taker != df.maker)).to_numpy()
     d = df[mask].copy()
     other = df[~mask]
-    i = np.searchsorted(other.time.to_numpy(), d.time.to_numpy(), side="left") - 1
-    prev = np.where(i >= 0, other.price.to_numpy()[np.maximum(i, 0)], np.nan)
+    prev = np.full(len(d), np.nan)
+    if len(other):                                   # a tape with only the case's own trades has no reference
+        i = np.searchsorted(other.time.to_numpy(), d.time.to_numpy(), side="left") - 1
+        prev = np.where(i >= 0, other.price.to_numpy()[np.maximum(i, 0)], np.nan)
     out = pd.DataFrame({
         "trade_id": d.trade_id.to_numpy(),
         "time": d.time.to_numpy(),
@@ -57,6 +59,6 @@ def review_summary(t: pd.DataFrame) -> dict:
         "median_gap_s": float(t.gap_s.median()),
         "share_reversed_same_size": float(t.reversed_by_trade_id.notna().mean() * 2) if len(t) else np.nan,
         "median_abs_dev_bps": float(t.dev_bps.abs().median()),
-        "final_positions": {c[4:]: round(float(t[c].iloc[-1]), 6) for c in pos_cols},
-        "max_abs_position": {c[4:]: round(float(t[c].abs().max()), 6) for c in pos_cols},
+        "final_positions": {c[4:]: round(float(t[c].iloc[-1]), 6) if len(t) else 0.0 for c in pos_cols},
+        "max_abs_position": {c[4:]: round(float(t[c].abs().max()), 6) if len(t) else 0.0 for c in pos_cols},
     }

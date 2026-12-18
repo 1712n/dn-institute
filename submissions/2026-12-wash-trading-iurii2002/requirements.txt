@@ -1,4 +1,4 @@
-# Python >= 3.10. Versions used to produce the committed results:
+# Python >= 3.12. Versions used to produce the committed results:
 pandas==3.1.2
 numpy==2.5.5
 scipy==1.18.1

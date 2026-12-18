@@ -44,8 +44,18 @@ def expected_directed(df: pd.DataFrame) -> pd.DataFrame:
     return pd.concat(out).groupby(level=[0, 1]).sum().reset_index()
 
 
-def counterparty_map(df: pd.DataFrame, acc: pd.DataFrame, n_acc: int) -> pd.DataFrame:
-    """Undirected pair table: trades, volume, expected, lift, shares, net (§5.1)."""
+def expected_pairs(df: pd.DataFrame, n_acc: int) -> pd.DataFrame:
+    """Undirected expected volume (ev) and trades (en) by pair key, for every pair random matching
+    could produce, including pairs that never actually traded."""
+    e = expected_directed(df)
+    e = e[e.taker != e.maker]
+    e["key"] = pair_key(e.taker.to_numpy(), e.maker.to_numpy(), n_acc)
+    return e.groupby("key")[["ev", "en"]].sum()
+
+
+def counterparty_map(df: pd.DataFrame, acc: pd.DataFrame, n_acc: int,
+                     expected: pd.DataFrame | None = None) -> pd.DataFrame:
+    """Undirected pair table of pairs that traded: trades, volume, expected, lift, shares, net (§5.1)."""
     d = df[df.taker != df.maker]
     key = pair_key(d.taker.to_numpy(), d.maker.to_numpy(), n_acc)
     a_lo = np.minimum(d.taker, d.maker).to_numpy()
@@ -56,10 +66,7 @@ def counterparty_map(df: pd.DataFrame, acc: pd.DataFrame, n_acc: int) -> pd.Data
     p = obs.groupby("key").agg(trades=("qty", "size"), qty=("qty", "sum"), quote=("quote", "sum"),
                               signed=("signed", "sum"), orders=("order_id", "nunique"))
 
-    e = expected_directed(df)
-    e = e[e.taker != e.maker]
-    e["key"] = pair_key(e.taker.to_numpy(), e.maker.to_numpy(), n_acc)
-    e = e.groupby("key")[["ev", "en"]].sum()
+    e = expected_pairs(df, n_acc) if expected is None else expected
 
     p = p.join(e, how="left").fillna({"ev": 0.0, "en": 0.0})
     p["a"] = (p.index // n_acc).astype(int)
