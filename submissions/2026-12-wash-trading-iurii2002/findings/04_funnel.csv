@@ -1,0 +1,5 @@
+step,accounts_left,removed_because
+all accounts,10631,
+0. scope: focus universe & >= 20 trades,1896,outside universe or too few trades
+1. has >= 1 over-represented partner,180,trades evenly with the book
+2. excess share >= 10%,59,immaterial skew
