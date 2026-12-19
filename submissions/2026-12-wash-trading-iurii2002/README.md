@@ -46,7 +46,7 @@ verdicts: {"cleared": 9, "flagged": 5} | controls flagged: 0/60
    | `taker_side` | `BUY` or `SELL` (case-insensitive) |
    | `user_taker_id`, `user_maker_id` | account ids (integers or strings) |
 
-   If your columns have other names, map them in a JSON config (step 3). Rows with an invalid side, a non-positive price or quantity, or no timestamp are dropped and counted in `findings/00_data_quality.csv`.
+   If your columns have other names, map them in a JSON config (step 3). Rows with an invalid side, a non-positive price or quantity, or a missing or unparsable timestamp are dropped and counted in `findings/00_data_quality.csv`.
 
 2. **Run:**
    ```bash
@@ -115,7 +115,7 @@ load + validate ─► Stage 1 screen ─► Stage 2 core tests ─► Stage 3 F
 3. **Circulation cycles** allow ±10% size tolerance (`cycle_size_tol`). Exact-size cycles found none in the ring, where legs differ slightly.
 4. **Round-trip P&L** is the median |realised P&L| per member over that member's case volume (bps). The plan asks for "~zero P&L". The price change of a single lot over minutes mostly reflects market volatility, so it is not used for this test.
 5. **Group flat against the market** is a core test for groups, as the plan requires (net of the whole group against outsiders ≤ 10%). A group with no outside trades passes it.
-6. **Account ids** are read as text, used exactly as written (no trimming) and factorised internally, so string ids work too, `001` stays distinct from `1` and `desk` from ` desk`. Rows with a missing account id, side, time, or a missing, non-positive or infinite price or size are dropped and counted in `00_data_quality.csv`. Outputs always show the original ids.
+6. **Account ids** are read as text, used exactly as written (no trimming) and factorised internally, so string ids work too, `001` stays distinct from `1`, `desk` from ` desk`, and ids such as `NA` or `NULL` are accounts, not missing values. Rows with an empty account id, an invalid side, a missing or unparsable time, or a missing, non-positive or infinite price or size are dropped and counted in `00_data_quality.csv`. Outputs always show the original ids.
 
 ## 4. Output files
 

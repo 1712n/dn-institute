@@ -8,8 +8,10 @@ from .config import Config
 
 
 def load_trades(path: str, cfg: Config) -> tuple[pd.DataFrame, dict]:
-    # account ids are read as text, so "001" and "1" stay distinct accounts
-    raw = pd.read_csv(path, dtype={cfg.col_taker: str, cfg.col_maker: str})
+    # account ids are read as text, so "001" and "1" stay distinct accounts; no default NA markers,
+    # so ids such as "NA" or "NULL" stay accounts (empty fields still count as missing)
+    raw = pd.read_csv(path, dtype={cfg.col_taker: str, cfg.col_maker: str},
+                      keep_default_na=False, na_values=[""])
     need = [cfg.col_time, cfg.col_price, cfg.col_qty, cfg.col_side, cfg.col_taker, cfg.col_maker]
     missing = [c for c in need if c not in raw.columns]
     if missing:
@@ -17,7 +19,7 @@ def load_trades(path: str, cfg: Config) -> tuple[pd.DataFrame, dict]:
 
     df = pd.DataFrame({
         "trade_id": np.arange(len(raw)),               # row number in the source file
-        "time": pd.to_datetime(raw[cfg.col_time]),
+        "time": pd.to_datetime(raw[cfg.col_time], errors="coerce"),   # unparsable -> dropped below
         "price": pd.to_numeric(raw[cfg.col_price], errors="coerce").astype(float),
         "qty": pd.to_numeric(raw[cfg.col_qty], errors="coerce").astype(float),
         "side": raw[cfg.col_side].astype(str).str.upper().str.strip(),
@@ -32,6 +34,7 @@ def load_trades(path: str, cfg: Config) -> tuple[pd.DataFrame, dict]:
     bad_num = ~(np.isfinite(df["price"]) & np.isfinite(df["qty"]) & (df["price"] > 0) & (df["qty"] > 0))
     bad = ~df["side"].isin(["BUY", "SELL"]) | bad_num | df["time"].isna() | no_id
     qc["rows_dropped_invalid"] = int(bad.sum())
+    qc["rows_bad_time"] = int(df["time"].isna().sum())
     df = df[~bad].copy()
 
     # account ids -> compact integer codes (works for string ids too)

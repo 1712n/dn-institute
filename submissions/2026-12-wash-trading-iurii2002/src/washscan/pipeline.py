@@ -40,6 +40,9 @@ def run(data_path: str, out_dir: str, cfg: Config) -> dict:
     df, meta = load_trades(data_path, cfg)
     ids = meta["orig_ids"]
     n_acc = len(ids)
+    if not len(df):
+        raise SystemExit(f"no valid trades in {data_path}: all {meta['qc']['rows_in']} rows failed validation "
+                         f"(time, price, qty, side or account id); check the col_* names in the config")
     oid = lambda x: ids[np.asarray(x, dtype=int)]          # internal code -> original id
     acc = account_table(df)
     qc = meta["qc"]

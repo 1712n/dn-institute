@@ -21,18 +21,31 @@ from washscan.data import load_trades  # noqa: E402
 from washscan.review import review_summary, review_table  # noqa: E402
 
 
-def split_members(joined: str, lookup: dict) -> list[str]:
-    """Undo the space-joined member list of 12_case_verdicts.csv; ids that contain spaces are rebuilt
-    by joining tokens until they form a known id."""
-    out, cur = [], None
-    for tok in joined.split(" "):
-        cur = tok if cur is None else cur + " " + tok
-        if cur in lookup:
-            out.append(cur)
-            cur = None
-    if cur is not None:
+def split_members(joined: str, lookup: dict, size: int | None = None) -> list[str]:
+    """Undo the space-joined member list of 12_case_verdicts.csv. Ids may themselves contain spaces
+    ("desk " and "desk" are distinct), so every way of splitting the tokens into known ids is tried;
+    exactly one split with the case's size must remain."""
+    toks = joined.split(" ")
+    found = []
+
+    def walk(i, acc):
+        if len(found) > 1:
+            return
+        if i == len(toks):
+            if size is None or len(acc) == size:
+                found.append(list(acc))
+            return
+        for j in range(i + 1, len(toks) + 1):
+            cand = " ".join(toks[i:j])
+            if cand in lookup:
+                walk(j, acc + [cand])
+
+    walk(0, [])
+    if not found:
         sys.exit(f"cannot match member ids {joined!r} to the tape")
-    return out
+    if len(found) > 1:
+        sys.exit(f"member ids {joined!r} can be read more than one way; name them with --accounts")
+    return found[0]
 
 
 def main():
@@ -56,7 +69,7 @@ def main():
         row = cv[cv.case_id == a.case]
         if row.empty:
             sys.exit(f"case {a.case} not found")
-        orig = split_members(row.members.iloc[0], lookup)
+        orig = split_members(row.members.iloc[0], lookup, int(row["size"].iloc[0]))
         name = a.case
     else:
         orig, name = a.accounts, "accounts_" + "_".join(a.accounts)
