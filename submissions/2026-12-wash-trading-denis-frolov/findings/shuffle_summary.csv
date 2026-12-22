@@ -1,0 +1,4 @@
+test,observed,replicates,mean,q99,maximum,at_least
+direct,237,9999,8.28202820,16.00000000,20,0
+mirror,57,9999,2.09860986,6.00000000,9,0
+matched_only,57,9999,11.67736774,19.00000000,24,0
