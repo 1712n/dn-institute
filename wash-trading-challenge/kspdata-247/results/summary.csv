@@ -1,0 +1,11 @@
+rows,634866.0
+accounts,10631.0
+quote_turnover,429234828.53669
+self_trades,0.0
+identical_rows,6696.0
+eligible_pairs,804.0
+flagged_pairs,113.0
+flagged_quote_share,0.09804445716397114
+flagged_quote_share_dedup,0.09876129106942876
+timing_pairs_eligible,436.0
+taker_accounts_eligible,281.0
