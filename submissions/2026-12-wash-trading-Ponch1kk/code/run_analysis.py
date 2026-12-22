@@ -393,8 +393,15 @@ def main() -> None:
         G.add_edge(int(r["u1"]), int(r["u2"]), weight=r["total_quote"])
     comps = sorted(nx.connected_components(G), key=len, reverse=True)
 
-    c10_ids = sorted(list(comps[0])) if comps and len(comps[0]) == 10 else [248, 1515, 1818, 2935, 4476, 6435, 6524, 7375, 9812, 10189]
-    clone_ids = [273, 951, 1424, 1698, 5688, 6155, 6176, 8826]
+    c10_ids = sorted(list(comps[0])) if comps else []
+    clone_ids = sorted(
+        acc[
+            (acc["n_events"].between(18000, 24000)) &
+            (acc["n_counterparties"] >= 2500) &
+            (acc["net_to_gross"] < 0.005) &
+            (acc["taker_share"] < 0.10)
+        ]["user_id"].tolist()
+    )
 
     # Export suspicious_pairs.csv
     hl_out = hl_edges.sort_values("bilateral_min_quote", ascending=False)[[
@@ -417,9 +424,15 @@ def main() -> None:
         net_b = abs(float(sub_acc["net_base"].sum()))
         gross_b = float(sub_acc["total_base"].sum())
         net_to_gross = net_b / gross_b if gross_b > 0 else 0.0
-        exp_q = float(int_edges["expected_quote"].sum())
-        cluster_lift = int_q / exp_q if exp_q > 0 else 0.0
+        acc_s_map = acc.set_index("user_id")["vol_share"].to_dict()
+        exp_q_all_pairs = sum(
+            2.0 * acc_s_map[u] * acc_s_map[v] * total_quote
+            for i, u in enumerate(c_list) for v in c_list[i + 1:]
+        )
+        cluster_lift = int_q / exp_q_all_pairs if exp_q_all_pairs > 0 else 0.0
         pnl = float(sub_acc["mtm_pnl_quote"].sum())
+        single_counted_q = tot_q - int_q
+        single_counted_int_share = int_q / single_counted_q if single_counted_q > 0 else 0.0
         if len(c_list) == 10 or (len(c_list) == 2 and c_list == [58, 8240]):
             tier = "HIGH_CONFIDENCE_WASH"
         elif int_share >= 0.15:
@@ -432,10 +445,12 @@ def main() -> None:
             "account_ids": ";".join(map(str, c_list)),
             "internal_trades": int_trades,
             "internal_quote_vol": round(int_q, 2),
-            "internal_volume_share": round(int_share, 4),
+            "single_counted_total_quote": round(single_counted_q, 2),
+            "single_counted_internal_share": round(single_counted_int_share, 4),
+            "two_sided_internal_share": round(int_share, 4),
             "cluster_net_to_gross": round(net_to_gross, 6),
             "aggregate_lift": round(cluster_lift, 2),
-            "cluster_mtm_pnl_quote": round(pnl, 2),
+            "cluster_total_mtm_pnl_quote": round(pnl, 2),
             "confidence_tier": tier,
         })
     clusters_df = pd.DataFrame(cluster_rows)
@@ -495,10 +510,27 @@ def main() -> None:
 
     generate_figures(df, acc, pairs, c10_ids, clone_ids, fig_dir)
 
+    # Reproducible deduplication sensitivity and sharded MM internal lift check
+    raw_cols = ["time_exchange", "price", "base_amount", "taker_side", "user_taker_id", "user_maker_id"]
+    n_dup_involved = int(df.duplicated(subset=raw_cols, keep=False).sum())
+    df_dedup = df.loc[~dup_mask].copy()
+    c10_dedup_trades = int((df_dedup["user_taker_id"].isin(c10_set) & df_dedup["user_maker_id"].isin(c10_set)).sum())
+    p58_dedup_trades = int((((df_dedup["user_taker_id"] == 58) & (df_dedup["user_maker_id"] == 8240)) |
+                            ((df_dedup["user_taker_id"] == 8240) & (df_dedup["user_maker_id"] == 58))).sum())
+    clone_int_df = df[df["user_taker_id"].isin(clone_set) & df["user_maker_id"].isin(clone_set)]
+    clone_int_q = float(clone_int_df["quote_amount"].sum())
+    clone_tot_q = float(acc[acc["user_id"].isin(clone_set)]["total_quote"].sum())
+    acc_s_all = acc.set_index("user_id")["vol_share"].to_dict()
+    clone_exp_q = sum(2.0 * acc_s_all[u] * acc_s_all[v] * total_quote
+                      for i, u in enumerate(clone_ids) for v in clone_ids[i + 1:])
+    clone_lift = clone_int_q / clone_exp_q if clone_exp_q > 0 else 0.0
+
     # Print verification summary
     print("=== VERIFICATION SUMMARY ===")
-    print(f"Total trades: {total_trades:,} | Dedup trades: {total_trades - n_dups:,} (dups: {n_dups:,}, {n_dups/total_trades*100:.2f}%)")
-    print(f"Total quote volume: ${total_quote:,.2f} | Dup quote: ${dup_quote:,.2f} ({dup_quote/total_quote*100:.2f}%)")
+    print(f"Total trades: {total_trades:,} | Dedup trades: {total_trades - n_dups:,} (extra dups: {n_dups:,}, {n_dups/total_trades*100:.2f}%, involved rows: {n_dup_involved:,})")
+    print(f"Total quote volume: ${total_quote:,.2f} | Extra dup quote: ${dup_quote:,.2f} ({dup_quote/total_quote*100:.2f}%)")
+    print(f"Dedup sensitivity: CLUSTER_1 internal trades={c10_dedup_trades}, 58<->8240 trades={p58_dedup_trades}")
+    print(f"Sharded MM ({len(clone_ids)} accounts): internal_quote=${clone_int_q:,.2f} ({2*clone_int_q/clone_tot_q*100:.2f}% two-sided), Lift={clone_lift:.2f}x")
     print(f"Self-trades (taker == maker): {self_trades}")
     print(f"Unique accounts: {len(acc):,} | Unique pairs: {len(pairs):,}")
     print(f"High-lift Bonferroni-sig pairs exported: {len(hl_out)}")
