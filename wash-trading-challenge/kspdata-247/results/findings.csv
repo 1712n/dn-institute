@@ -1,0 +1,18 @@
+priority,account,pattern,quote,taker_fill_share,net_to_gross,top_counterparty,top_counterparty_share,avg_buy,avg_sell,alternative,confidence
+1,2224,"order sizes identical to the other account of 2224/8515, repeated side flips",1158032,0.986,0.0247,6233,0.2812,9.5847,9.5208,one strategy or owner splitting legitimate execution; copy trading; UI size preset,medium
+1,8515,"order sizes identical to the other account of 2224/8515, repeated side flips",867378,0.9563,0.0785,6233,0.2662,9.5518,9.3575,one strategy or owner splitting legitimate execution; copy trading; UI size preset,medium
+2,92,"76% of taker volume reversed within 10 min (baseline 12%), median lag 3s",415925,1.0,0.0,5914,0.1395,9.7216,9.7659,"scalping, stop-loss/take-profit, arbitrage with another venue",low
+2,923,"71% of taker volume reversed within 10 min (baseline 17%), median lag 221s",257642,1.0,0.0,5914,0.1737,10.4891,10.4878,"scalping, stop-loss/take-profit, arbitrage with another venue",low
+2,6099,"87% of taker volume reversed within 10 min (baseline 35%), median lag 2s",364867,0.9239,0.0,6233,0.124,9.6683,9.7257,"scalping, stop-loss/take-profit, arbitrage with another venue",low
+2,9427,"56% of taker volume reversed within 10 min (baseline 9%), median lag 152s",275228,1.0,0.0025,10416,0.1684,9.6102,9.6045,"scalping, stop-loss/take-profit, arbitrage with another venue",low
+2,5011,"33% of taker volume reversed within 10 min (baseline 4%), median lag 225s",665950,0.8446,0.0177,6233,0.1554,9.7389,9.7719,"scalping, stop-loss/take-profit, arbitrage with another venue",low
+2,6714,"37% of taker volume reversed within 10 min (baseline 8%), median lag 183s",485650,1.0,0.0079,10416,0.1326,9.1279,9.1011,"scalping, stop-loss/take-profit, arbitrage with another venue",low
+2,1676,"52% of taker volume reversed within 10 min (baseline 23%), median lag 1s",152552,1.0,0.0,76,0.1256,9.3002,9.3383,"scalping, stop-loss/take-profit, arbitrage with another venue",low
+2,9684,"35% of taker volume reversed within 10 min (baseline 7%), median lag 365s",134355,1.0,0.0274,5914,0.1623,9.263,9.2774,"scalping, stop-loss/take-profit, arbitrage with another venue",low
+2,24,"42% of taker volume reversed within 10 min (baseline 15%), median lag 280s",322719,1.0,0.0059,5914,0.1623,9.2287,9.2357,"scalping, stop-loss/take-profit, arbitrage with another venue",low
+2,7428,"35% of taker volume reversed within 10 min (baseline 10%), median lag 113s",169361,1.0,0.0056,10416,0.2108,9.363,9.369,"scalping, stop-loss/take-profit, arbitrage with another venue",low
+2,4905,"32% of taker volume reversed within 10 min (baseline 7%), median lag 221s",376636,0.9821,0.0119,10416,0.1398,9.2064,9.2818,"scalping, stop-loss/take-profit, arbitrage with another venue",low
+2,3498,"61% of taker volume reversed within 10 min (baseline 38%), median lag 163s",122310,1.0,0.0026,10416,0.1923,9.1481,9.131,"scalping, stop-loss/take-profit, arbitrage with another venue",low
+2,5548,"35% of taker volume reversed within 10 min (baseline 13%), median lag 114s",191557,1.0,0.0015,10416,0.1429,9.271,9.2651,"scalping, stop-loss/take-profit, arbitrage with another venue",low
+2,1789,"31% of taker volume reversed within 10 min (baseline 10%), median lag 158s",598935,0.9977,0.0084,6233,0.1421,9.0632,9.0435,"scalping, stop-loss/take-profit, arbitrage with another venue",low
+2,1131,"31% of taker volume reversed within 10 min (baseline 28%), median lag 243s",215268,1.0,0.0048,5212,0.0754,9.8092,9.8189,"scalping, stop-loss/take-profit, arbitrage with another venue",low
