@@ -1,0 +1,23 @@
+metric,value
+first,2026-09-21 00:00:02.652000
+last,2026-09-27 23:59:10.774000
+gap_end,2026-09-22 16:57:29.104000
+gap_seconds,9751.154
+makers,2838
+takers,9889
+accounts,10631
+flat,4715
+price_levels,15553
+sizes,11038
+min_price,8.52
+max_price,10.95
+median_price,9.3034
+min_base,0.1
+max_base,99122.2
+median_base,18.0
+mode_base,1.2
+mode_count,17840
+perfect_pairs,1
+cluster_shared,1
+buys,304691
+sells,330175
