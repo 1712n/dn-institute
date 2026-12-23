@@ -1,0 +1,2 @@
+rows,unique_accounts,distinct_timestamps,duplicated_rows,duplicate_quote,same_account_rows,gross_quote,screened_accounts,screened_pairs,screened_pair_quote,pair_offset_quote_10s,pair_offset_quote_60s,pair_offset_quote_300s,pair_offset_quote_330s
+634866,10631,261901,6696,3213511.89805000,0,429234828.53669000,2504,4680,227536750.40745002,1071218.45783000,5893949.04444000,16682340.30019000,17408782.22522000

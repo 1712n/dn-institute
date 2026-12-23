@@ -1,0 +1,3 @@
+time_exchange,side,fills,first_csv_line,last_csv_line,base_flow,vwap,outside_fills_within_1s,outside_median_within_1s,account_quote_share_over_reversal_window
+2026-09-22 12:30:58.107,SELL,79,170293,170371,-29838.50000000,9.07707271,25.00000000,9.09060000,0.36988604
+2026-09-22 12:31:20.788,BUY,110,171075,171184,29838.50000000,9.03885984,25.00000000,9.01090000,0.36988604

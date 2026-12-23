@@ -1,0 +1,2 @@
+accounts,internal_pairs,internal_fills,internal_quote,internal_same_pair_offset_quote_60s,external_quote,external_net_base,external_net_base_repeats_removed,external_repeated_rows,internal_repeated_rows,external_net_low,external_net_high,external_absolute_member_net_base,internal_member_offset_quote_share_60s,internal_member_offset_quote_share_330s
+10,45,1623,2539978.38946000,31391.65803000,2396918.24713000,0.00000000,738.40000000,125,0,-1471.40000000,883.20000000,39147.60000000,0.21886618,0.63647430
