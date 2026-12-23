@@ -1,61 +1,16 @@
 """Reproduce the investigation from the original issue #1236 CSV (Python 3.12)."""
 
 import argparse
-import csv
-import hashlib
+from bisect import bisect_left
 from collections import Counter, defaultdict, deque
-from datetime import datetime, timedelta
-from decimal import Decimal
-from itertools import groupby
 from pathlib import Path
 from typing import NamedTuple
 
 from figures import draw
+from flow import analyze_flows, transfer
+from tape import DAY, SPLIT, base, batches, lines, read_tape, timestamp, write_csv
 
-SHA256 = "4de240c561fbc8c87d929693bb0c2d849a7a4dc10607b1103d2ba1c05d2f4414"
-START = datetime(2026, 9, 21)
-DAY = 86_400_000
-SPLIT = 3 * DAY
 WINDOW = 2500
-
-
-class Fill(NamedTuple):
-    line: int
-    ms: int
-    price: int  # 0.0001 quote per base
-    qty: int  # signed taker change in tenths of a base unit
-    taker: int
-    maker: int
-
-
-def read_tape(path):
-    with path.open("rb") as f:
-        if hashlib.file_digest(f, "sha256").hexdigest() != SHA256:
-            raise ValueError("Expected the unmodified issue #1236 CSV. See README.md.")
-    tape = []
-    with path.open(newline="") as f:
-        rows = csv.reader(f)
-        next(rows)
-        for line, (stamp, price, size, side, taker, maker) in enumerate(rows, 2):
-            delta = datetime.fromisoformat(stamp) - START
-            ms = delta // timedelta(milliseconds=1)
-            p, q = Decimal(price) * 10000, Decimal(size) * 10
-            if (not stamp.endswith("0000") or ms < 0 or ms >= 7 * DAY
-                    or (tape and ms < tape[-1].ms) or side not in ("BUY", "SELL")
-                    or p != int(p) or q != int(q) or min(p, q) <= 0):
-                raise ValueError(f"Unexpected data at line {line}")
-            tape.append(Fill(line, ms, int(p), int(q) if side == "BUY" else -int(q),
-                             int(taker), int(maker)))
-    return tape
-
-
-def batches(tape):
-    # Rows for one taker need not be contiguous inside a timestamp.
-    for _, rows in groupby(tape, key=lambda x: x.ms):
-        groups = defaultdict(list)
-        for x in rows:
-            groups[x.taker, x.qty > 0].append(x)
-        yield from groups.values()
 
 
 def screen(groups, minimum=3, share=0.5):
@@ -117,7 +72,7 @@ def triangles(tape):
     """Every combination of three rows forming a directed cycle at one price in <=5 s."""
     recent = defaultdict(deque)
     for x in tape:
-        seller, buyer = (x.maker, x.taker) if x.qty > 0 else (x.taker, x.maker)
+        buyer, seller = transfer(x)
         history = recent[x.price]
         while history and x.ms - history[0][0].ms > 5000:
             history.popleft()
@@ -135,25 +90,6 @@ def triangles(tape):
         history.append((x, seller, buyer))
 
 
-def write_csv(path, columns, rows):
-    with path.open("w", encoding="utf-8", newline="") as f:
-        writer = csv.writer(f, lineterminator="\n")
-        writer.writerow(columns.split())
-        writer.writerows(rows)
-
-
-def lines(values):
-    return " ".join(map(str, values))
-
-
-def base(tenths):
-    return f"{tenths / 10:.1f}"
-
-
-def timestamp(ms):
-    return (START + timedelta(milliseconds=ms)).isoformat(timespec="milliseconds")
-
-
 def in_band(inside, outside):
     return 0 < outside * 2 <= inside <= outside * 20
 
@@ -165,9 +101,70 @@ def split_volume(group, members):
     return internal, inside, outside
 
 
+class BatchInfo(NamedTuple):
+    first_line: int
+    ms: int
+    qty: int
+    activity: int
+
+
+def match_controls(groups, members):
+    """Nearest unused outside batch with similar size, time and local trading activity."""
+    times = [g[0].ms for g in groups if g[0].taker not in members]
+    cases = []
+    pool = defaultdict(list)
+    for group in groups:
+        first = group[0]
+        if first.ms < SPLIT:
+            continue
+        levels = len({x.price for x in group})
+        if levels < 2:
+            continue
+        # Count outside taker batches in the minute preceding the search window.
+        end = first.ms - WINDOW
+        activity = bisect_left(times, end) - bisect_left(times, end - 60_000)
+        item = BatchInfo(first.line, first.ms, sum(abs(x.qty) for x in group), activity)
+        key = (first.qty > 0, levels)
+        if first.taker in members:
+            cases.append((key, item))
+        elif all(x.maker not in members for x in group):
+            pool[key].append(item)
+
+    used = set()
+    for key, case in cases:
+        candidates = (
+            other for other in pool[key]
+            if other.first_line not in used
+            and 2 * WINDOW <= abs(case.ms - other.ms) <= 30 * 60_000
+            and 2 * case.qty <= 3 * other.qty and 2 * other.qty <= 3 * case.qty
+            and other.activity <= 2 * case.activity and case.activity <= 2 * other.activity
+        )
+        control = min(candidates, key=lambda x: (abs(case.ms - x.ms), x.first_line), default=None)
+        if control is not None:
+            used.add(control.first_line)
+        yield key, case, control
+
+
+def write_controls(groups, members, before, after, out):
+    def fields(item):
+        if item is None:
+            return (None,) * 6
+        line = item.first_line
+        return (line, timestamp(item.ms), base(item.qty), item.activity,
+                before.get(line, (None,))[0], after.get(line, (None,))[0])
+
+    records = [("BUY" if side else "SELL", levels, *fields(case), *fields(control))
+               for (side, levels), case, control in match_controls(groups, members)]
+    write_csv(out / "controls.csv",
+              "side levels case_line case_time case_base case_activity case_prior_ms case_future_ms "
+              "control_line control_time control_base control_activity control_prior_ms control_future_ms",
+              records)
+
+
 def investigate(groups, members, out):
     before = references(groups, members, 1)
     after = references(groups, members, -1)
+    write_controls(groups, members, before, after, out)
     counts = defaultdict(Counter)
     evidence, mixed = [], []
     for group in groups:
@@ -261,7 +258,6 @@ def run(path, dest):
         print(period, len(data), min(ratios), max(ratios),
               "in band", sum(in_band(q, r) for _, q, r in data), "internal base",
               base(sum(q for _, q, _ in data)))
-    draw(dest, mixed, counts)
 
     for n, threshold in [(3, 0.5), (5, 0.5), (3, 2/3)]:
         selected = [(a, b) for a, b, ab, ba, floor, _ in pairs
@@ -281,6 +277,8 @@ def run(path, dest):
     print("excess repeats", len(tape) - sum(map(len, distinct)))
     print("deduplicated pairs", sum(x[-1] for x in eligible), "accounts", sorted(ids),
           "mixed in band", sum(sizes), "/", len(sizes))
+    analyze_flows(tape, members, distinct, out)
+    draw(dest, mixed, counts)
 
 
 if __name__ == "__main__":

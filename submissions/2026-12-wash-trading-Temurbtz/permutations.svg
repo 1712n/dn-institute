@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="480" viewBox="0 0 880 480" role="img">
+<title>How much base remains unmatched?</title><desc>Sep 24-27. Each bar spans the middle 95% of shuffles. The dot marks the median.</desc>
+<rect width="880" height="480" fill="white"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="32" y="42" font-size="24" fill="#142d43" text-anchor="start" font-weight="700">How much base remains unmatched?</text>
+<text x="32" y="72" font-size="16" fill="#42596e" text-anchor="start" font-weight="400">Sep 24-27. Each bar spans the middle 95% of shuffles. The dot marks the median.</text>
+<text x="32" y="124" font-size="16" fill="#142d43" text-anchor="start" font-weight="700">Fix side plus</text>
+<path d="M350.29105,137 L350.29105,382" stroke="#bd4b1c" stroke-width="2"/>
+<text x="350.29105" y="124" font-size="15" fill="#bd4b1c" text-anchor="middle" font-weight="700">Observed 2.27%</text>
+<path d="M263.0,137 L263.0,382" stroke="#dbe4ec" stroke-width="1"/>
+<text x="263.0" y="407" font-size="15" fill="#42596e" text-anchor="middle" font-weight="400">0%</text>
+<path d="M340.0,137 L340.0,382" stroke="#dbe4ec" stroke-width="1"/>
+<text x="340.0" y="407" font-size="15" fill="#42596e" text-anchor="middle" font-weight="400">2%</text>
+<path d="M417.0,137 L417.0,382" stroke="#dbe4ec" stroke-width="1"/>
+<text x="417.0" y="407" font-size="15" fill="#42596e" text-anchor="middle" font-weight="400">4%</text>
+<path d="M494.0,137 L494.0,382" stroke="#dbe4ec" stroke-width="1"/>
+<text x="494.0" y="407" font-size="15" fill="#42596e" text-anchor="middle" font-weight="400">6%</text>
+<path d="M571.0,137 L571.0,382" stroke="#dbe4ec" stroke-width="1"/>
+<text x="571.0" y="407" font-size="15" fill="#42596e" text-anchor="middle" font-weight="400">8%</text>
+<path d="M648.0,137 L648.0,382" stroke="#dbe4ec" stroke-width="1"/>
+<text x="648.0" y="407" font-size="15" fill="#42596e" text-anchor="middle" font-weight="400">10%</text>
+<path d="M725.0,137 L725.0,382" stroke="#dbe4ec" stroke-width="1"/>
+<text x="725.0" y="407" font-size="15" fill="#42596e" text-anchor="middle" font-weight="400">12%</text>
+<path d="M802.0,137 L802.0,382" stroke="#dbe4ec" stroke-width="1"/>
+<text x="802.0" y="407" font-size="15" fill="#42596e" text-anchor="middle" font-weight="400">14%</text>
+<text x="32" y="174" font-size="16" fill="#142d43" text-anchor="start" font-weight="400">Episode</text>
+<path d="M632.808131,169 L739.928606,169" stroke="#00796e" stroke-width="8"/>
+<circle cx="687.6789855" cy="169" r="7" fill="#142d43"/>
+<text x="751.928606" y="174" font-size="15" fill="#142d43" text-anchor="start" font-weight="400">11.03%</text>
+<text x="32" y="235" font-size="16" fill="#142d43" text-anchor="start" font-weight="400">Episode and taker</text>
+<path d="M411.69304450000004,230 L488.4181545,230" stroke="#00796e" stroke-width="8"/>
+<circle cx="449.449032" cy="230" r="7" fill="#142d43"/>
+<text x="500.4181545" y="235" font-size="15" fill="#142d43" text-anchor="start" font-weight="400">4.84%</text>
+<text x="32" y="296" font-size="16" fill="#142d43" text-anchor="start" font-weight="400">Five-minute interval</text>
+<path d="M498.94759650000003,291 L602.9858385,291" stroke="#00796e" stroke-width="8"/>
+<circle cx="550.6058955" cy="291" r="7" fill="#142d43"/>
+<text x="614.9858385" y="296" font-size="15" fill="#142d43" text-anchor="start" font-weight="400">7.47%</text>
+<text x="32" y="357" font-size="16" fill="#142d43" text-anchor="start" font-weight="400">Hour, taker and maker</text>
+<path d="M354.611443,352 L380.8612435,352" stroke="#00796e" stroke-width="8"/>
+<circle cx="368.85236199999997" cy="352" r="7" fill="#142d43"/>
+<text x="392.8612435" y="357" font-size="15" fill="#142d43" text-anchor="start" font-weight="400">2.75%</text>
+<text x="32" y="454" font-size="16" fill="#42596e" text-anchor="start" font-weight="400">Only quantities move. The participants and time of each trade stay fixed.</text>
+</g></svg>

@@ -1,5 +1,6 @@
 """Small standalone SVG plots, with no font or plotting package dependencies."""
 
+import csv
 from html import escape
 
 INK, GRAY, GRID = "#142d43", "#42596e", "#dbe4ec"
@@ -35,7 +36,7 @@ class Plot:
 
 
 def sizing(dest, mixed):
-    plot = Plot("An outside fill accompanies most internal trades",
+    plot = Plot("Outside quantities stay within two bounds",
                 f"Each dot represents one of {len(mixed):,} batches with both kinds of fill.")
     plot.text(78, 116, "Outside quantity (base)", color=INK, bold=True)
     for n in range(0, 301, 50):
@@ -83,6 +84,42 @@ def coverage(dest, counts):
     plot.save(dest / "coverage.svg")
 
 
+def permutations(dest):
+    with (dest / "findings" / "permutations.csv").open(newline="") as f:
+        results = list(csv.DictReader(f))
+    labels = {
+        "episode_side": "Episode",
+        "episode_side_taker": "Episode and taker",
+        "five_minutes_side": "Five-minute interval",
+        "hour_side_taker_maker": "Hour, taker and maker",
+    }
+    plot = Plot("How much base remains unmatched?",
+                "Sep 24-27. Each bar spans the middle 95% of shuffles. The dot marks the median.")
+
+    def point(share):
+        return 263 + 3850 * float(share)
+
+    plot.text(32, 124, "Fix side plus", color=INK, bold=True)
+    observed = float(results[0]["observed"])
+    x = point(observed)
+    plot.line(x, 137, x, 382, ORANGE, 2)
+    plot.text(x, 124, f"Observed {observed:.2%}", 15, ORANGE, "middle", bold=True)
+    for i in range(0, 15, 2):
+        x = point(i / 100)
+        plot.line(x, 137, x, 382)
+        plot.text(x, 407, f"{i}%", 15, anchor="middle")
+    for idx, row in enumerate(results):
+        y = 169 + 61 * idx
+        plot.text(32, y + 5, labels[row["strata"]], color=INK)
+        plot.line(point(row["q025"]), y, point(row["q975"]), y, TEAL, 8)
+        x = point(row["median"])
+        plot.elements.append(f'<circle cx="{x}" cy="{y}" r="7" fill="{INK}"/>')
+        plot.text(point(row["q975"]) + 12, y + 5, f'{float(row["median"]):.2%}', 15, INK)
+    plot.text(32, 454, "Only quantities move. The participants and time of each trade stay fixed.")
+    plot.save(dest / "permutations.svg")
+
+
 def draw(dest, mixed, counts):
     sizing(dest, mixed)
     coverage(dest, counts)
+    permutations(dest)

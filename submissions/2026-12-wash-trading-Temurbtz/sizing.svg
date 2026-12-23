@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="480" viewBox="0 0 880 480" role="img">
-<title>An outside fill accompanies most internal trades</title><desc>Each dot represents one of 1,086 batches with both kinds of fill.</desc>
+<title>Outside quantities stay within two bounds</title><desc>Each dot represents one of 1,086 batches with both kinds of fill.</desc>
 <rect width="880" height="480" fill="white"/>
 <g font-family="DejaVu Sans, sans-serif">
-<text x="32" y="42" font-size="24" fill="#142d43" text-anchor="start" font-weight="700">An outside fill accompanies most internal trades</text>
+<text x="32" y="42" font-size="24" fill="#142d43" text-anchor="start" font-weight="700">Outside quantities stay within two bounds</text>
 <text x="32" y="72" font-size="16" fill="#42596e" text-anchor="start" font-weight="400">Each dot represents one of 1,086 batches with both kinds of fill.</text>
 <text x="78" y="116" font-size="16" fill="#142d43" text-anchor="start" font-weight="700">Outside quantity (base)</text>
 <path d="M78,409.0 L798,409.0" stroke="#dbe4ec" stroke-width="1"/>
