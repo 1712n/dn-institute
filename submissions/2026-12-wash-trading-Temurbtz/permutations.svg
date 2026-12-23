@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="480" viewBox="0 0 880 480" role="img">
-<title>How much base remains unmatched?</title><desc>Sep 24-27. Each bar spans the middle 95% of shuffles. The dot marks the median.</desc>
+<title>Unmatched volume after shuffling trade sizes</title><desc>Sep 24-27. Bars show the middle 95% of the simulations. Dots mark the medians.</desc>
 <rect width="880" height="480" fill="white"/>
 <g font-family="DejaVu Sans, sans-serif">
-<text x="32" y="42" font-size="24" fill="#142d43" text-anchor="start" font-weight="700">How much base remains unmatched?</text>
-<text x="32" y="72" font-size="16" fill="#42596e" text-anchor="start" font-weight="400">Sep 24-27. Each bar spans the middle 95% of shuffles. The dot marks the median.</text>
-<text x="32" y="124" font-size="16" fill="#142d43" text-anchor="start" font-weight="700">Fix side plus</text>
+<text x="32" y="42" font-size="24" fill="#142d43" text-anchor="start" font-weight="700">Unmatched volume after shuffling trade sizes</text>
+<text x="32" y="72" font-size="16" fill="#42596e" text-anchor="start" font-weight="400">Sep 24-27. Bars show the middle 95% of the simulations. Dots mark the medians.</text>
+<text x="32" y="124" font-size="16" fill="#142d43" text-anchor="start" font-weight="700">Held fixed with side</text>
 <path d="M350.29105,137 L350.29105,382" stroke="#bd4b1c" stroke-width="2"/>
 <text x="350.29105" y="124" font-size="15" fill="#bd4b1c" text-anchor="middle" font-weight="700">Observed 2.27%</text>
 <path d="M263.0,137 L263.0,382" stroke="#dbe4ec" stroke-width="1"/>
@@ -39,5 +39,5 @@
 <path d="M354.611443,352 L380.8612435,352" stroke="#00796e" stroke-width="8"/>
 <circle cx="368.85236199999997" cy="352" r="7" fill="#142d43"/>
 <text x="392.8612435" y="357" font-size="15" fill="#142d43" text-anchor="start" font-weight="400">2.75%</text>
-<text x="32" y="454" font-size="16" fill="#42596e" text-anchor="start" font-weight="400">Only quantities move. The participants and time of each trade stay fixed.</text>
+<text x="32" y="454" font-size="16" fill="#42596e" text-anchor="start" font-weight="400">Each shuffle reassigns sizes among fills with the same taker side and the listed attributes.</text>
 </g></svg>

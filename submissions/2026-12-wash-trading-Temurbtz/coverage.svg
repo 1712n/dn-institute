@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="480" viewBox="0 0 880 480" role="img">
-<title>The same prices appear together earlier</title><desc>Multi-price batches, Sep 24-27. A match requires every price in one outside batch.</desc>
+<title>Timing of trades at the same prices</title><desc>Sep 24-27. A single outside batch must cover every price on the same taker side.</desc>
 <rect width="880" height="480" fill="white"/>
 <g font-family="DejaVu Sans, sans-serif">
-<text x="32" y="42" font-size="24" fill="#142d43" text-anchor="start" font-weight="700">The same prices appear together earlier</text>
-<text x="32" y="72" font-size="16" fill="#42596e" text-anchor="start" font-weight="400">Multi-price batches, Sep 24-27. A match requires every price in one outside batch.</text>
+<text x="32" y="42" font-size="24" fill="#142d43" text-anchor="start" font-weight="700">Timing of trades at the same prices</text>
+<text x="32" y="72" font-size="16" fill="#42596e" text-anchor="start" font-weight="400">Sep 24-27. A single outside batch must cover every price on the same taker side.</text>
 <text x="32" y="122" font-size="16" fill="#142d43" text-anchor="start" font-weight="700">Outside batch</text>
 <text x="302" y="122" font-size="16" fill="#00796e" text-anchor="start" font-weight="700">Ten accounts</text>
 <text x="606" y="122" font-size="16" fill="#42596e" text-anchor="start" font-weight="700">Other takers</text>
@@ -44,5 +44,5 @@
 <path d="M606,385 L764,385" stroke="#dbe4ec" stroke-width="17"/>
 <path d="M606,385 L606.773992429303,385" stroke="#42596e" stroke-width="17"/>
 <text x="843" y="390" font-size="15" fill="#42596e" text-anchor="end" font-weight="700">0.49%</text>
-<text x="32" y="454" font-size="16" fill="#42596e" text-anchor="start" font-weight="400">All bars run from 0 to 100%. Denominators are 487 and 22,455 batches.</text>
+<text x="32" y="454" font-size="16" fill="#42596e" text-anchor="start" font-weight="400">The ten accounts took at multiple prices in 487 batches. Other takers did so in 22,455.</text>
 </g></svg>

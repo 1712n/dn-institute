@@ -1,96 +1,79 @@
-# When trades cancel out, which accounts deserve review?
+# Wash trading review, September 21-27, 2026
 
-## Review decision
+Account 4476 traded 71,912.5 units with nine other accounts over the week. Its net sale to those nine was just 3.5 units. Against everyone else it sold a net 5,429.2. For [all ten accounts](findings/accounts.csv), the net change in base from trading with each other came to less than 0.5% of each account's internal turnover.
 
-I would request execution records for two cases in the [September 21-27 challenge data](https://github.com/1712n/dn-institute/issues/1236). Both show strong signs of coordination consistent with wash trading. The file also contains signs that trades may have been generated from other executions. Confirming that these orders reached a live book comes first.
+That much turnover with so little change in each account warrants a closer look. A separate pair, [58 and 8240](#accounts-58-and-8240), reversed every trade they made with each other.
 
-| Accounts | Base traded within the set | Why investigate |
-| --- | ---: | --- |
-| 248, 1515, 1818, 2935, 4476, 6435, 6524, 7375, 9812, 10189 | 268,427.3 | Their internal quantities nearly cancel over short sequences. Each set of prices they took appeared together in a single earlier outside batch. |
-| 58 and 8240 | 8,461.2 | All 237 reversals follow two rules governing which account takes liquidity and on which side. |
+## The last three trades inside the group
 
-Together these cases cover 2,097 executions and 0.611% of weekly base volume. This is a review queue. The share attributable to manipulation is unknown. Across 634,866 executions, 10,631 IDs and 45,302,999.9 base units, no single ID appeared on both sides of a fill.
+Start with lines 634847-634856 of the [challenge CSV](https://github.com/1712n/dn-institute/issues/1236). At 23:56:47.036 on September 27, account 8671 bought at 9.6909 and 9.6916. Less than a second later, 9812 sold 150.2 units to 4476 at 9.6909. Within another 1.417 seconds, base had moved from 4476 to 10189 and back to 9812.
 
-## Finding the ten accounts
-
-I grouped fills with the same timestamp, taker and taker side into a batch. The file has no order IDs, so a batch can contain several orders. Within batches with at least two makers, I summed each maker's fills before measuring its share of the batch.
-
-On September 21-23, [339 pairs](findings/pairs.csv) met in at least three such batches in each taker direction. In 42 pairs the partner supplied at least half the quantity every time they met in those batches. These pairs linked ten accounts. The lowest qualifying share was 66.67%. The closest excluded pair, 2667 and 4455, fell to 43.55%. Requiring five batches each way left 34 pairs and the same ten accounts.
-
-I kept the IDs fixed and examined [all their taker batches](findings/batches.csv). Each of the 1,623 batches involving a member as maker had exactly one internal fill. In 537 it stood alone. In the other 1,086, outside quantity was always between 5% and 50% of internal quantity. For an internal fill of 100 units the screen allowed up to 100 outside units. Even in the last four days, when no selection rule applied, the 395 mixed batches stayed between 5.05% and 49.84%.
-
-![Outside quantity against internal quantity in 1,086 batches, with lines at 5% and 50%.](sizing.svg)
-
-## Did the quantities offset just because the trade counts balanced?
-
-For each account I counted internal buys as +1 and sells as -1 regardless of size. Each time all ten counts returned to zero, I ended an episode. The 1,623 fills formed [215 non-overlapping episodes](findings/episodes.csv). Nothing in this rule requires similar sizes. On September 21, lines 15766, 15855 and 15858 balanced the counts but left 92.3 of 237.4 units unmatched.
-
-I measured the unmatched quantity by adding positive net base changes across members at the end of each episode. Adding signed changes instead would always give zero. Over September 24-27, the 102 episodes left 2,214.1 of 97,653.6 units unmatched, or 2.27%.
-
-I kept the 577 trades' times, participants, sides and episode boundaries fixed. If trade sizes were interchangeable within an episode on the same taker side, how often would they offset this closely? In [1,999 shuffles](findings/permutations.csv), the median unmatched share was 11.03% and none reached 2.27% or less.
-
-![Observed unmatched share versus four ways of reassigning quantities, with simulated medians and central 95% ranges.](permutations.svg)
-
-The result weakens as the comparison gets more specific. Keeping the same taker within the episode reduced the median to 4.84%. Keeping both counterparties, side and clock hour fixed left just 25 fills whose sizes could change. The median fell to 2.75%, with 10 of 1,999 shuffles at or below the observation. The evidence supports deliberate sizing or common risk management. A desk targeting inventory limits could also size trades this way.
-
-The [account totals](findings/accounts.csv) show why the distinction matters. Account 4476 traded 71,912.5 units internally and sold a net 3.5. Against outsiders it sold a net 5,429.2. The external trades changed its recorded position substantially.
-
-## A check on the origin of the prices
-
-For each batch I looked backward less than 2.5 seconds for one batch by a different taker on the same side containing every distinct price. Extra prices were allowed. I removed all rows touching the ten accounts from the reference pool and excluded equal timestamps.
-
-All 2,927 member taker batches matched, including 1,304 with only outside makers. Single prices can repeat on a stable book. The harder test was the [1,241 batches with multiple prices](findings/coverage.csv). All matched backward. Only six matched forward.
-
-![Earlier and later matches for multi-price batches on September 24-27.](coverage.svg)
-
-To check whether busy periods explained the result, I paired 342 of the last four days' 487 multi-price batches with [comparable outside batches](findings/controls.csv). I matched side and price count exactly, then required similar time, base quantity and recent trading activity. Median sizes were 135.25 and 132.0 units. Both sets had a median of 31 outside taker batches in the preceding comparison minute.
-
-Earlier price sets matched in 342 of 342 member batches and 5 of 342 controls. The remaining 145 cases lacked a suitable control. A strategy reacting to recent trades could explain some backward bias. The consistency across multiple price levels warrants checking how prices and timestamps entered the file.
-
-### One sequence to replay
-
-On September 27 at 23:56:47.036, account 8671 bought at 9.6909 and 9.6916 on lines 634847-634849. Three accounts then used those prices. Each internal leg printed at 9.6909.
-
-| Line | Base moves from | To | Internal base | Outside base bought in the batch at 9.6916 |
+| CSV line | Seller | Buyer | Units at 9.6909 | Additional units the buyer took from outsiders at 9.6916 |
 | ---: | ---: | ---: | ---: | ---: |
 | 634850 | 9812 | 4476 | 150.2 | 0 |
 | 634851 | 4476 | 10189 | 137.1 | 8.9 |
 | 634854 | 10189 | 9812 | 146.2 | 43.5 |
 
-The path closes in 1.417 seconds. The unequal quantities leave 13.1 units unmatched. All three batches point to the same earlier event, so the price evidence overlaps. Across the tape, four of eight [same-price three-account cycles within five seconds](findings/triangles.csv) had all trades tied in time. File order alone cannot establish a sequence in those four.
+The three internal trades left 4476 up 13.1 units, 10189 down 9.1 and 9812 down 4.0. The [same-price cycle search](findings/triangles.csv) found only eight three-account combinations within five seconds all week. Four took place at a single timestamp, so their order is unknowable.
 
-## A separate search for bilateral reversals
+The more frequent pattern was the reuse of prices. All three buyers above traded at prices that 8671 had just taken. Across the week, every time one of the ten took liquidity, a single outside taker had traded on the same side at every one of those prices less than 2.5 seconds earlier.
 
-I excluded the ten accounts and examined 108,337 pairs. I combined transfers in the same direction at one timestamp and set aside 50 pairs with opposing directions at a tied time. Each time the two accounts' buy and sell counts balanced, I checked if their quantities balanced exactly too. [159 pairs](findings/bilateral.csv) did this at least twice.
+## How the ten accounts were selected
 
-| Pair | Exact returns | Share of bilateral base in exact returns | Decision |
-| --- | ---: | ---: | --- |
-| 58 and 8240 | 237 | 100% | Request both order histories. |
-| 5487 and 10416 | 13 | 9.36% | Review the small taker trades separately. Most bilateral volume falls outside the pattern. |
-| 544 and 3892 | 8 | 91.32% | Deprioritize. Account 3892 always made liquidity and filled 55.6 units against 541 different accounts. |
+The file has no order IDs. A batch here means all fills with the same taker, side and exchange timestamp. It can include several orders.
 
-The [maker comparison](findings/roles.csv) illustrates how standard order sizes can produce exact offsets. With 58 and 8240 the stronger evidence is the order of the roles in [all 237 two-fill reversals](findings/reversals.csv).
+The selection used September 21-23. In batches with multiple makers, [339 pairs](findings/pairs.csv) met at least three times with each account taking from the other. In 42 pairs, the partner supplied at least half the batch quantity every time they met. These pairs linked 248, 1515, 1818, 2935, 4476, 6435, 6524, 7375, 9812 and 10189. Raising the minimum to five meetings each way left 34 pairs connecting the same ten accounts.
 
-- When the same account took both times, it always bought first and sold second. This happened 70 times on September 24 and 61 times on September 25.
-- When the taker changed, 8240 always took first and 58 second. This happened 50 times on September 24 and 56 times on September 25.
+Of the [1,623 batches with an internal fill](findings/batches.csv), 537 contained only that fill. In the other 1,086, the outside quantity fell between 5% and 50% of the internal quantity. The selection rule would have allowed up to 100%. The 395 mixed batches on September 24-27 stayed in a range of 5.05% to 49.84% with the account list already fixed.
 
-Reversing the base transfer requires a change of side or taker. It does not dictate which comes first. A scripted test or prearranged trading could produce that extra regularity. Order origin and ownership records would distinguish these explanations.
+![Outside versus internal quantity in the 1,086 batches that included both.](sizing.svg)
 
-## Would a common owner have made money?
+## How unusual were the price matches?
 
-I pooled each set separately as a scenario. Internal payments cancel and both sides can incur fees. Both sets ended flat in base on the original rows. These [cash changes](findings/cashflows.csv) include trades with outsiders and use quote units. The fee columns are hypothetical.
+A single price can persist on a quiet book. Of the group's 2,927 taker batches, [1,241 traded at multiple prices](findings/coverage.csv). All 1,241 had a match in the preceding 2.5 seconds. Looking ahead by the same amount gave six matches. Both searches excluded simultaneous trades and any reference fill involving the ten accounts. An outside batch could include extra prices.
 
-| Accounts | Before fees | 1 bp on takers only | 1 bp on each side |
+![Earlier and later matches for batches with multiple prices on September 24-27.](coverage.svg)
+
+Busy periods could give a taker more chances to repeat a set of prices. For September 24-27, the [comparison with other takers](findings/controls.csv) therefore used batches close in time, quantity and recent market activity, with the same side and number of prices. Of 487 group batches, 342 had a suitable comparison. All 342 had an earlier price match, as did just five of the 342 comparison batches. The other 145 group batches had no suitable control.
+
+A trader reacting to recent sweeps might hit the same levels again if liquidity replenished. The exchange can check whether those prices were still available when the orders arrived. In the opening example, three matches trace back to a single purchase by 8671. All three could also arise if the dataset used earlier executions as a source of prices for simulated trades.
+
+## How closely the quantities offset
+
+Count each internal buy as +1 and each sale as -1 for the account involved. End an episode as soon as all ten counts return to zero. This divides the week into [215 episodes](findings/episodes.csv) without using trade size to set their boundaries.
+
+Equal counts can leave substantial inventory. On September 21, account 1818 bought 140.5 units and sold 48.7 in a three-trade episode (lines 15766, 15855 and 15858). That left it holding 91.8 more units than it started with. Account 248 gained another 0.5 units. Adding those two increases gives 92.3 units unmatched out of 237.4 traded.
+
+Across the 102 episodes on September 24-27, only 2,214.1 of 97,653.6 units remained unmatched, or 2.27%. Reassigning quantities among fills with the same taker side in the same episode gave a median of 11.03%. None of [1,999 shuffles](findings/permutations.csv) left as little unmatched as the actual trades.
+
+![Observed unmatched volume and the results of four ways of shuffling quantities.](permutations.svg)
+
+Keeping both counterparties, the taker side and the clock hour fixed cut the median to 2.75%. In that test, 10 of 1,999 shuffles matched or beat the observed 2.27%. Only 25 of 577 fills could change size under those restrictions. The quantities appear coordinated, but a desk managing inventory across several accounts could also produce close offsets.
+
+## Accounts 58 and 8240
+
+The maker screen skips trades where a taker deals with just one maker. That would miss every trade between 58 and 8240. Of 108,337 pairs outside the ten, 50 had opposing transfers at a tied timestamp and were set aside. After combining same-direction fills at each timestamp, [159 pairs](findings/bilateral.csv) had at least two stretches where both the number of buys and sells and the quantities balanced exactly.
+
+Accounts 58 and 8240 did it 237 times in 474 fills. The next pair, 5487 and 10416, did it 13 times, covering only 9.36% of their mutual volume. The first four trades between 58 and 8240 on September 24 show how predictable their roles were.
+
+- On lines 396323 and 396743, 8240 bought 19.1 units from 58 and then sold them back. In all 131 reversals with the same taker, the buy came first.
+- On lines 396908 and 397002, 8240 sold 19.3 units to 58, then 58 sold the same amount back. In all 106 reversals where the taker changed, 8240 took first.
+
+Both rules held on [September 24 and 25](findings/reversals.csv). A fixed order size alone would be a poor reason to escalate. For example, 91.32% of volume between 544 and 3892 also fell in sequences that offset exactly. But 3892 was always a maker and traded its usual 55.6 units with [541 different accounts](findings/roles.csv). For 58 and 8240 the order of the roles makes prearrangement or a scripted test more plausible.
+
+## Fees and exposure
+
+Pooling the ten accounts separately from the pair gives an estimate of the cost to a common owner in each case. Within each set, internal payments cancel and both sides may incur fees. Both sets had zero net change in base over the week. The [cash flows](findings/cashflows.csv) below include outside trades. Fees are illustrative and amounts are in quote units.
+
+| Accounts | Before fees | 1 basis point on takers | 1 basis point on both sides |
 | --- | ---: | ---: | ---: |
 | Ten accounts | +81.50 | -395.82 | -666.19 |
 | 58 and 8240 | -1,927.33 | -1,943.11 | -1,960.23 |
 
-The ten would break even at a uniform charge of 0.109 basis points. The pair's pre-fee loss came from outside trades. The loss cannot be attributed to the reversals. Actual fees, rebates, rewards, starting positions and hedges elsewhere are unknown.
+The pair's pre-fee loss comes entirely from trades with outsiders. Actual fees, rebates and off-venue hedges are unknown.
 
-Identical rows could be distinct partial fills. Removing 6,696 repeats preserved the 42 qualifying pairs and all 1,086 quantity splits, but left the ten long 738.4 units. At that point the cash change alone cannot measure the result without valuing that inventory.
+The ten would break even at a uniform fee of 0.109 basis points. This calculation keeps repeated rows because they may represent distinct partial fills. Removing 6,696 exact repeats leaves the ten long 738.4 units, though the same 42 pairs qualify and all 1,086 quantity splits stay within bounds.
 
-## What would change the decision?
+The ten accounts traded 268,427.3 units internally and the pair traded 8,461.2. Together these represent 2,097 of 634,866 executions and 0.611% of the week's 45,302,999.9 base units. How much of that volume was artificial remains open. None of the 10,631 account IDs appeared on both sides of a single execution.
 
-Reconcile the cited lines with execution IDs, order entries and book updates. If these are simulated or replayed records, investigate the data process first. For live fills, check ownership links, shared order routing, prevention of self-matches and any volume incentives. Independent orders from unrelated owners would weaken the case. Repeated targeting of related accounts despite available prevention controls would strengthen it.
-
-The windows and tests followed exploration of this week. The date split measures persistence within the sample. The shuffles test specific sizing assumptions, and the controls cannot reproduce the order book. Neither provides a probability of misconduct. [Reproduction and methods](README.md) detail the assumptions and the overlap with earlier submissions.
+For the ten, check the execution sequence and book updates against the earlier price matches. For 58 and 8240, compare the order entry times and routing behind the two types of reversal. If the exchange confirms live orders, the next evidence to request is beneficial ownership, self-trade prevention settings and volume incentives. The [methods and reproduction notes](README.md) cover the limits of testing on a single week.

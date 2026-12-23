@@ -36,8 +36,8 @@ class Plot:
 
 
 def sizing(dest, mixed):
-    plot = Plot("Outside quantities stay within two bounds",
-                f"Each dot represents one of {len(mixed):,} batches with both kinds of fill.")
+    plot = Plot("Outside volume ranged from 5% to 50% of internal volume",
+                f"Each dot is one of {len(mixed):,} batches where a group member traded with both sets of makers.")
     plot.text(78, 116, "Outside quantity (base)", color=INK, bold=True)
     for n in range(0, 301, 50):
         y = 409 - .9 * n
@@ -59,8 +59,8 @@ def sizing(dest, mixed):
 
 
 def coverage(dest, counts):
-    plot = Plot("The same prices appear together earlier",
-                "Multi-price batches, Sep 24-27. A match requires every price in one outside batch.")
+    plot = Plot("Timing of trades at the same prices",
+                "Sep 24-27. A single outside batch must cover every price on the same taker side.")
     plot.text(32, 122, "Outside batch", color=INK, bold=True)
     for x, label, color in [(302, "Ten accounts", TEAL), (606, "Other takers", GRAY)]:
         plot.text(x, 122, label, color=color, bold=True)
@@ -80,7 +80,7 @@ def coverage(dest, counts):
             plot.text(x + 237, y + 5, f"{rate:.2%}", 15, color, "end", bold=True)
     n = counts["late", "members", "multi"]["total"]
     m = counts["late", "others", "multi"]["total"]
-    plot.text(32, 454, f"All bars run from 0 to 100%. Denominators are {n:,} and {m:,} batches.")
+    plot.text(32, 454, f"The ten accounts took at multiple prices in {n:,} batches. Other takers did so in {m:,}.")
     plot.save(dest / "coverage.svg")
 
 
@@ -93,13 +93,13 @@ def permutations(dest):
         "five_minutes_side": "Five-minute interval",
         "hour_side_taker_maker": "Hour, taker and maker",
     }
-    plot = Plot("How much base remains unmatched?",
-                "Sep 24-27. Each bar spans the middle 95% of shuffles. The dot marks the median.")
+    plot = Plot("Unmatched volume after shuffling trade sizes",
+                "Sep 24-27. Bars show the middle 95% of the simulations. Dots mark the medians.")
 
     def point(share):
         return 263 + 3850 * float(share)
 
-    plot.text(32, 124, "Fix side plus", color=INK, bold=True)
+    plot.text(32, 124, "Held fixed with side", color=INK, bold=True)
     observed = float(results[0]["observed"])
     x = point(observed)
     plot.line(x, 137, x, 382, ORANGE, 2)
@@ -115,7 +115,7 @@ def permutations(dest):
         x = point(row["median"])
         plot.elements.append(f'<circle cx="{x}" cy="{y}" r="7" fill="{INK}"/>')
         plot.text(point(row["q975"]) + 12, y + 5, f'{float(row["median"]):.2%}', 15, INK)
-    plot.text(32, 454, "Only quantities move. The participants and time of each trade stay fixed.")
+    plot.text(32, 454, "Each shuffle reassigns sizes among fills with the same taker side and the listed attributes.")
     plot.save(dest / "permutations.svg")
 
 
