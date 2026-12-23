@@ -1,0 +1,23 @@
+section,metric,value,notes
+DATA_AUDIT,total_trades,634866,7-day execution window: 2026-09-21 00:00:02 to 2026-09-27 23:59:10 UTC
+DATA_AUDIT,dataset_sha256_prefix,4de240c561fbc8c8,Matches expected=True
+DATA_AUDIT,unique_accounts,10631,"Takers=9889, Makers=2838, Both=2096"
+DATA_AUDIT,total_base_volume,45302999.9,"Total quote volume=$429,234,828.54, VWAP=9.4748"
+DATA_AUDIT,direct_self_trades_taker_eq_maker,0,Zero direct self-matches; consistent with exchange STP or upstream filtering
+DATA_AUDIT,exact_duplicate_excess_rows,6696,"Subset of 50,527 same-ms (ts,price,side,taker,maker) split fills; 0 exact dups inside Tier 1 cases"
+DATA_AUDIT,benford_quote_mad,0.0337,"Nonconforming due to popular fixed base clips (1.0-1.3, 5.0, 10-12) at price ~9-10; excluded as standalone wash signal"
+NULL_MODEL,stp_permutation_runs,500,"Stratified by (15m bucket x taker_side), strata=1316, self_fixes=1,277,164, unresolved=0"
+OFF_MARKET_CHECK,isolated_reverting_spikes_30bps_2s,102,90.2% occur on high-volatility days Sep 22-23; total implied shift=$876.24
+OFF_MARKET_CHECK,isolated_reverting_spikes_50bps_2s,35,Max isolated spike=133.8 bps; max 1-min median dev=224.9 bps
+OFF_MARKET_CHECK,repeated_off_market_pairs_ge3_distinct_ts,0,"Max distinct timestamps per pair=2, max pair fill count=4, max single-pair shift=$437.65; negative finding for repeated bilateral value transfer"
+CLOCKWORK_CONTROL,accounts_30s_clockwork_total,68,Directional TWAP (flatness<0.30)=19; two-sided (flatness>=0.80)=37 with only 11 intra-group fills
+FORENSICS,k10_exact_external_net_base,-0.0,"Across 6,317 external trades (254,241.4 base); exact zero pooled net balance"
+FORENSICS,pair_58_8240_sequential_matched_cycles,237/237,100% of sequential non-overlapping pairs match exact base_amount and reverse direction; median dt=300.04s
+SENSITIVITY_DEDUP,k10_intra_trades_and_15m_lift_dedup,1623 (45.74x),"1m lift=12.87x, 10s lift=5.01x (identical to raw)"
+SENSITIVITY_DEDUP,pair_58_8240_trades_and_15m_lift_dedup,474 (199.41x),"1m lift=12.99x, 10s lift=3.72x (identical to raw)"
+SENSITIVITY_DEDUP,c14_1s_lift_dedup,1.1,15m lift=3.74x collapses to 1s lift=1.10x
+SENSITIVITY_DEDUP,fleet8_15m_lift_dedup,0.25,"Under-represented vs chance (401 trades, 15m lift=0.25x)"
+SENSITIVITY_SPLIT,k10_first_vs_second_half_week,H1=1046 (50.5x) | H2=577 (39.3x),Persistent across all 7 days
+SENSITIVITY_SPLIT,pair_58_8240_first_vs_second_half_week,H1=0 | H2=474 (203.1x),Strictly confined to 48h episode Sep 24-25
+SENSITIVITY_SPLIT,fleet8_first_vs_second_half_week,H1=0 | H2=403 (0.23x),0 internal fills in H1; all 403 occur after Sep 25 09:18 taker switch
+SENSITIVITY_FDR,tier1_reciprocal_edges_by_fdr_cutoff,q<=0.01:46 | q<=0.001:46 | q<=1e-6:46,"All 45 K10 edges + (58,8240) remain intact even at q<=1e-6"
