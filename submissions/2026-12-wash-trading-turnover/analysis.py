@@ -1,4 +1,4 @@
-"""Measure how much buying and selling offsets within short time windows."""
+"""Screen the tape for offsetting turnover and linked accounts, and write the findings files."""
 
 import argparse
 from collections import deque
@@ -7,6 +7,9 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+
+import case_checks
+import linked_orders
 
 
 SOURCE_SHA256 = "4de240c561fbc8c87d929693bb0c2d849a7a4dc10607b1103d2ba1c05d2f4414"
@@ -22,7 +25,9 @@ QUOTE_SCALE = BASE_SCALE * PRICE_SCALE
 MIN_FILLS = 20
 CASE_ACCOUNTS = (2199, 367, 679)
 CASE_PAIRS = ((58, 8240), (2199, 6233), (367, 6233), (679, 7936))
-REFERENCE_GROUP = (248, 1515, 1818, 2935, 4476, 6435, 6524, 7375, 9812, 10189)
+REFERENCE_GROUP = case_checks.GROUPS["Ten accounts"]
+COPY_GROUP = (367, 1434, 3533)
+MIRROR_PAIR = (3044, 10228)
 
 
 def load_tape(path):
@@ -316,7 +321,20 @@ def clock_clip_check(pair_group):
     })
 
 
-def check_reference_group(tape, accounts, findings):
+def external_flow(tape, duplicate):
+    """Pooled external position of the ten accounts, with and without repeated rows."""
+    buys, sells = tape.buyer.isin(REFERENCE_GROUP), tape.seller.isin(REFERENCE_GROUP)
+    outside = tape.loc[buys ^ sells]
+    signed = outside["size"].where(buys, -outside["size"]) / BASE_SCALE
+    flow = pd.DataFrame({
+        "time_exchange": outside.time_exchange, "all_rows": signed.cumsum(),
+        "repeats_removed": signed.where(~duplicate.reindex(outside.index), 0.0).cumsum(),
+        "repeated_row": duplicate.reindex(outside.index),
+    })
+    return flow.round(1)
+
+
+def check_reference_group(tape, accounts, duplicate, findings):
     members = accounts.loc[accounts.account.isin(REFERENCE_GROUP)]
     internal = tape.loc[tape.a.isin(REFERENCE_GROUP) & tape.b.isin(REFERENCE_GROUP)]
     rows = []
@@ -332,6 +350,7 @@ def check_reference_group(tape, accounts, findings):
         summarize(group, horizons=(60,))[0]["offset_quote_60s"]
         for _, group in ip.groupby(["a", "b"])
     )
+    pooled = external_flow(tape, duplicate)
     overview = pd.DataFrame([{
         "accounts": len(REFERENCE_GROUP),
         "internal_pairs": internal[["a", "b"]].drop_duplicates().shape[0],
@@ -340,6 +359,10 @@ def check_reference_group(tape, accounts, findings):
         "internal_same_pair_offset_quote_60s": internal_pair_60,
         "external_quote": flows.external_gross_quote.sum(),
         "external_net_base": round(flows.external_net_base.sum(), 1),
+        "external_net_base_repeats_removed": pooled.repeats_removed.iloc[-1],
+        "external_repeated_rows": int(pooled.repeated_row.sum()),
+        "internal_repeated_rows": int(duplicate.reindex(internal.index).sum()),
+        "external_net_low": pooled.all_rows.min(), "external_net_high": pooled.all_rows.max(),
         "external_absolute_member_net_base": flows.external_net_base.abs().sum(),
         "internal_member_offset_quote_share_60s": (
             flows.internal_offset_quote_60s.sum() / flows.internal_gross_quote.sum()
@@ -350,7 +373,7 @@ def check_reference_group(tape, accounts, findings):
     }])
     csv(flows, findings, "reference_group_accounts")
     csv(overview, findings, "reference_group_overview")
-    return flows
+    return flows, overview.iloc[0], pooled
 
 
 def compare_makers(focal, background, keys):
@@ -367,8 +390,10 @@ def compare_makers(focal, background, keys):
     covered = int(eligible.focal.sum())
     if not np.isclose(expected.sum(), covered, rtol=1e-12, atol=1):
         raise ValueError("Maker expectations do not reconcile to covered turnover")
-    actual = focal.merge(eligible.reset_index()[keys], on=keys).groupby("user_maker_id").value.sum()
+    comparable = focal.merge(eligible.reset_index()[keys], on=keys).groupby("user_maker_id").value
+    actual, covered_fills = comparable.sum(), comparable.size()
     all_observed = focal.groupby("user_maker_id").value.sum()
+    all_fills = focal.groupby("user_maker_id").size()
     total = int(focal.value.sum())
     for maker, unfiltered in all_observed.items():
         amount = actual.get(maker, 0)
@@ -376,6 +401,7 @@ def compare_makers(focal, background, keys):
         yield {
             "maker": maker, "focal_quote": total / QUOTE_SCALE,
             "quote_coverage": ratio(covered, total), "comparable_buckets": len(eligible),
+            "all_fills": all_fills[maker], "covered_fills": covered_fills.get(maker, 0),
             "all_observed_quote": unfiltered / QUOTE_SCALE,
             "actual_covered_quote": amount / QUOTE_SCALE,
             "baseline_quote": comparison / QUOTE_SCALE,
@@ -427,6 +453,100 @@ def maker_baseline(tape, sessions, findings):
     ]
     csv(fills[["csv_line", *SOURCE_COLUMNS]], findings, "679_7936_final_burst")
     return comparison
+
+
+def fast_takers(accounts):
+    """Large taker accounts that reverse at least 80% of turnover inside a minute."""
+    fast = accounts.loc[accounts.taker_quote_share.ge(0.95) & accounts.gross_quote.ge(100_000)
+                        & accounts.offset_share_60s.ge(0.8)]
+    return fast[["account", "gross_quote", "fills", "distinct_times", "counterparties", "offset_share_60s",
+                 "offset_cashflow_60s", "offset_return_bps_60s"]].sort_values("offset_return_bps_60s")
+
+
+def case_files(tape, events, burst, group, tests, units, findings):
+    """Write one row per case, one per account and one per source trade."""
+    taker, maker = tape.user_taker_id, tape.user_maker_id
+
+    def between(ids):
+        return taker.isin(ids) & maker.isin(ids)
+
+    def either(ids):
+        return taker.isin(ids) | maker.isin(ids)
+
+    in_burst = taker.eq(679) & tape.time_exchange.between(burst.first_time, burst.last_time)
+    mirror = linked_orders.mirrored_orders(events, *MIRROR_PAIR)
+    in_mirror = (taker.eq(MIRROR_PAIR[1]) & tape.time_ns.isin(mirror.time_ns)) | (
+        taker.eq(MIRROR_PAIR[0]) & tape.time_ns.isin(mirror.lead_ns))
+    unit_window = taker.eq(5487) & tape["size"].eq(10)
+    synchronized = case_checks.GROUPS["Ten synchronized takers"]
+    makers = case_checks.GROUPS["Eight market makers"]
+    lift = tests.set_index("group").lift_same_minute
+    specs = (
+        ("A", "58 8240", "High", "Possible prearranged trading", between([58, 8240]), "#1237",
+         "237 of 237 two-fill blocks reverse the same quantity between the same IDs",
+         "Scheduled rebalancing or an integration test",
+         "Unrelated owners with independently placed orders"),
+        ("B", " ".join(map(str, REFERENCE_GROUP)), "High", "Possible common control",
+         between(REFERENCE_GROUP), "#1237, #1238",
+         f"All 45 pairs trade, {lift['Ten accounts']:.1f} times the expected count. External net is {group.external_net_base:.1f} base, or "
+         f"{group.external_net_base_repeats_removed:+.1f} with repeated rows removed",
+         "One desk routing inventory across subaccounts", "Separate mandates and inventory books"),
+        ("C", "679", "Medium", "End-of-week turnover", in_burst, "#1242",
+         f"Two flat round trips, {burst.share_of_tape_quote:.0%} of tape turnover in the window, "
+         f"cash flow {burst.cash_before_fees:,.0f}",
+         "A hedge leg or execution error at another venue", "Matching hedge records"),
+        ("D", "3044 10228", "Medium", "Mirrored orders through third parties", in_mirror, "#1241",
+         f"{len(mirror)} opposite orders of equal size inside three seconds, none in shifted controls",
+         "Hedging after a genuine fill", "Documented hedge instruction or separate owners"),
+        ("E", " ".join(map(str, COPY_GROUP)), "Low for wash trading, review the link",
+         "Copied orders on the same side", taker.isin(COPY_GROUP), "This report",
+         "Two accounts repeat 367's side within three seconds and never take the other side",
+         "Copy trading or one strategy on several accounts",
+         "Opposite positions held elsewhere, or a volume incentive paid to 367"),
+        ("F", "5487", "Low for wash trading, review order logs", "Rapid one-unit orders", unit_window, "#1237",
+         f"{units.unit_orders} orders of one unit with {units.side_changes_within_5s} side changes "
+         f"inside five seconds, net {units.net_base:.1f}",
+         "A probe or a faulty execution script", "Cancelled orders or price moves timed to the sale"),
+        ("G", " ".join(map(str, synchronized)), "Low for wash trading, review the link",
+         "Synchronized takers", between(synchronized), "#1237, #1242",
+         f"Internal trades are {lift['Ten synchronized takers']:.1f} times the expected count, and orders "
+         "close in time are on the same side", "One bot or signal on several accounts",
+         "Internal trades at times when the accounts disagree"),
+        ("H", " ".join(map(str, makers)), "Low for wash trading, check self-trade prevention",
+         "Market maker subaccounts", between(makers), "#1237, #1242",
+         f"Internal trades are {lift['Eight market makers']:.2f} times the expected count",
+         "One market maker quoting through eight accounts", "Internal trades above chance"),
+        ("I", "5968 7572", "Low, check order records", "Two block trades", between([5968, 7572]), "#1237",
+         "Two fills worth 1.36 million quote units against a maker active for 14 minutes",
+         "A large order meeting a public resting order", "An agreement made before the orders"),
+        ("J", "2199", "Closed", "Single profitable reversal", either([2199]), "This report",
+         "One round trip in 22.7 seconds as the market fell", "Short-term trading", "Repeated round trips"),
+    )
+    total, rows, people, trades = tape.value.sum(), [], [], []
+    for case, ids, priority, pattern, mask, source, evidence, benign, change in specs:
+        chosen = tape.loc[mask]
+        rows.append({
+            "case": case, "accounts": ids, "priority": priority, "pattern": pattern,
+            "first_time": chosen.time_exchange.iloc[0], "last_time": chosen.time_exchange.iloc[-1],
+            "trades": len(chosen), "quote": chosen.value.sum() / QUOTE_SCALE,
+            "share_of_tape_quote": chosen.value.sum() / total, "first_described_in": source,
+            "main_evidence": evidence, "ordinary_explanation": benign, "would_change_the_view": change,
+        })
+        for account in map(int, ids.split()):
+            own = tape.loc[either([account])]
+            inside = chosen.user_taker_id.eq(account) | chosen.user_maker_id.eq(account)
+            people.append({
+                "account": account, "case": case, "priority": priority,
+                "case_trades": int(inside.sum()), "case_quote": chosen.loc[inside, "value"].sum() / QUOTE_SCALE,
+                "week_trades": len(own), "week_quote": own.value.sum() / QUOTE_SCALE,
+                "week_net_base": own["size"].where(own.buyer.eq(account), -own["size"]).sum() / BASE_SCALE,
+            })
+        trades.append(chosen[["csv_line", *SOURCE_COLUMNS]].assign(case=case))
+    cases = pd.DataFrame(rows)
+    csv(cases, findings, "cases")
+    csv(pd.DataFrame(people), findings, "flagged_accounts")
+    csv(pd.concat(trades), findings, "flagged_trades")
+    return cases
 
 
 def csv(frame, output, name):
@@ -523,14 +643,43 @@ def run(tape, output):
     csv(session_table, findings, "case_sessions")
     clock = clock_clip_check(pair_groups.get_group((58, 8240)))
     csv(clock, findings, "58_8240_clip_check")
-    sweeps, reference = sell_buy_context(tape, findings)
-    group_flows = check_reference_group(bilateral, accounts, findings)
-    comparison = maker_baseline(bilateral, session_table, findings)
+    sell_buy_context(tape, findings)
+    group_flows, group, pooled = check_reference_group(bilateral, accounts, duplicate, findings)
+    maker_baseline(bilateral, session_table, findings)
+
+    events = linked_orders.order_events(tape)
+    scan = linked_orders.follower_scan(events)
+    links = linked_orders.describe_links(events, scan)
+    csv(scan, findings, "follower_scan")
+    csv(links, findings, "follower_links")
+    csv(linked_orders.group_links(tape, events, links), findings, "follower_groups")
+    csv(linked_orders.scan_sensitivity(tape, events), findings, "follower_sensitivity")
+    context = linked_orders.order_context(tape, events)
+    csv(context, findings, "order_context")
+    leader = linked_orders.leader_orders(tape, events)
+    csv(leader, findings, "367_orders")
+    csv(pd.DataFrame([linked_orders.session_bootstrap(leader)]), findings, "367_price_move")
+    burst_orders, burst = linked_orders.final_window(tape, events)
+    csv(burst_orders, findings, "679_final_orders")
+    csv(burst, findings, "679_final_window")
+    big = linked_orders.large_orders(events)
+    csv(big, findings, "large_orders")
+    fast = fast_takers(account_summary)
+    csv(fast, findings, "fast_takers")
+    tests = case_checks.group_tests(tape, events)
+    csv(tests, findings, "group_tests")
+    csv(case_checks.mirror_orders_table(events), findings, "3044_10228_orders")
+    csv(case_checks.outside_prints(tape), findings, "outside_prints")
+    csv(case_checks.outside_prints_by_account(tape), findings, "outside_prints_accounts")
+    units = case_checks.unit_orders(tape, events)
+    csv(units, findings, "5487_unit_orders")
+    csv(case_checks.block_trades(tape), findings, "5968_7572_blocks")
+    case_files(tape, events, burst.iloc[0], group, tests, units.iloc[0], findings)
 
     from charts import draw_figures
 
-    draw_figures(output / "figures", case_table, peers, limits, session_table, sweeps,
-                 reference, pair_summary, clock, group_flows, comparison)
+    draw_figures(output / "figures", events, links, fast, context, burst_orders, burst.iloc[0], big,
+                 pair_summary, clock, group, tests, group_flows, pooled)
 
     print(
         f"{len(tape):,} rows; {len(set(tape.buyer) | set(tape.seller)):,} accounts; "

@@ -1,0 +1,6 @@
+variant,window_seconds,shift_step_seconds,same_side_links,links_367,equal_size_reversal_links
+main,3,37,54,1434 3533,3044-10228
+window_2s,2,37,46,1434 3533,
+window_5s,5,37,67,1434 3533,3044-10228
+shift_61s,3,61,54,1434 3533,3044-10228
+repeats_removed,3,37,54,1434 3533,3044-10228 7458-10270
