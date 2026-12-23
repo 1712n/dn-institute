@@ -1,4 +1,4 @@
-"""Reproduce the execution-tape screens for DN Institute issue 1236."""
+"""Measure how much buying and selling offsets within short time windows."""
 
 import argparse
 from collections import deque
@@ -14,6 +14,7 @@ SOURCE_COLUMNS = [
     "time_exchange", "price", "base_amount", "taker_side",
     "user_taker_id", "user_maker_id",
 ]
+MATCH_COLUMNS = ["time_ns", "signed_size", "tick", "peer", "csv_line"]
 HORIZONS = (10, 60, 300, 330)
 BASE_SCALE = 10
 PRICE_SCALE = 10_000
@@ -39,6 +40,7 @@ def load_tape(path):
         raise ValueError("The source file is out of exchange-time order")
     tape["csv_line"] = np.arange(2, len(tape) + 2)
     tape["time_ns"] = tape.time_exchange.astype("int64")
+    # Use integer units for quantities and prices so partial matches stay exact.
     for source, name, scale in (
         ("base_amount", "size", BASE_SCALE), ("price", "tick", PRICE_SCALE)
     ):
@@ -50,6 +52,7 @@ def load_tape(path):
     taker_buys = tape.taker_side.eq("BUY")
     tape["buyer"] = np.where(taker_buys, tape.user_taker_id, tape.user_maker_id)
     tape["seller"] = np.where(taker_buys, tape.user_maker_id, tape.user_taker_id)
+    # Use the lower ID first so the same pair is counted once in either direction.
     tape["a"] = np.minimum(tape.buyer, tape.seller)
     tape["b"] = np.maximum(tape.buyer, tape.seller)
     tape["value"] = tape["size"] * tape.tick
@@ -57,54 +60,67 @@ def load_tape(path):
 
 
 def measure_offsets(rows, seconds, *, allow_ties=True, details=None):
-    """Match oldest eligible opposite fills and consume each quantity once."""
+    """Use the oldest unmatched quantity on the other side of each fill."""
     horizon = seconds * 1_000_000_000
     pending = {1: deque(), -1: deque()}
-    units = gross = cash = unchanged = same_peer = same_size = unit_ns = tied = 0
-    for now, signed_size, tick, peer, line in rows:
+    matched_units = 0
+    matched_quote = 0
+    net_cash = 0
+    same_price_quote = 0
+    same_peer_quote = 0
+    same_fill_size_quote = 0
+    quantity_time_ns = 0
+    same_timestamp_quote = 0
+    for now, signed_size, tick, peer, csv_line in rows:
         direction = 1 if signed_size > 0 else -1
-        remaining = abs(signed_size)
+        fill_size = abs(signed_size)
+        remaining = fill_size
         opposing = pending[-direction]
         while opposing and now - opposing[0][0] > horizon:
             opposing.popleft()
         while remaining and opposing:
-            then, opened, open_tick, open_peer, open_line, initial_size = opposing[0]
-            delay = now - then
+            open_time, open_remaining, open_tick, open_peer, open_line, open_size = opposing[0]
+            delay = now - open_time
             if not allow_ties and delay == 0:
                 break
-            matched = min(opened, remaining)
-            matched_gross = matched * (open_tick + tick)
-            matched_cash = matched * direction * (open_tick - tick)
-            units += matched
-            gross += matched_gross
-            cash += matched_cash
-            unit_ns += matched * delay
-            unchanged += matched_gross * (open_tick == tick)
-            same_peer += matched_gross * (open_peer == peer)
-            same_size += matched_gross * (matched == initial_size == abs(signed_size))
-            tied += matched_gross * (delay == 0)
+            matched = min(open_remaining, remaining)
+            both_legs_quote = matched * (open_tick + tick)
+            cashflow = matched * direction * (open_tick - tick)
+            matched_units += matched
+            matched_quote += both_legs_quote
+            net_cash += cashflow
+            quantity_time_ns += matched * delay
+            same_price_quote += both_legs_quote * (open_tick == tick)
+            same_peer_quote += both_legs_quote * (open_peer == peer)
+            same_fill_size_quote += both_legs_quote * (matched == open_size == fill_size)
+            same_timestamp_quote += both_legs_quote * (delay == 0)
             if details is not None:
                 details.append({
-                    "open_csv_line": open_line, "close_csv_line": line,
+                    "open_csv_line": open_line, "close_csv_line": csv_line,
                     "open_side": "SELL" if direction == 1 else "BUY",
                     "open_peer": open_peer, "close_peer": peer,
                     "open_price": open_tick / PRICE_SCALE, "close_price": tick / PRICE_SCALE,
                     "delay_seconds": delay / 1e9, "matched_base": matched / BASE_SCALE,
-                    "both_legs_quote": matched_gross / QUOTE_SCALE,
-                    "cashflow_before_fees": matched_cash / QUOTE_SCALE,
+                    "both_legs_quote": both_legs_quote / QUOTE_SCALE,
+                    "cashflow_before_fees": cashflow / QUOTE_SCALE,
                 })
-            opened -= matched
+            open_remaining -= matched
             remaining -= matched
-            if opened:
-                opposing[0][1] = opened
+            if open_remaining:
+                opposing[0] = (open_time, open_remaining, open_tick, open_peer, open_line, open_size)
             else:
                 opposing.popleft()
         if remaining:
-            pending[direction].append([now, remaining, tick, peer, line, abs(signed_size)])
+            pending[direction].append((now, remaining, tick, peer, csv_line, fill_size))
     return {
-        "matched_units": units, "matched_value": gross, "matched_cash": cash,
-        "same_price_value": unchanged, "same_peer_value": same_peer,
-        "same_fill_size_value": same_size, "delay_unit_ns": unit_ns, "tied_value": tied,
+        "matched_units": matched_units,
+        "matched_value": matched_quote,
+        "matched_cash": net_cash,
+        "same_price_value": same_price_quote,
+        "same_peer_value": same_peer_quote,
+        "same_fill_size_value": same_fill_size_quote,
+        "delay_unit_ns": quantity_time_ns,
+        "tied_value": same_timestamp_quote,
     }
 
 
@@ -113,21 +129,20 @@ def ratio(numerator, denominator):
 
 
 def summarize(group, *, allow_ties=True, horizons=HORIZONS, detail_at=None):
-    rows = list(group[["time_ns", "signed_size", "tick", "peer", "csv_line"]].itertuples(
-        index=False, name=None
-    ))
+    rows = list(group[MATCH_COLUMNS].itertuples(index=False, name=None))
     gross = int(group.value.sum())
     abs_size = int(group.signed_size.abs().sum())
     net = int(group.signed_size.sum())
-    same_taker = group.loc[group.is_taker, "value"].sum()
+    taker_quote = group.loc[group.is_taker, "value"].sum()
+    net_cash = -sum(signed_size * tick for _, signed_size, tick, _, _ in rows)
     out = {
         "fills": len(group), "distinct_times": group.time_ns.nunique(),
         "counterparties": group.peer.nunique(),
         "active_hours": group.time_exchange.dt.floor("h").nunique(),
         "gross_quote": gross / QUOTE_SCALE, "gross_base": abs_size / BASE_SCALE,
         "net_base": net / BASE_SCALE,
-        "net_cashflow_before_fees": -sum(row[1] * row[2] for row in rows) / QUOTE_SCALE,
-        "taker_quote_share": ratio(same_taker, gross),
+        "net_cashflow_before_fees": net_cash / QUOTE_SCALE,
+        "taker_quote_share": ratio(taker_quote, gross),
         "span_seconds": (rows[-1][0] - rows[0][0]) / 1e9,
         "first_time": group.time_exchange.iloc[0],
         "last_time": group.time_exchange.iloc[-1],
@@ -196,7 +211,7 @@ def screen(groups, keys):
 
 
 def peer_comparison(accounts):
-    """Descriptive peers matched on scale, activity and execution role."""
+    """Pick accounts with similar turnover and trading activity."""
     rows = []
     for case_id in CASE_ACCOUNTS:
         case = accounts.loc[accounts.account.eq(case_id)].iloc[0]
@@ -229,11 +244,10 @@ def peer_comparison(accounts):
 
 
 def capacity(group):
-    """Match base units with and without requiring each offset to use the same peer."""
-    fields = ["time_ns", "signed_size", "tick", "peer", "csv_line"]
-    unrestricted = measure_offsets(group[fields].itertuples(index=False, name=None), 60)
+    """Compare offsets across all trades with offsets within each counterparty."""
+    unrestricted = measure_offsets(group[MATCH_COLUMNS].itertuples(index=False, name=None), 60)
     bilateral_units = sum(
-        measure_offsets(peer[fields].itertuples(index=False, name=None), 60)["matched_units"]
+        measure_offsets(peer[MATCH_COLUMNS].itertuples(index=False, name=None), 60)["matched_units"]
         for _, peer in group.groupby("peer", sort=False)
     )
     unrestricted_units = unrestricted["matched_units"]
