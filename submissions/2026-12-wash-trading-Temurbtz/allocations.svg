@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="480" viewBox="0 0 880 480" role="img">
+<title>How often did the quantity split repeat?</title><desc>Sep 24-27. Both batches must use identical prices and have similar shares by price.</desc>
+<rect width="880" height="480" fill="white"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="32" y="42" font-size="24" fill="#142d43" text-anchor="start" font-weight="700">How often did the quantity split repeat?</text>
+<text x="32" y="72" font-size="16" fill="#42596e" text-anchor="start" font-weight="400">Sep 24-27. Both batches must use identical prices and have similar shares by price.</text>
+<text x="270" y="118" font-size="16" fill="#00796e" text-anchor="start" font-weight="700">Within 1%</text>
+<text x="32" y="180" font-size="16" fill="#142d43" text-anchor="start" font-weight="400">Only outside makers</text>
+<path d="M240,162 L653,162" stroke="#dbe4ec" stroke-width="17"/>
+<path d="M240,162 L648.102766798419,162" stroke="#00796e" stroke-width="17"/>
+<text x="673" y="167" font-size="15" fill="#00796e" text-anchor="start" font-weight="700">250/253 (98.8%)</text>
+<text x="32" y="274" font-size="16" fill="#142d43" text-anchor="start" font-weight="400">Both kinds of maker</text>
+<path d="M240,256 L653,256" stroke="#dbe4ec" stroke-width="17"/>
+<path d="M240,256 L264.70940170940173,256" stroke="#00796e" stroke-width="17"/>
+<text x="673" y="261" font-size="15" fill="#00796e" text-anchor="start" font-weight="700">14/234 (6.0%)</text>
+<text x="32" y="368" font-size="16" fill="#142d43" text-anchor="start" font-weight="400">Other takers</text>
+<path d="M240,350 L653,350" stroke="#dbe4ec" stroke-width="17"/>
+<path d="M240,350 L245.9,350" stroke="#00796e" stroke-width="17"/>
+<text x="673" y="355" font-size="15" fill="#00796e" text-anchor="start" font-weight="700">2/140 (1.4%)</text>
+<text x="460" y="118" font-size="16" fill="#bd4b1c" text-anchor="start" font-weight="700">Within 0.1%</text>
+<path d="M240,188 L653,188" stroke="#dbe4ec" stroke-width="17"/>
+<path d="M240,188 L625.2490118577075,188" stroke="#bd4b1c" stroke-width="17"/>
+<text x="673" y="193" font-size="15" fill="#bd4b1c" text-anchor="start" font-weight="700">236/253 (93.3%)</text>
+<path d="M240,282 L653,282" stroke="#dbe4ec" stroke-width="17"/>
+<path d="M240,282 L262.94444444444446,282" stroke="#bd4b1c" stroke-width="17"/>
+<text x="673" y="287" font-size="15" fill="#bd4b1c" text-anchor="start" font-weight="700">13/234 (5.6%)</text>
+<path d="M240,376 L653,376" stroke="#dbe4ec" stroke-width="17"/>
+<path d="M240,376 L240.0,376" stroke="#bd4b1c" stroke-width="17"/>
+<text x="673" y="381" font-size="15" fill="#bd4b1c" text-anchor="start" font-weight="700">0/140 (0.0%)</text>
+<text x="32" y="426" font-size="16" fill="#42596e" text-anchor="start" font-weight="400">The first two rows cover the ten accounts. The last excludes all ten from both sides.</text>
+<text x="32" y="452" font-size="16" fill="#42596e" text-anchor="start" font-weight="400">Only multi-price batches with a prior price match within 2.5 seconds enter this chart.</text>
+</g></svg>

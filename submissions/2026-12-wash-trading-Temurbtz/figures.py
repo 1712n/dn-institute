@@ -1,7 +1,9 @@
 """Small standalone SVG plots, with no font or plotting package dependencies."""
 
-import csv
 from html import escape
+
+from controls import STRATEGIES, WINDOWS
+from validate import read_rows
 
 INK, GRAY, GRID = "#142d43", "#42596e", "#dbe4ec"
 TEAL, ORANGE = "#00796e", "#bd4b1c"
@@ -32,7 +34,7 @@ class Plot:
         )
 
     def save(self, path):
-        path.write_text("\n".join(self.elements + ["</g></svg>", ""]), encoding="utf-8")
+        path.write_text("\n".join(self.elements + ["</g></svg>", ""]), encoding="utf-8", newline="\n")
 
 
 def sizing(dest, mixed):
@@ -85,8 +87,7 @@ def coverage(dest, counts):
 
 
 def permutations(dest):
-    with (dest / "findings" / "permutations.csv").open(newline="") as f:
-        results = list(csv.DictReader(f))
+    results = read_rows(dest, "permutations")
     labels = {
         "episode_side": "Episode",
         "episode_side_taker": "Episode and taker",
@@ -119,7 +120,56 @@ def permutations(dest):
     plot.save(dest / "permutations.svg")
 
 
+def comparison(dest):
+    rows = read_rows(dest, "control_sensitivity")
+    by_key = {(r["strategy"], int(r["window_ms"])): r for r in rows}
+    plot = Plot("Earlier price matches, group minus controls",
+                "Percentage point gap by lookback period, September 24-27. Each row uses fixed pairs.")
+    plot.text(32, 123, "Match rule", bold=True)
+    plot.text(233, 123, "Pairs", anchor="end", bold=True)
+    for i, ms in enumerate(WINDOWS):
+        plot.text(310 + 116*i, 123, f"{ms / 1000:g} s", anchor="middle", bold=True)
+    labels = ("Nearest in time", "Similar size/activity", "Within 5 minutes", "Wider limits", "No overlap")
+    for j, (key, label) in enumerate(zip(STRATEGIES, labels, strict=True)):
+        y = 163 + 55*j
+        plot.text(32, y + 5, label, 15, INK)
+        plot.text(233, y + 5, by_key[key, 2500]["pairs"], 15, INK, "end")
+        for i, ms in enumerate(WINDOWS):
+            gap = float(by_key[key, ms]["prior_gap_pp"])
+            x = 310 + i * 116
+            plot.elements.append(f'<rect x="{x-55}" y="{y-24}" width="110" height="48" '
+                                 f'fill="{TEAL}" opacity="{abs(gap) / 100:.3f}"/>')
+            plot.text(x, y + 6, f"{gap:.2f}", 17, "white" if gap > 70 else INK, "middle", True)
+    plot.text(32, 451, "No overlap keeps all batch times at least 10 seconds apart.")
+    plot.save(dest / "comparison.svg")
+
+
+def allocation_chart(dest):
+    rows = read_rows(dest, "allocations")
+    plot = Plot("How often did the quantity split repeat?",
+                "Sep 24-27. Both batches must use identical prices and have similar shares by price.")
+    for i, (label, key) in enumerate([("Within 1%", "within_1pct"), ("Within 0.1%", "within_0_1pct")]):
+        color = (TEAL, ORANGE)[i]
+        plot.text(270 + i * 190, 118, label, 16, color, bold=True)
+        groups = (("outside_only", "Only outside makers"), ("mixed", "Both kinds of maker"),
+                  ("other_takers", "Other takers"))
+        for j, (group, name) in enumerate(groups):
+            data = [r for r in rows if r["period"] == "late" and r["group"] == group]
+            n = sum(r[key] == "True" for r in data)
+            y = 162 + j * 94 + 26 * i
+            if i == 0:
+                plot.text(32, y + 18, name, 16, INK)
+            plot.line(240, y, 653, y, GRID, 17)
+            plot.line(240, y, 240 + 413 * n / len(data), y, color, 17)
+            plot.text(673, y + 5, f"{n}/{len(data)} ({n/len(data):.1%})", 15, color, bold=True)
+    plot.text(32, 426, "The first two rows cover the ten accounts. The last excludes all ten from both sides.")
+    plot.text(32, 452, "Only multi-price batches with a prior price match within 2.5 seconds enter this chart.")
+    plot.save(dest / "allocations.svg")
+
+
 def draw(dest, mixed, counts):
     sizing(dest, mixed)
     coverage(dest, counts)
     permutations(dest)
+    comparison(dest)
+    allocation_chart(dest)

@@ -1,6 +1,7 @@
 import unittest
 
-from analysis import in_band, match_controls, references, screen, triangles
+from analysis import compare_levels, in_band, references, screen, triangles
+from controls import match_controls
 from flow import episodes, imbalance, ledger, pair_resets, shuffle_sizes
 from tape import Fill, SPLIT, batches
 

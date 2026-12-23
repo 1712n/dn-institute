@@ -1,0 +1,5 @@
+case,disposition,accounts,fills,base,quote,market_base_share,signal,alternative,next_check,evidence
+A,escalate,248 1515 1818 2935 4476 6435 6524 7375 9812 10189,1623,268427.3,2539978.38946,0.005925155,Low residual inventory and repeated price allocations,Shared inventory management or simulated fills,Reconcile exchange sequences and order origins,batches.csv
+B,escalate,58 8240,474,8461.2,78900.29747,0.000186769,Exact reversals with consistent taker order,Scheduled test or inserted trades,"Check parent orders, routing and common control",reversals.csv
+comparison,defer pair escalation,5487 10416,141,1110.7,11493.29560,0.000024517,13 exact offsets,Small repeated taker orders,Check concentration across counterparties,bilateral.csv
+comparison,defer pair escalation,544 3892,27,1461.2,14984.16244,0.000032254,8 exact offsets,Standard maker lot across many peers,Check concentration across counterparties,bilateral.csv

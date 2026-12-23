@@ -5,7 +5,8 @@ from itertools import groupby
 from random import Random
 from statistics import median, quantiles
 
-from tape import SPLIT, base, lines, timestamp, write_csv
+from timing import outside_prints, write_timing
+from tape import DAY, SPLIT, base, lines, timestamp, write_csv
 
 
 def transfer(row):
@@ -106,11 +107,12 @@ def analyze_episodes(internal, out):
         tails = sum(x <= observed for x in draws)
         cuts = quantiles(draws, n=40, method="inclusive")
         rates = [observed, cuts[0], median(draws), cuts[-1]]
+        tail = (tails + 1) / (len(draws) + 1)
         summary.append((label, len(late), sum(map(len, late)), movable, len(draws),
                         *(f"{x / gross:.8f}" for x in rates), tails,
-                        f"{(tails + 1) / (len(draws) + 1):.6f}"))
+                        f"{tail:.6f}", f"{min(1, len(strata) * tail):.6f}"))
     write_csv(out / "permutations.csv",
-              "strata episodes fills movable trials observed q025 median q975 at_or_below tail_fraction",
+              "strata episodes fills movable trials observed q025 median q975 at_or_below tail_fraction bonferroni_4",
               summary)
 
 
@@ -138,27 +140,43 @@ def pair_resets(rows):
     return events, closed, exact, exact_qty
 
 
-def bilateral_screen(tape, members, out):
+def bilateral_screen(tape, members, out, references):
     pairs = defaultdict(list)
     for x in tape:
         if x.taker not in members and x.maker not in members and x.taker != x.maker:
             pairs[tuple(sorted((x.taker, x.maker)))].append(x)
+    # Reset per-pair counts at the split. The suffix cannot complete an earlier sequence.
+    ranking = []
+    samples = [("full", 0, 7 * DAY), ("through_24", 0, 4 * DAY), ("from_25", 4 * DAY, 7 * DAY)]
+    for label, start, end in samples:
+        leaders = []
+        ambiguous = total = 0
+        for ids, rows in pairs.items():
+            selected = rows if label == "full" else [x for x in rows if start <= x.ms < end]
+            if not selected:
+                continue
+            total += 1
+            stats = pair_resets(selected)
+            if stats is None:
+                ambiguous += 1
+            elif stats[2] >= 2:
+                leaders.append((*ids, *stats))
+        leaders.sort(key=lambda r: (-r[4], r[0], r[1]))
+        ranking.append((label, total, ambiguous, len(leaders), *leaders[0][:2], leaders[0][4],
+                        leaders[1][4]))
+        if label == "full":
+            full = leaders
+    write_csv(out / "pair_screen.csv",
+              "period pairs ambiguous repeated a b exact_returns runner_up", ranking)
     results = []
-    ambiguous = 0
-    for (a, b), rows in pairs.items():
-        stats = pair_resets(rows)
-        if stats is None:
-            ambiguous += 1
-            continue
-        events, closed, exact, offset = stats
-        if exact >= 2:
-            gross = sum(abs(x.qty) for x in rows)
-            results.append((a, b, events, closed, exact, base(offset), base(gross),
-                            f"{offset / gross:.8f}", lines(x.line for x in rows)))
-    results.sort(key=lambda r: (-r[4], r[0], r[1]))
-    print("outside pairs", len(pairs), "ambiguous", ambiguous, "repeated exact", len(results))
+    for a, b, events, closed, exact, offset in full:
+        rows = pairs[a, b]
+        gross = sum(abs(x.qty) for x in rows)
+        results.append((a, b, events, closed, exact, base(offset), base(gross),
+                        f"{offset / gross:.8f}", lines(x.line for x in rows),
+                        len(rows), sum(x.line in references for x in rows)))
     write_csv(out / "bilateral.csv",
-              "a b events count_returns exact_returns exact_base gross_base exact_share lines", results)
+              "a b events count_returns exact_returns exact_base gross_base exact_share lines fills coincident", results)
 
     profiles(tape, results[:3], out)
     a, b = results[0][:2]
@@ -220,7 +238,9 @@ def ledger(tape, ids):
 
 def analyze_flows(tape, members, distinct, out):
     analyze_episodes([x for x in tape if x.taker in members and x.maker in members], out)
-    pair = bilateral_screen(tape, members, out)
+    references = outside_prints(tape)
+    pair = bilateral_screen(tape, members, out, references)
+    write_timing(tape, pair, out, references)
     rows = []
     for name, ids in [("members", members), ("pair", pair)]:
         for sample, data in [("all", tape), ("distinct", (x for group in distinct for x in group))]:
@@ -232,3 +252,4 @@ def analyze_flows(tape, members, distinct, out):
     write_csv(out / "cashflows.csv",
               "cohort sample net_base internal_quote taker_quote maker_quote pre_fee_cash "
               "taker_1bp both_1bp taker_1bp_maker_rebate_1bp break_even_bp", rows)
+    return pair

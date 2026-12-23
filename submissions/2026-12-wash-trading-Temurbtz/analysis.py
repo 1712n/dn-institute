@@ -1,25 +1,29 @@
 """Reproduce the investigation from the original issue #1236 CSV (Python 3.12)."""
 
 import argparse
-from bisect import bisect_left
 from collections import Counter, defaultdict, deque
 from pathlib import Path
-from typing import NamedTuple
+from tempfile import TemporaryDirectory
 
+from controls import WINDOWS, write_controls
 from figures import draw
 from flow import analyze_flows, transfer
+from report import write_report
+from validate import compare_outputs, validate_outputs
 from tape import DAY, SPLIT, base, batches, lines, read_tape, timestamp, write_csv
 
 WINDOW = 2500
 
 
-def screen(groups, minimum=3, share=0.5):
+def screen(groups, minimum=3, share=0.5, start=0, end=SPLIT):
     """Return both directions' evidence for every sufficiently active unordered pair."""
     counts = Counter()
     floors = defaultdict(lambda: 1.0)
     for group in groups:
-        if group[0].ms >= SPLIT:
+        if group[0].ms >= end:
             break
+        if group[0].ms < start:
+            continue
         sizes = Counter()
         for x in group:
             sizes[x.maker] += abs(x.qty)
@@ -43,7 +47,7 @@ def screen(groups, minimum=3, share=0.5):
     return eligible, members
 
 
-def references(groups, members, direction):
+def references(groups, members, direction, window=WINDOW):
     """Closest distinct-time batch covering all prices, with member rows removed."""
     index = defaultdict(deque)
     matches = {}
@@ -53,7 +57,7 @@ def references(groups, members, direction):
         prices = {x.price for x in group}
         # A superset must contain the lowest price. Index references at every level.
         candidates = index[side, min(prices)]
-        while candidates and direction * (first.ms - candidates[0][0]) >= WINDOW:
+        while candidates and direction * (first.ms - candidates[0][0]) >= window:
             candidates.popleft()
         for ms, taker, levels, lines in reversed(candidates):
             if ms != first.ms and taker != first.taker and prices <= levels:
@@ -101,71 +105,31 @@ def split_volume(group, members):
     return internal, inside, outside
 
 
-class BatchInfo(NamedTuple):
-    first_line: int
-    ms: int
-    qty: int
-    activity: int
+def compare_levels(group, reference):
+    """Compare fractions of total quantity at each price, ignoring within-time order."""
+    def profile(rows):
+        amounts = Counter()
+        for x in rows:
+            amounts[x.price] += abs(x.qty)
+        return amounts
+
+    a, b = profile(group), profile(reference)
+    qa, qb = a.total(), b.total()
+    shared = {x.maker for x in group} & {x.maker for x in reference}
+    # Total variation. Use cross products for exact inclusive cutoff decisions.
+    numerator = sum(abs(a[p] * qb - b[p] * qa) for p in a.keys() | b.keys())
+    denominator = 2 * qa * qb
+    same = a.keys() == b.keys()
+    return (base(qa), base(qb), same, len(shared), f"{numerator / denominator:.9f}",
+            same and 100 * numerator <= denominator, same and 1000 * numerator <= denominator)
 
 
-def match_controls(groups, members):
-    """Nearest unused outside batch with similar size, time and local trading activity."""
-    times = [g[0].ms for g in groups if g[0].taker not in members]
-    cases = []
-    pool = defaultdict(list)
-    for group in groups:
-        first = group[0]
-        if first.ms < SPLIT:
-            continue
-        levels = len({x.price for x in group})
-        if levels < 2:
-            continue
-        # Count outside taker batches in the minute preceding the search window.
-        end = first.ms - WINDOW
-        activity = bisect_left(times, end) - bisect_left(times, end - 60_000)
-        item = BatchInfo(first.line, first.ms, sum(abs(x.qty) for x in group), activity)
-        key = (first.qty > 0, levels)
-        if first.taker in members:
-            cases.append((key, item))
-        elif all(x.maker not in members for x in group):
-            pool[key].append(item)
-
-    used = set()
-    for key, case in cases:
-        candidates = (
-            other for other in pool[key]
-            if other.first_line not in used
-            and 2 * WINDOW <= abs(case.ms - other.ms) <= 30 * 60_000
-            and 2 * case.qty <= 3 * other.qty and 2 * other.qty <= 3 * case.qty
-            and other.activity <= 2 * case.activity and case.activity <= 2 * other.activity
-        )
-        control = min(candidates, key=lambda x: (abs(case.ms - x.ms), x.first_line), default=None)
-        if control is not None:
-            used.add(control.first_line)
-        yield key, case, control
-
-
-def write_controls(groups, members, before, after, out):
-    def fields(item):
-        if item is None:
-            return (None,) * 6
-        line = item.first_line
-        return (line, timestamp(item.ms), base(item.qty), item.activity,
-                before.get(line, (None,))[0], after.get(line, (None,))[0])
-
-    records = [("BUY" if side else "SELL", levels, *fields(case), *fields(control))
-               for (side, levels), case, control in match_controls(groups, members)]
-    write_csv(out / "controls.csv",
-              "side levels case_line case_time case_base case_activity case_prior_ms case_future_ms "
-              "control_line control_time control_base control_activity control_prior_ms control_future_ms",
-              records)
-
-
-def investigate(groups, members, out):
-    before = references(groups, members, 1)
-    after = references(groups, members, -1)
+def investigate(tape, groups, members, out):
+    before = references(groups, members, 1, max(WINDOWS))
+    after = references(groups, members, -1, max(WINDOWS))
     write_controls(groups, members, before, after, out)
     counts = defaultdict(Counter)
+    allocations = []
     evidence, mixed = [], []
     for group in groups:
         first = group[0]
@@ -174,6 +138,20 @@ def investigate(groups, members, out):
         prices = sorted({x.price for x in group})
         prior, source = before.get(first.line, (None, ()))
         future, _ = after.get(first.line, (None, ()))
+        if prior is not None and prior >= WINDOW:
+            prior, source = None, ()
+        if future is not None and future >= WINDOW:
+            future = None
+        if prior is not None and len(prices) > 1:
+            if first.taker in members:
+                kind = "mixed" if any(x.maker in members for x in group) else "outside_only"
+            elif all(x.maker not in members for x in group):
+                kind = "other_takers"
+            else:
+                kind = None
+            if kind:
+                allocation = compare_levels(group, [tape[i - 2] for i in source])
+                allocations.append((period, kind, first.line, lines(source), prior, len(prices), *allocation))
         for scope in ("all", "multi" if len(prices) > 1 else "single"):
             c = counts[period, cohort, scope]
             c["total"] += 1
@@ -191,6 +169,9 @@ def investigate(groups, members, out):
                          lines(x.maker for x in internal), base(inside), base(outside),
                          f"{outside / inside:.6f}" if inside and outside else None,
                          lines(f"{p / 10000:.4f}" for p in prices), prior, lines(source), future))
+    write_csv(out / "allocations.csv",
+              "period group first_line prior_lines lag_ms levels base prior_base same_levels "
+              "shared_makers distance within_1pct within_0_1pct", allocations)
     write_csv(out / "batches.csv",
               "time_exchange taker side lines internal_lines internal_makers internal_base "
               "outside_base outside_over_internal prices prior_ms prior_lines future_ms", evidence)
@@ -251,7 +232,7 @@ def run(path, dest):
               [(a, b, n, m, f"{floor:.8f}", flag) for a, b, n, m, floor, flag in pairs])
     summarize(tape, members, out)
     write_triangles(tape, members, out)
-    mixed, counts = investigate(groups, members, out)
+    mixed, counts = investigate(tape, groups, members, out)
     for period, start, end in [("early", 0, SPLIT), ("late", SPLIT, 7 * DAY)]:
         data = [x for x in mixed if start <= x[0] < end]
         ratios = [r / q for _, q, r in data]
@@ -259,15 +240,18 @@ def run(path, dest):
               "in band", sum(in_band(q, r) for _, q, r in data), "internal base",
               base(sum(q for _, q, _ in data)))
 
-    for n, threshold in [(3, 0.5), (5, 0.5), (3, 2/3)]:
-        selected = [(a, b) for a, b, ab, ba, floor, _ in pairs
-                    if min(ab, ba) >= n and floor >= threshold]
-        print("minimum", n, "share", threshold, "pairs", len(selected),
-              "accounts", sorted({a for pair in selected for a in pair}))
-
     # Any identical rows are in the same batch. Ignore only the source line number.
     distinct = [list({x[1:]: x for x in group}.values()) for group in groups]
     eligible, ids = screen(distinct)
+    late_pairs, _ = screen(groups, start=SPLIT, end=7 * DAY)
+    selection = []
+    for label, candidates in [("early", pairs), ("distinct", eligible), ("late", late_pairs)]:
+        for n, threshold in [(3, 0.5), (5, 0.5), (3, 2/3)]:
+            selected = [(a, b) for a, b, ab, ba, floor, _ in candidates
+                        if min(ab, ba) >= n and floor >= threshold]
+            accounts = sorted({a for pair in selected for a in pair})
+            selection.append((label, n, f"{threshold:.8f}", len(selected), lines(accounts)))
+    write_csv(out / "selection.csv", "period minimum minimum_share pairs accounts", selection)
     sizes = []
     for group in distinct:
         if group[0].taker in ids:
@@ -277,13 +261,26 @@ def run(path, dest):
     print("excess repeats", len(tape) - sum(map(len, distinct)))
     print("deduplicated pairs", sum(x[-1] for x in eligible), "accounts", sorted(ids),
           "mixed in band", sum(sizes), "/", len(sizes))
-    analyze_flows(tape, members, distinct, out)
+    pair = analyze_flows(tape, members, distinct, out)
+    repeats = len(tape) - sum(map(len, distinct))
+    write_report(dest, tape, members, pair, repeats, sum(sizes))
     draw(dest, mixed, counts)
+    validate_outputs(dest, tape, members, pair)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("csv", type=Path)
     parser.add_argument("--out", type=Path, default=Path(__file__).resolve().parent)
+    parser.add_argument("--check", action="store_true",
+                        help="Rebuild in a temporary directory and compare with --out without overwriting")
     args = parser.parse_args()
-    run(args.csv, args.out)
+    try:
+        if args.check:
+            with TemporaryDirectory() as tmp:
+                run(args.csv, Path(tmp))
+                compare_outputs(Path(tmp), args.out)
+        else:
+            run(args.csv, args.out)
+    except (OSError, ValueError) as error:
+        parser.exit(1, f"{error}\n")

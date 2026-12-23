@@ -1,0 +1,102 @@
+# Wash trading review, September 21-27, 2026
+
+## Executive summary
+
+Request exchange records for [two cases](findings/cases.csv) covering {review_count:,} executions and {reviewed:,.1f} base units ({share:.3%} of the week). Ten accounts nearly offset their internal trades. When trading with outsiders alone, they often repeated an earlier trader's split across prices. Accounts 58 and 8240 reversed every mutual trade. Both patterns warrant review for possible wash trading. Simulated executions could also explain the close correspondence with other trades. First verify that the orders reached a live book.
+
+| Priority review | Internal fills | Base units | First check |
+| --- | ---: | ---: | --- |
+| A. Ten accounts | {group_fills:,} | {g_base:,.1f} | Reconcile repeated price and size patterns with book updates and execution IDs. |
+| B. 58 and 8240 | {b[fills]} | {p_base:,.1f} | Compare order entry times and routing for {reversals} exact reversals. |
+
+The [original file](https://github.com/1712n/dn-institute/issues/1236) contains {executions:,} executions, {accounts:,} account IDs and {market:,.1f} base units. There were {self_matches} same-ID self-matches. Without order IDs, ownership or quotes, the flagged volume cannot be treated as a measure of wash trading.
+
+## A. Ten accounts trading at recently used prices
+
+The accounts are {members}. For each one, the absolute net change in base from internal trades was at most {max_net:.3%} of its internal turnover. Account 4476 traded {account_volume:,.1f} units with the other nine and sold a net {internal:.1f}. It sold a net {external:,.1f} to [everyone else](findings/accounts.csv).
+
+The screen groups fills by taker, side and timestamp into a batch. A batch can include several orders. Each maker's share includes all its fills. During September 21-23, [{pairs} pairs](findings/pairs.csv) met in at least three multi-maker batches in each taker direction. In {selection[0][pairs]} pairs the partner supplied at least half the quantity every time. Those links defined the ten accounts.
+
+The account list stayed fixed for September 24-27. [Repeating the screen](findings/selection.csv) on those days alone found the same accounts through {selection[6][pairs]} links. Requiring five meetings each way kept {selection[1][pairs]} early links and all ten accounts but just {stricter} accounts in the later period. The result depends partly on activity.
+
+### Prices and quantities
+
+In [all {batches:,} member taker batches](findings/batches.csv), a different taker had traded on the same side at every one of the batch's prices less than 2.5 seconds earlier. The search excluded simultaneous trades and removed all reference fills touching the group. One earlier batch had to cover all prices. Extra prices were allowed.
+
+A single price can persist on a quiet book. Of [{multi:,} batches at multiple prices](findings/coverage.csv), all matched backward and only {future} matched forward. The chart shows the later period.
+
+![Earlier and later matches for group members and all other takers.](coverage.svg)
+
+The strongest reason to check the source records comes from trades with outsiders. On lines {example_start}-{example_end}, account {original} bought {example[prior_base]} units across four prices. Just {lag:.3f} seconds later, account {follower} bought {example[base]} units at those prices from entirely different makers (lines {example[first_line]}-{last_line}). The fraction of volume at each price barely changed.
+
+To quantify this, take the closest earlier price match without looking at size. Require identical price sets and measure how much of the total volume share would have to move between levels to make the two distributions identical. This is half the sum of the absolute share differences by price. In the example it was {distance:.3%}.
+
+Of {outside} late multi-price batches where a member took only from outsiders, [{close} were within 1%](findings/allocations.csv). All {changed} differed in total quantity and {no_overlap} had no maker in common. Tightening the tolerance to 0.1% left {strict}. That close fit largely disappeared when an internal fill was present. Only {mixed_fit} of {mixed_n} such batches passed the 1% test. The chart conditions on an earlier price match. Its last row is a market comparison, separate from the matched sample below.
+
+![Frequency of repeated volume shares by maker composition, with two tolerances.](allocations.svg)
+
+Replenishment could let a second buyer trade at the same levels. It explains the repeated proportions less readily, especially with different makers. A strategy copying public trades or an extract built by scaling earlier executions could produce this pattern. These outside trades are evidence about the source of prices and sizes. They do not count toward the internal volume flagged above.
+
+### Controls and cases without a match
+
+The [baseline comparison](findings/controls.csv) paired {match[nearest][pairs]} of {late_cases} multi-price batches on September 24-27 with the nearest unused outside batch on the same side with as many distinct prices. Batches had to be 5 seconds to 30 minutes apart, within a factor of 1.5 in size and a factor of two in recent activity. Prior prices matched in {match[nearest][case_prior]} member batches and {match[nearest][control_prior]} controls. The gap ranged from {match[nearest][omit_date_min_pp]} to {match[nearest][omit_date_max_pp]} percentage points when dropping each date in turn.
+
+Of the [{profile[unmatched][batches]} unpaired cases](findings/control_support.csv), {profile[unmatched_time][batches]} lacked a candidate in the time window. Size ruled out the last candidate for {profile[unmatched_size][batches]}, activity for {profile[unmatched_activity][batches]} and previous use for {profile[unmatched_used][batches]}. Median quantity was {profile[unmatched][median_base]} versus {profile[nearest_cases][median_base]} for paired cases. Recent activity was lower, with medians of {profile[unmatched][median_activity]} and {profile[nearest_cases][median_activity]} outside batches per minute.
+
+[Wider limits](findings/control_balance.csv) recovered {match[recovered][pairs]} cases, with {match[recovered][case_prior]} prior hits against {match[recovered][control_prior]} control hit. Size balance worsened. The standardized difference in log quantity rose from {profile[nearest_cases][log_base_smd]} at baseline to {profile[recovered_cases][log_base_smd]} for recovered cases. The {profile[unresolved][batches]} still unresolved had median size {profile[unresolved][median_base]} across a median {profile[unresolved][median_levels]} levels. There is no paired estimate for them.
+
+![Difference in earlier match rates across five control strategies and five lookback windows.](comparison.svg)
+
+The baseline gap shrank from {match[nearest][prior_gap_pp]} points at 2.5 seconds to {short_gap} at half a second. The {match[nearest][case_prior]} earlier matches used {match[nearest][case_prior_sources]} distinct references. [Separating all target times](findings/control_sensitivity.csv) by at least ten seconds prevents shared search windows. This left {match[separate][case_prior]} earlier hits among {match[separate][pairs]} cases versus {match[separate][control_prior]} controls. Recurring accounts and exposure to the same market still make observations dependent.
+
+### Internal quantity offsets
+
+Of {group_fills:,} batches with an internal trade, {isolated} contained only that fill. In the other {mixed:,}, outside quantity stayed between 5% and 50% of internal quantity. The initial screen allowed up to 100%. The {late_mixed} mixed batches in the later period ranged from {low:.2%} to {high:.2%}.
+
+![Quantity traded outside the group against internal quantity.](sizing.svg)
+
+On September 27, lines {trio_lines} show three internal transfers at {triangle[price]} in {span:.3f} seconds. Base moved from 9812 to 4476, then 10189, then back to 9812. The three sizes were {trio_sizes} units in order. All three batches point back to 8671's trades on lines 634847-634849. Of the [{cycles} three-account cycles](findings/triangles.csv) found market-wide at one price within five seconds, {tied} had tied timestamps throughout. The file cannot establish their order.
+
+Count each internal buy as +1 and sale as -1. End an episode when all members' counts return to zero. The [{episodes} episodes](findings/episodes.csv) depend on trade counts alone. The volume left unmatched is the sum of positive net changes in base at each episode end, ignoring outside trades. For instance, the counts balanced on lines {offset_lines}, but {offset_example[unmatched_base]} of {offset_example[gross_base]} units remained unmatched.
+
+Across {late} late episodes, {residual:,.1f} of {gross:,.1f} units remained unmatched ({rate:.2%}). Reassigning quantities within the same episode and taker side gave a median of {median:.2%}. Of [{trials:,} shuffles](findings/permutations.csv), {perm[0][at_or_below]} left as little unmatched or less.
+
+![Observed unmatched share against the middle 95% of four conditional shuffle distributions.](permutations.svg)
+
+Keeping the same counterparties, side and clock hour brought the median down to {tight:.2%}. Just {perm[3][movable]} of {perm[3][fills]} sizes could move. There were {perm[3][at_or_below]} draws at or below the observation. The lower-tail fraction was {tail:g}, or {adjusted:g} after a Bonferroni adjustment for the four designs. This assumes quantities are interchangeable within each set. Shared inventory limits, available depth or linked outside fills could violate that assumption.
+
+## B. Accounts 58 and 8240
+
+The multi-maker screen missed these single-maker trades. Among {total_pairs:,} pairs outside the group, {dates[0][ambiguous]} had opposite transfers at a tied timestamp and were set aside. Combining same-direction transfers at each timestamp, [{dates[0][repeated]} pairs](findings/bilateral.csv) balanced both trade counts and quantities exactly at least twice.
+
+[Screening only through September 24](findings/pair_screen.csv) ranked 58 and 8240 first with {dates[1][exact_returns]} reversals. Restarting the counts on September 25 gave another {dates[2][exact_returns]}, against {dates[2][runner_up]} for the next pair. Every mutual fill belonged to [one of two sequences](findings/reversals.csv).
+
+- Same taker, {same} reversals. The buy always came first, as on lines {first[first_line]} and {first[second_line]} for {first[base]} units.
+- Different takers, {switched} reversals. Account 8240 always took first, as on lines {second[first_line]} and {second[second_line]} for {second[base]} units.
+
+The next pair over the full week, 5487 and 10416, had {dates[0][runner_up]} exact offsets covering only {runner_share:.2%} of mutual volume. Even a large share can mislead. Accounts 544 and 3892 offset {maker_share:.2%}, but 3892 always made liquidity and filled its usual {maker[modal_base]} units against [{maker[modal_peers]} accounts](findings/roles.csv).
+
+### When the second trade came late
+
+All {b[fills]} fills fell within {offset:.3f} seconds of distinct five-minute marks. Each coincided with another execution at the exact timestamp, price and taker side involving neither account. Across the other {peer_count} pairs that passed the offset screen, only {peer_hits} of {peer_fills:,} fills had such a match. This comparison gives a sense of scale. The other pairs traded at different times and in different market conditions.
+
+Of {reversals} reversals, {next_mark} closed at the next mark. For the [{delayed} delayed reversals](findings/timing.csv), compare the first missed mark to the actual closing mark, once per reversal. Side refers to the eventual closing taker. Counts show marks with at least one outside print on that side or its opposite.
+
+| Window either side | Missed, same | Close, same | Missed, opposite | Close, opposite |
+| --- | ---: | ---: | ---: | ---: |
+{timing_table}
+
+Within five seconds, the missed marks often had opposite-side activity but no prints on the eventual closing side. At fifteen seconds, both sides were active at some missed marks. General market inactivity alone looks insufficient. The eventual side was selected retrospectively, and the coincident execution makes activity at the close partly mechanical. That timing is compatible with a scheduled test, prearrangement or a trade generator sampling real executions. It supplies no independent evidence of common ownership.
+
+## Cash flows and follow-up
+
+Assume a common owner within each case. Internal payments cancel, but both parties may owe fees. Both sets ended with zero net change in base. The [cash changes](findings/cashflows.csv) include outside trades and use quote units. The fees are hypothetical.
+
+| Accounts | Before fees | 1 basis point on takers | 1 basis point on both sides |
+| --- | ---: | ---: | ---: |
+| Ten accounts | {group_cash} |
+| 58 and 8240 | {pair_cash} |
+
+The pair's pre-fee loss comes entirely from outside trades. The ten break even at a uniform {fee:.3f} basis points. Removing {repeats:,} identical repeats leaves the ten long {distinct[net_base]} units, though the same {selection[3][pairs]} pairs qualify and {distinct_in_band:,} mixed batches remain in range. Repeats could be distinct partial fills. Actual fees, rewards and hedges elsewhere are unknown.
+
+Reconcile these records against exchange sequence numbers first. If the fills are live, check ownership links, parent orders, self-trade prevention and volume incentives. Independent inventory management would weaken the case. Repeated targeting of linked orders would strengthen it. The screens and windows were chosen after examining this week. The date splits test persistence within the sample. Neither the controls nor the adjusted tail fractions estimate the probability of misconduct.

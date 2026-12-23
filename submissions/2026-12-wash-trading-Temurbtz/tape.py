@@ -25,10 +25,11 @@ class Fill(NamedTuple):
 
 def read_tape(path):
     with path.open("rb") as f:
-        if hashlib.file_digest(f, "sha256").hexdigest() != SHA256:
-            raise ValueError("Expected the unmodified issue #1236 CSV. See README.md.")
+        actual = hashlib.file_digest(f, "sha256").hexdigest()
+        if actual != SHA256:
+            raise ValueError(f"Expected the unmodified issue #1236 CSV with SHA-256 {SHA256}, got {actual}.")
     tape = []
-    with path.open(newline="") as f:
+    with path.open(encoding="utf-8", newline="") as f:
         rows = csv.reader(f)
         next(rows)
         for line, (stamp, price, size, side, taker, maker) in enumerate(rows, 2):

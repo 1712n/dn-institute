@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="480" viewBox="0 0 880 480" role="img">
+<title>Earlier price matches, group minus controls</title><desc>Percentage point gap by lookback period, September 24-27. Each row uses fixed pairs.</desc>
+<rect width="880" height="480" fill="white"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="32" y="42" font-size="24" fill="#142d43" text-anchor="start" font-weight="700">Earlier price matches, group minus controls</text>
+<text x="32" y="72" font-size="16" fill="#42596e" text-anchor="start" font-weight="400">Percentage point gap by lookback period, September 24-27. Each row uses fixed pairs.</text>
+<text x="32" y="123" font-size="16" fill="#42596e" text-anchor="start" font-weight="700">Match rule</text>
+<text x="233" y="123" font-size="16" fill="#42596e" text-anchor="end" font-weight="700">Pairs</text>
+<text x="310" y="123" font-size="16" fill="#42596e" text-anchor="middle" font-weight="700">0.5 s</text>
+<text x="426" y="123" font-size="16" fill="#42596e" text-anchor="middle" font-weight="700">1 s</text>
+<text x="542" y="123" font-size="16" fill="#42596e" text-anchor="middle" font-weight="700">2 s</text>
+<text x="658" y="123" font-size="16" fill="#42596e" text-anchor="middle" font-weight="700">2.5 s</text>
+<text x="774" y="123" font-size="16" fill="#42596e" text-anchor="middle" font-weight="700">5 s</text>
+<text x="32" y="168" font-size="15" fill="#142d43" text-anchor="start" font-weight="400">Nearest in time</text>
+<text x="233" y="168" font-size="15" fill="#142d43" text-anchor="end" font-weight="400">342</text>
+<rect x="255" y="139" width="110" height="48" fill="#00796e" opacity="0.231"/>
+<text x="310" y="169" font-size="17" fill="#142d43" text-anchor="middle" font-weight="700">23.10</text>
+<rect x="371" y="139" width="110" height="48" fill="#00796e" opacity="0.427"/>
+<text x="426" y="169" font-size="17" fill="#142d43" text-anchor="middle" font-weight="700">42.69</text>
+<rect x="487" y="139" width="110" height="48" fill="#00796e" opacity="0.813"/>
+<text x="542" y="169" font-size="17" fill="white" text-anchor="middle" font-weight="700">81.29</text>
+<rect x="603" y="139" width="110" height="48" fill="#00796e" opacity="0.985"/>
+<text x="658" y="169" font-size="17" fill="white" text-anchor="middle" font-weight="700">98.54</text>
+<rect x="719" y="139" width="110" height="48" fill="#00796e" opacity="0.983"/>
+<text x="774" y="169" font-size="17" fill="white" text-anchor="middle" font-weight="700">98.25</text>
+<text x="32" y="223" font-size="15" fill="#142d43" text-anchor="start" font-weight="400">Similar size/activity</text>
+<text x="233" y="223" font-size="15" fill="#142d43" text-anchor="end" font-weight="400">341</text>
+<rect x="255" y="194" width="110" height="48" fill="#00796e" opacity="0.235"/>
+<text x="310" y="224" font-size="17" fill="#142d43" text-anchor="middle" font-weight="700">23.46</text>
+<rect x="371" y="194" width="110" height="48" fill="#00796e" opacity="0.431"/>
+<text x="426" y="224" font-size="17" fill="#142d43" text-anchor="middle" font-weight="700">43.11</text>
+<rect x="487" y="194" width="110" height="48" fill="#00796e" opacity="0.821"/>
+<text x="542" y="224" font-size="17" fill="white" text-anchor="middle" font-weight="700">82.11</text>
+<rect x="603" y="194" width="110" height="48" fill="#00796e" opacity="0.994"/>
+<text x="658" y="224" font-size="17" fill="white" text-anchor="middle" font-weight="700">99.41</text>
+<rect x="719" y="194" width="110" height="48" fill="#00796e" opacity="0.982"/>
+<text x="774" y="224" font-size="17" fill="white" text-anchor="middle" font-weight="700">98.24</text>
+<text x="32" y="278" font-size="15" fill="#142d43" text-anchor="start" font-weight="400">Within 5 minutes</text>
+<text x="233" y="278" font-size="15" fill="#142d43" text-anchor="end" font-weight="400">204</text>
+<rect x="255" y="249" width="110" height="48" fill="#00796e" opacity="0.279"/>
+<text x="310" y="279" font-size="17" fill="#142d43" text-anchor="middle" font-weight="700">27.94</text>
+<rect x="371" y="249" width="110" height="48" fill="#00796e" opacity="0.441"/>
+<text x="426" y="279" font-size="17" fill="#142d43" text-anchor="middle" font-weight="700">44.12</text>
+<rect x="487" y="249" width="110" height="48" fill="#00796e" opacity="0.823"/>
+<text x="542" y="279" font-size="17" fill="white" text-anchor="middle" font-weight="700">82.35</text>
+<rect x="603" y="249" width="110" height="48" fill="#00796e" opacity="0.980"/>
+<text x="658" y="279" font-size="17" fill="white" text-anchor="middle" font-weight="700">98.04</text>
+<rect x="719" y="249" width="110" height="48" fill="#00796e" opacity="0.980"/>
+<text x="774" y="279" font-size="17" fill="white" text-anchor="middle" font-weight="700">98.04</text>
+<text x="32" y="333" font-size="15" fill="#142d43" text-anchor="start" font-weight="400">Wider limits</text>
+<text x="233" y="333" font-size="15" fill="#142d43" text-anchor="end" font-weight="400">458</text>
+<rect x="255" y="304" width="110" height="48" fill="#00796e" opacity="0.234"/>
+<text x="310" y="334" font-size="17" fill="#142d43" text-anchor="middle" font-weight="700">23.36</text>
+<rect x="371" y="304" width="110" height="48" fill="#00796e" opacity="0.448"/>
+<text x="426" y="334" font-size="17" fill="#142d43" text-anchor="middle" font-weight="700">44.76</text>
+<rect x="487" y="304" width="110" height="48" fill="#00796e" opacity="0.825"/>
+<text x="542" y="334" font-size="17" fill="white" text-anchor="middle" font-weight="700">82.53</text>
+<rect x="603" y="304" width="110" height="48" fill="#00796e" opacity="0.996"/>
+<text x="658" y="334" font-size="17" fill="white" text-anchor="middle" font-weight="700">99.56</text>
+<rect x="719" y="304" width="110" height="48" fill="#00796e" opacity="0.996"/>
+<text x="774" y="334" font-size="17" fill="white" text-anchor="middle" font-weight="700">99.56</text>
+<text x="32" y="388" font-size="15" fill="#142d43" text-anchor="start" font-weight="400">No overlap</text>
+<text x="233" y="388" font-size="15" fill="#142d43" text-anchor="end" font-weight="400">300</text>
+<rect x="255" y="359" width="110" height="48" fill="#00796e" opacity="0.223"/>
+<text x="310" y="389" font-size="17" fill="#142d43" text-anchor="middle" font-weight="700">22.33</text>
+<rect x="371" y="359" width="110" height="48" fill="#00796e" opacity="0.427"/>
+<text x="426" y="389" font-size="17" fill="#142d43" text-anchor="middle" font-weight="700">42.67</text>
+<rect x="487" y="359" width="110" height="48" fill="#00796e" opacity="0.813"/>
+<text x="542" y="389" font-size="17" fill="white" text-anchor="middle" font-weight="700">81.33</text>
+<rect x="603" y="359" width="110" height="48" fill="#00796e" opacity="0.983"/>
+<text x="658" y="389" font-size="17" fill="white" text-anchor="middle" font-weight="700">98.33</text>
+<rect x="719" y="359" width="110" height="48" fill="#00796e" opacity="0.983"/>
+<text x="774" y="389" font-size="17" fill="white" text-anchor="middle" font-weight="700">98.33</text>
+<text x="32" y="451" font-size="16" fill="#42596e" text-anchor="start" font-weight="400">No overlap keeps all batch times at least 10 seconds apart.</text>
+</g></svg>
