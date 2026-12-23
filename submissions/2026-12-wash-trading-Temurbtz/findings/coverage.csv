@@ -1,0 +1,13 @@
+period,takers,prices,batches,prior_lt500,prior_lt1000,prior_lt2000,prior_lt2500,future_lt2500
+early,members,all,1893,493,863,1580,1893,233
+early,members,multi,754,147,291,590,754,5
+early,members,single,1139,346,572,990,1139,228
+early,others,all,192405,27225,35109,41831,43921,45067
+early,others,multi,33870,120,245,372,419,300
+early,others,single,158535,27105,34864,41459,43502,44767
+late,members,all,1034,259,487,875,1034,79
+late,members,multi,487,111,215,406,487,1
+late,members,single,547,148,272,469,547,78
+late,others,all,116044,12802,16429,19470,20435,20300
+late,others,multi,22455,33,71,124,140,110
+late,others,single,93589,12769,16358,19346,20295,20190
