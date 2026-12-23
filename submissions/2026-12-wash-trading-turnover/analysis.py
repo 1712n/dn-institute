@@ -388,6 +388,8 @@ def compare_makers(focal, background, keys):
 def maker_baseline(tape, sessions, findings):
     """Compare maker shares of other takers' comparable turnover."""
     final = sessions.loc[sessions.account.eq(679)].iloc[-1]
+    time_side = ["bucket", "taker_side"]
+    time_side_size = [*time_side, "size_band"]
     rows = []
     for width in (10, 60, 300):
         timed = tape[["time_exchange", "taker_side", "user_maker_id",
@@ -404,11 +406,14 @@ def maker_baseline(tape, sessions, findings):
             if account == 679:
                 in_final = taken.time_exchange.between(final.first_time, final.last_time)
                 scopes.update(final_burst=taken.loc[in_final], prior=taken.loc[~in_final])
+                if width == 60:
+                    # Compare the two baselines on the same fills with size peers.
+                    market_strata = other_takers[time_side_size].drop_duplicates()
+                    scopes["week_common_support"] = taken.merge(
+                        market_strata, on=time_side_size, how="inner",
+                    )
             for scope, focal in scopes.items():
-                for size_matched in (False, True):
-                    keys = ["bucket", "taker_side"]
-                    if size_matched:
-                        keys.append("size_band")
+                for size_matched, keys in ((False, time_side), (True, time_side_size)):
                     rows.extend(
                         {"account": account, "scope": scope, "bucket_seconds": width,
                          "size_matched": size_matched} | result
@@ -482,14 +487,21 @@ def run(tape, output):
         for case_id in case_ids:
             label = "-".join(map(str, case_id)) if isinstance(case_id, tuple) else str(case_id)
             group = grouping.get_group(case_id)
-            for variant, accepted, ties in (
+            variants = [
                 ("as_received", group, True),
                 ("no_exact_duplicates", group.loc[~group.csv_line.isin(duplicate_lines)], True),
                 ("strictly_later", group, False),
                 ("reverse_tie_order", group.sort_values(
                     ["time_ns", "csv_line"], ascending=[True, False]
                 ), True),
-            ):
+            ]
+            if name == "account" and case_id == 367:
+                largest_peer = group.groupby("peer").value.sum().idxmax()
+                variants.append((
+                    f"without_counterparty_{largest_peer}",
+                    group.loc[group.peer.ne(largest_peer)], True,
+                ))
+            for variant, accepted, ties in variants:
                 metrics, matched = summarize(
                     accepted, allow_ties=ties,
                     detail_at=(330 if name == "pair" else 60) if variant == "as_received" else None,

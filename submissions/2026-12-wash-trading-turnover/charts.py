@@ -377,14 +377,18 @@ def draw_maker_baseline(output, comparison):
         comparison.account.eq(679) & comparison.maker.eq(7936) & comparison.bucket_seconds.eq(60)
     ]
     week = group.loc[group.scope.eq("week")].sort_values("size_matched")
+    common = group.loc[group.scope.eq("week_common_support")].sort_values("size_matched")
     final = group.loc[group.scope.eq("final_burst")].sort_values("size_matched")
+    weekly_rows = pd.concat([week.iloc[:1], common.iloc[:1], common.iloc[1:]])
+    initial_coverage, common_coverage = week.quote_coverage
+    weekly_coverage = [initial_coverage, common_coverage, common_coverage]
     fig = dashboard(
-        "Trade size changes the 679 / 7936 comparison",
-        "The weekly comparison is close to baseline after controlling for the size of fills",
+        "Comparable fills change the 679 / 7936 assessment",
+        "Most of the headline gap comes from fills outside the size comparison",
         [
-            (f"{week.observed_to_baseline.iloc[0]:.1f}×", "Observed vs baseline, minute and side", AMBER),
-            (f"{week.observed_to_baseline.iloc[1]:.2f}×", "Observed vs baseline, adding size bands", TEAL),
-            (f"{final.quote_coverage.iloc[1]:.1%}", "Final-burst turnover with size peers", BLUE),
+            (f"{week.observed_to_baseline.iloc[0]:.1f}×", "Minute and side, initial coverage", AMBER),
+            (f"{common.observed_to_baseline.iloc[0]:.2f}×", "Minute and side, restricted to size peers", BLUE),
+            (f"{common.observed_to_baseline.iloc[1]:.2f}×", "Add size bands on those same fills", TEAL),
         ],
     )
     panel(fig, LEFT, "7936 share of comparable weekly turnover",
@@ -393,24 +397,27 @@ def draw_maker_baseline(output, comparison):
           "Share of 679's turnover eligible for comparison")
     weekly_ax = plot_area(fig, LEFT, (0.289, 0.19, 0.641, 0.61))
     final_ax = plot_area(fig, RIGHT, (0.269, 0.19, 0.672, 0.61))
-    y = np.array([1, 0])
-    labels = ["Minute and side", "Add size band"]
+    weekly_y = np.array([2, 1, 0])
+    weekly_labels = ["Minute and side", "Restrict the sample", "Add size band"]
     for column, color, shift, label in (
         ("actual_share_of_covered", BLUE, 0.16, "Observed"),
         ("baseline_share_of_covered", GRAY, -0.16, "Other takers"),
     ):
-        values = week[column]
-        weekly_ax.barh(y + shift, values, color=color, height=0.24, edgecolor="none", label=label)
-        for pos, value in zip(y + shift, values):
+        values = weekly_rows[column]
+        weekly_ax.barh(weekly_y + shift, values, color=color, height=0.24,
+                       edgecolor="none", label=label)
+        for pos, value in zip(weekly_y + shift, values):
             weekly_ax.text(value + 0.0065, pos, f"{value:.1%}", va="center",
                            color=INK, fontsize=11.3)
-    weekly_ax.set_yticks(y, [
+    weekly_ax.set_yticks(weekly_y, [
         f"{label}\n{coverage:.0%} coverage"
-        for label, coverage in zip(labels, week.quote_coverage)
+        for label, coverage in zip(weekly_labels, weekly_coverage)
     ])
     weekly_ax.set_xlim(0, 0.279)
+    weekly_ax.set_ylim(-0.48, 2.48)
     legend(fig, LEFT, weekly_ax)
 
+    y = np.array([1, 0])
     coverage = final.quote_coverage.to_numpy()
     final_ax.barh(y, coverage, color=TEAL, height=0.36, edgecolor="none", label="Comparable")
     final_ax.barh(y, 1 - coverage, left=coverage, color=TRACK, height=0.36,
@@ -420,12 +427,12 @@ def draw_maker_baseline(output, comparison):
                       ha="center", va="center", fontweight="bold", fontsize=11.3)
     final_ax.text(0.59, 0, "Four fills with 7936\nhave no size peers", color=INK, ha="center",
                   va="center", fontsize=10.8)
-    final_ax.set_yticks(y, labels)
+    final_ax.set_yticks(y, ["Minute and side", "Add size band"])
     final_ax.set_xlim(0, 1.018)
+    final_ax.set_ylim(-0.48, 1.48)
     legend(fig, RIGHT, final_ax)
     for ax in (weekly_ax, final_ax):
         ax.xaxis.set_major_formatter(PercentFormatter(1, decimals=0))
-        ax.set_ylim(-0.48, 1.48)
         guide(ax)
     save(fig, output, "maker_match_679.png")
 

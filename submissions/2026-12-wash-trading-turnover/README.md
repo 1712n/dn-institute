@@ -32,3 +32,5 @@ The script checks the input SHA-256 (`4de240c561fbc8c87d929693bb0c2d849a7a4dc106
 Exchange timestamps are used as supplied. Prices and cash flows are in quote units because the export does not label the quote currency. Account turnover is measured from each account's own legs. The pair tables count executions once at market level.
 
 In the maker comparison, `all_observed_quote` includes all fills with the maker. `actual_covered_quote` includes only strata with background fills from other takers. `quote_coverage` is calculated across all of the case taker's quote turnover in the selected scope.
+
+For account 679, `week_common_support` contains the same focal fills for both 60-second maker comparisons. Those fills account for 49.8% of its weekly turnover and have background trades in the same minute, side and size band. In `case_sensitivity.csv`, `without_counterparty_6233` reruns the 367 screen after excluding its largest counterparty.
