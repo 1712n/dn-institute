@@ -109,6 +109,7 @@ def compute_account_metrics(df: pd.DataFrame) -> pd.DataFrame:
     ).reset_index()
 
     acc["net_base"] = acc["buy_base"] - acc["sell_base"]
+    acc["maker_events"] = acc["n_events"] - acc["taker_events"]
     acc["net_to_gross"] = acc["net_base"].abs() / acc["total_base"].replace(0, np.nan)
     acc["taker_share"] = acc["taker_events"] / acc["n_events"]
     acc["market_vol_share_pct"] = acc["total_quote"] / (2.0 * total_q) * 100.0
@@ -153,7 +154,8 @@ def compute_pair_metrics(df: pd.DataFrame, acc: pd.DataFrame) -> pd.DataFrame:
 
     acc_s = acc.set_index("user_id")["vol_share"].to_dict()
     acc_q = acc.set_index("user_id")["total_quote"].to_dict()
-    acc_n = acc.set_index("user_id")["n_events"].to_dict()
+    acc_taker = acc.set_index("user_id")["taker_events"].to_dict()
+    acc_maker = acc.set_index("user_id")["maker_events"].to_dict()
 
     pairs["u1_total_quote"] = pairs["u1"].map(acc_q)
     pairs["u2_total_quote"] = pairs["u2"].map(acc_q)
@@ -162,10 +164,13 @@ def compute_pair_metrics(df: pd.DataFrame, acc: pd.DataFrame) -> pd.DataFrame:
     pairs["expected_quote"] = 2.0 * pairs["u1"].map(acc_s) * pairs["u2"].map(acc_s) * total_q
     pairs["lift"] = pairs["total_quote"] / pairs["expected_quote"].replace(0, np.nan)
 
-    # Binomial p-value based on expected trade count under independence
-    p_u1 = pairs["u1"].map(acc_n) / (2.0 * total_trades)
-    p_u2 = pairs["u2"].map(acc_n) / (2.0 * total_trades)
-    p_pair_trade = (2.0 * p_u1 * p_u2).clip(upper=1.0)
+    # Role-specific binomial p-value under independent taker/maker matching:
+    # P(pair {u1, u2}) = P(taker=u1)*P(maker=u2) + P(taker=u2)*P(maker=u1)
+    p_u1_t = pairs["u1"].map(acc_taker) / total_trades
+    p_u1_m = pairs["u1"].map(acc_maker) / total_trades
+    p_u2_t = pairs["u2"].map(acc_taker) / total_trades
+    p_u2_m = pairs["u2"].map(acc_maker) / total_trades
+    p_pair_trade = (p_u1_t * p_u2_m + p_u2_t * p_u1_m).clip(upper=1.0)
     pairs["expected_trades"] = p_pair_trade * total_trades
 
     n_tests = len(pairs)
@@ -190,6 +195,7 @@ def generate_figures(
     pairs: pd.DataFrame,
     c10_ids: list[int],
     clone_ids: list[int],
+    clone_lift: float,
     fig_dir: Path,
 ) -> None:
     setup_plot_style()
@@ -255,7 +261,7 @@ def generate_figures(
         (6233, "6233 ($105M hub)", (-95, 20)),
         (10416, "10416 (5,920 CPs)", (-75, 26)),
         (5914, "5914 (4,441 CPs)", (-55, 58)),
-        (1424, "8-account sharded MM\n(Lift 0.17x internal)", (-215, 28)),
+        (1424, f"8-account sharded MM\n(Lift {clone_lift:.2f}x internal)", (-215, 28)),
         (58, "58 & 8240\n(48% internal, Lift 2,503x)", (12, -4)),
         (4476, "10-account cluster\n(64-74% internal, Net=0)", (14, -18)),
     ]
@@ -463,7 +469,8 @@ def main() -> None:
     mm_bench = {6233, 5914, 10416, 7936, 6994, 8168, 3234}
     clone_set = set(clone_ids)
 
-    target_ids = c10_set | hl_users | burners | mm_bench | clone_set
+    manual_review_ids = {797, 1002}
+    target_ids = c10_set | hl_users | burners | mm_bench | clone_set | manual_review_ids
     fa = acc[acc["user_id"].isin(target_ids)].copy()
 
     def classify_account(uid: int) -> str:
@@ -508,15 +515,7 @@ def main() -> None:
     daily["c10_share_pct"] = daily["c10_internal_quote"] / daily["quote_volume"] * 100.0
     daily.to_csv(findings_dir / "daily_summary.csv", index=False)
 
-    generate_figures(df, acc, pairs, c10_ids, clone_ids, fig_dir)
-
-    # Reproducible deduplication sensitivity and sharded MM internal lift check
-    raw_cols = ["time_exchange", "price", "base_amount", "taker_side", "user_taker_id", "user_maker_id"]
-    n_dup_involved = int(df.duplicated(subset=raw_cols, keep=False).sum())
-    df_dedup = df.loc[~dup_mask].copy()
-    c10_dedup_trades = int((df_dedup["user_taker_id"].isin(c10_set) & df_dedup["user_maker_id"].isin(c10_set)).sum())
-    p58_dedup_trades = int((((df_dedup["user_taker_id"] == 58) & (df_dedup["user_maker_id"] == 8240)) |
-                            ((df_dedup["user_taker_id"] == 8240) & (df_dedup["user_maker_id"] == 58))).sum())
+    # Compute sharded MM internal lift before figure generation
     clone_int_df = df[df["user_taker_id"].isin(clone_set) & df["user_maker_id"].isin(clone_set)]
     clone_int_q = float(clone_int_df["quote_amount"].sum())
     clone_tot_q = float(acc[acc["user_id"].isin(clone_set)]["total_quote"].sum())
@@ -525,11 +524,38 @@ def main() -> None:
                       for i, u in enumerate(clone_ids) for v in clone_ids[i + 1:])
     clone_lift = clone_int_q / clone_exp_q if clone_exp_q > 0 else 0.0
 
+    generate_figures(df, acc, pairs, c10_ids, clone_ids, clone_lift, fig_dir)
+
+    # Reproducible full deduplication sensitivity check
+    raw_cols = ["time_exchange", "price", "base_amount", "taker_side", "user_taker_id", "user_maker_id"]
+    n_dup_involved = int(df.duplicated(subset=raw_cols, keep=False).sum())
+    df_dedup = df.loc[~dup_mask].copy()
+    acc_dedup = compute_account_metrics(df_dedup)
+    pairs_dedup = compute_pair_metrics(df_dedup, acc_dedup)
+    hl_edges_dedup = pairs_dedup[
+        (pairs_dedup["lift"] >= 20.0) &
+        (pairs_dedup["balance_ratio"] >= 0.5) &
+        (pairs_dedup["bilateral_min_quote"] >= 10000.0) &
+        (pairs_dedup["trades"] >= 3) &
+        (pairs_dedup["bonferroni_significant"])
+    ]
+    G_dedup = nx.Graph()
+    for _, r in hl_edges_dedup.iterrows():
+        G_dedup.add_edge(int(r["u1"]), int(r["u2"]), weight=r["total_quote"])
+    comps_dedup = sorted(nx.connected_components(G_dedup), key=len, reverse=True)
+    c10_dedup_trades = int((df_dedup["user_taker_id"].isin(c10_set) & df_dedup["user_maker_id"].isin(c10_set)).sum())
+    p58_dedup_trades = int((((df_dedup["user_taker_id"] == 58) & (df_dedup["user_maker_id"] == 8240)) |
+                            ((df_dedup["user_taker_id"] == 8240) & (df_dedup["user_maker_id"] == 58))).sum())
+    p797_orig_trades = int((((df["user_taker_id"] == 797) & (df["user_maker_id"] == 1002)) |
+                            ((df["user_taker_id"] == 1002) & (df["user_maker_id"] == 797))).sum())
+    p797_dedup_trades = int((((df_dedup["user_taker_id"] == 797) & (df_dedup["user_maker_id"] == 1002)) |
+                             ((df_dedup["user_taker_id"] == 1002) & (df_dedup["user_maker_id"] == 797))).sum())
+
     # Print verification summary
     print("=== VERIFICATION SUMMARY ===")
     print(f"Total trades: {total_trades:,} | Dedup trades: {total_trades - n_dups:,} (extra dups: {n_dups:,}, {n_dups/total_trades*100:.2f}%, involved rows: {n_dup_involved:,})")
     print(f"Total quote volume: ${total_quote:,.2f} | Extra dup quote: ${dup_quote:,.2f} ({dup_quote/total_quote*100:.2f}%)")
-    print(f"Dedup sensitivity: CLUSTER_1 internal trades={c10_dedup_trades}, 58<->8240 trades={p58_dedup_trades}")
+    print(f"Dedup sensitivity: hl_pairs={len(hl_edges_dedup)} (orig {len(hl_out)}), clusters={len(comps_dedup)} (orig {len(comps)}), CLUSTER_1 trades={c10_dedup_trades}, 58<->8240 trades={p58_dedup_trades}, 797<->1002 trades={p797_dedup_trades} (orig {p797_orig_trades})")
     print(f"Sharded MM ({len(clone_ids)} accounts): internal_quote=${clone_int_q:,.2f} ({2*clone_int_q/clone_tot_q*100:.2f}% two-sided), Lift={clone_lift:.2f}x")
     print(f"Self-trades (taker == maker): {self_trades}")
     print(f"Unique accounts: {len(acc):,} | Unique pairs: {len(pairs):,}")
