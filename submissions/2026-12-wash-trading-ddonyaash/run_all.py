@@ -108,7 +108,7 @@ def main():
     both_in = df["user_taker_id"].isin(U) & df["user_maker_id"].isin(U)
     N["universe_accounts"] = len(U)
     N["universe_volume_coverage"] = round(df.loc[both_in, "q"].sum() / df["q"].sum(), 4)
-    Z, lab, cl = embedding.run_view(pm.O_q, pm.E_q, U, CFG, seed=CFG["seed"])
+    Z, lab, cl = embedding.run_view(pm.O_q, pm.E_q, U, CFG, seed=CFG["seed"], outside=pm.outside)
     cl.sort_values("internal_lift", ascending=False).to_csv(fd / "01_counterparty_clusters.csv", index=False)
     flagged = embedding.flag(cl, CFG).sort_values("internal_volume", ascending=False)
     groups = {f"R{i + 1}": [int(x) for x in m.split()] for i, m in enumerate(flagged["members"])}
@@ -121,7 +121,7 @@ def main():
     ring_idx = ix[ring].values
 
     # stability and null
-    grid = embedding.stability_grid(pm.O_q, pm.E_q, U, CFG, ring)
+    grid = embedding.stability_grid(pm.O_q, pm.E_q, U, CFG, ring, pm.outside)
     grid.to_csv(fd / "03_stability_grid.csv", index=False)
     N["grid_runs"] = len(grid)
     N["grid_runs_exact_ring"] = int((grid["best_jaccard_with_ring"] == 1).sum())
@@ -130,7 +130,7 @@ def main():
     nulls, null_int = embedding.null_runs(df, pm, CFG, ring_idx)
     nulls.to_csv(fd / "04_null_full_pipeline.csv", index=False)
     pd.Series(null_int, name="R1_internal_volume_shuffled").to_csv(fd / "04b_null_R1_internal_volume.csv", index=False)
-    r1 = embedding.group_stats(ring_idx, pm.O_q, pm.E_q)
+    r1 = embedding.group_stats(ring_idx, pm.O_q, pm.E_q, pm.outside)
     N["R1_stats"] = {k: round(float(v), 4) for k, v in r1.items()}
     N["null_R1_internal_max"] = round(float(null_int.max()), 1)
     N["null_R1_internal_mean"] = round(float(null_int.mean()), 1)
@@ -297,7 +297,8 @@ def main():
     ids_f = Fm.columns.values
     Xf, actf = flows.prepare(Fm, CFG["flow_clip"], CFG["flow_trend_minutes"])
     fpairs, n_fpairs = flows.pair_correlations(Xf, actf, ids_f, flows.direct_mask(df, ids_f), CFG["flow_min_shared"], 50)
-    fnull = flows.shift_null(Xf, actf, CFG["flow_min_shared"], rng, CFG["n_flow_null"])
+    dmask = flows.direct_mask(df, ids_f)
+    fnull = flows.shift_null(Xf, actf, CFG["flow_min_shared"], rng, CFG["n_flow_null"], mask=dmask)
     fpairs["familywise_p"] = [(1 + int((fnull <= c).sum())) / (1 + len(fnull)) for c in fpairs["corr"]]
     fpairs.to_csv(fd / "30_flow_pairs.csv", index=False)
     pd.Series(fnull.round(4), name="most_negative_corr_shifted").to_csv(fd / "31_flow_null.csv", index=False)
@@ -346,7 +347,7 @@ def main():
     # check: the same screen with correlations over co-active minutes only (own generator, so the main
     # random stream is unchanged)
     cpairs, _ = flows.pair_correlations(Xf, actf, ids_f, flows.direct_mask(df, ids_f), CFG["flow_min_shared"], 5, coactive=True)
-    cnull = flows.shift_null(Xf, actf, CFG["flow_min_shared"], np.random.default_rng(CFG["seed"] + 1), CFG["n_flow_null"], coactive=True)
+    cnull = flows.shift_null(Xf, actf, CFG["flow_min_shared"], np.random.default_rng(CFG["seed"] + 1), CFG["n_flow_null"], coactive=True, mask=dmask)
     cpairs.to_csv(fd / "30b_flow_pairs_coactive.csv", index=False)
     N["mirror"]["coactive_check"] = {"top": cpairs.head(3).to_dict("records"),
                                      "null_median": round(float(np.median(cnull)), 4), "null_min": round(float(cnull.min()), 4),

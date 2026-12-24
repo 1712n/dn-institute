@@ -77,11 +77,12 @@ def pair_correlations(X, act, ids, mask, min_shared, top, coactive=False):
                          "corr": c[ok][order].round(4), "shared_minutes": s[ok][order].astype(int)}), int(ok.sum())
 
 
-def shift_null(X, act, min_shared, rng, n_runs, coactive=False):
-    """Roll every account's prepared series by its own random offset; record the most negative pair correlation."""
+def shift_null(X, act, min_shared, rng, n_runs, coactive=False, mask=None):
+    """Roll every account's prepared series by its own random offset; record the most negative pair correlation.
+    mask: the same direct-trade exclusion as the real screen, so both search the same family of pairs."""
     T, n = X.shape
     cols = np.arange(n)[None, :]
-    none = np.zeros((n, n), bool)
+    none = np.zeros((n, n), bool) if mask is None else mask
     out = np.empty(n_runs)
     for k in range(n_runs):
         idx = (np.arange(T)[:, None] - rng.integers(0, T, n)[None, :]) % T

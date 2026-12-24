@@ -31,6 +31,11 @@ class PairMatrices:
         self.E_n = self._expected(df, ti, mi, okt, okm, np.ones(len(df)), n, nc)
         self.O_q = self.observed(ti, mi, df["q"].values, n)
         self.O_n = self.observed(ti, mi, np.ones(len(df)), n)
+        # volume each embedded account trades with accounts outside the universe (not in O_q)
+        q = df["q"].values
+        out_t = np.bincount(ti[okt & ~okm].astype(int), q[okt & ~okm], n)
+        out_m = np.bincount(mi[okm & ~okt].astype(int), q[okm & ~okt], n)
+        self.outside = out_t + out_m
 
     @staticmethod
     def _expected(df, ti, mi, okt, okm, w, n, nc):

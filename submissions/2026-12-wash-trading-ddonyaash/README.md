@@ -16,7 +16,7 @@ A run takes about 6 minutes on a laptop. It writes `findings/` and `report/figur
 
 ```
 view 1 flagged: {'R1': [248, 1515, 1818, 2935, 4476, 6435, 6524, 7375, 9812, 10189]}
-null: 0.004975124378109453 0 0.025
+null: 0.004975124378109453 0 0.024
 pairs: {'P1': [58, 8240]}
 fingerprint ring labels [4] lookalikes [3044, 8444, 10228]
 flow pairs: [{'a': 3044, 'b': 10228, 'corr': -0.4896, 'shared_minutes': 75}] next -0.2094 null min -0.5102 p 0.019801980198019802
@@ -78,6 +78,6 @@ All thresholds are in the `CFG` dictionary at the top of `run_all.py`, and a run
 
 ## Reproducibility across machines
 
-The committed outputs come from Linux, Python 3.13, numpy 2.5.3, pandas 3.0.5, scipy 1.18.1, scikit-learn 1.9.1, matplotlib 3.11.2. The same numbers come out with numpy 2.5.5, pandas 3.1.2 and scikit-learn 1.10.0. Every random step uses `seed = 7`.
+The committed outputs come from Linux, Python 3.13 and the versions pinned in `requirements.txt` (numpy 2.5.3, pandas 3.0.5, scipy 1.18.1, scikit-learn 1.9.1, matplotlib 3.11.2). Newer versions (numpy 2.5.5, pandas 3.1.2, scikit-learn 1.10.0) were also tested and gave the same numbers. Every random step uses `seed = 7`.
 
 One value can be platform dependent: `null_full_max_median_internal_share` in `findings/numbers.json` (the most inward-looking cluster in the 30 full-pipeline shuffles) comes from the SVD of near-random matrices, which differs in the last bits between BLAS libraries, so it can come out slightly different on macOS. Nothing is flagged in the shuffles either way. A few columns of `findings/05_account_profiles.csv` can differ in the fourth decimal for the same reason.

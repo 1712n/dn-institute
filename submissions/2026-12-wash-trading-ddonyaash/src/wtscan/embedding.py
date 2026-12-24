@@ -27,10 +27,12 @@ def cluster(Z, min_cluster_size, method="eom"):
     return HDBSCAN(min_cluster_size=min_cluster_size, cluster_selection_method=method, copy=True).fit_predict(Z)
 
 
-def group_stats(members, O_q, E_q):
+def group_stats(members, O_q, E_q, outside=None):
+    """outside: each account's volume with counterparties outside the embedded universe. O_q only holds
+    in-universe pairs, so shares are taken over O_q row sums plus this, i.e. over the account's whole volume."""
     m = np.asarray(members)
     inner = O_q[np.ix_(m, m)]
-    vol = O_q[m].sum(1)
+    vol = O_q[m].sum(1) + (outside[m] if outside is not None else 0.0)
     inner_by_member = inner.sum(1)
     return {
         "size": len(m),
@@ -42,14 +44,14 @@ def group_stats(members, O_q, E_q):
     }
 
 
-def describe_clusters(labels, U, O_q, E_q, max_size):
+def describe_clusters(labels, U, O_q, E_q, max_size, outside=None):
     rows = []
     for c in np.unique(labels):
         if c < 0:
             continue
         mem = np.where(labels == c)[0]
         st = {"cluster": int(c)}
-        st.update(group_stats(mem, O_q, E_q))
+        st.update(group_stats(mem, O_q, E_q, outside))
         st["members"] = " ".join(map(str, U[mem])) if len(mem) <= max_size else f"{len(mem)} accounts"
         rows.append(st)
     return pd.DataFrame(rows)
@@ -61,15 +63,15 @@ def flag(cl, cfg):
               & (cl["internal_lift"] >= cfg["min_internal_lift"])]
 
 
-def run_view(O_q, E_q, U, cfg, k=None, mcs=None, method="eom", seed=0):
+def run_view(O_q, E_q, U, cfg, k=None, mcs=None, method="eom", seed=0, outside=None):
     W = lift_weights(O_q, E_q)
     Z = embed(W, k or cfg["svd_k"], seed)
     lab = cluster(Z, mcs or cfg["hdbscan_min_cluster_size"], method)
-    cl = describe_clusters(lab, U, O_q, E_q, cfg["max_cluster_size"])
+    cl = describe_clusters(lab, U, O_q, E_q, cfg["max_cluster_size"], outside)
     return Z, lab, cl
 
 
-def stability_grid(O_q, E_q, U, cfg, target):
+def stability_grid(O_q, E_q, U, cfg, target, outside=None):
     """Re-run the view on a grid of settings and record whether the target group comes back."""
     target = set(target)
     rows = []
@@ -77,7 +79,7 @@ def stability_grid(O_q, E_q, U, cfg, target):
         for mcs in cfg["grid_min_cluster_size"]:
             for method in ["eom", "leaf"]:
                 for seed in cfg["grid_seeds"]:
-                    _, lab, cl = run_view(O_q, E_q, U, cfg, k, mcs, method, seed)
+                    _, lab, cl = run_view(O_q, E_q, U, cfg, k, mcs, method, seed, outside)
                     fl = flag(cl, cfg)
                     best = 0.0
                     for mem in fl["members"]:
@@ -140,7 +142,7 @@ def null_runs(df, pm, cfg, ring_idx):
         O0, _ = shuffled_O(df, pm.ix, n, rng)
         ring_internal.append(O0[np.ix_(ring_idx, ring_idx)].sum() / 2)
         if r < cfg["n_null_full_pipeline"]:
-            _, _, cl = run_view(O0, pm.E_q, pm.U, cfg)
+            _, _, cl = run_view(O0, pm.E_q, pm.U, cfg, outside=pm.outside)
             fl = flag(cl, cfg)
             small = cl[cl["size"] <= cfg["max_cluster_size"]]
             rows.append({"run": r, "clusters": len(cl), "flagged_clusters": len(fl),

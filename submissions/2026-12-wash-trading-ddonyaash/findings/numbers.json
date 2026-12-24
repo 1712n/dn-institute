@@ -23,7 +23,7 @@
  "R1_stats": {
   "size": 10.0,
   "internal_volume": 268427.3,
-  "internal_share_total": 0.6788,
+  "internal_share_total": 0.6786,
   "internal_share_median_member": 0.658,
   "internal_lift": 14.6797,
   "pair_density": 1.0
@@ -32,7 +32,7 @@
  "null_R1_internal_mean": 4336.6,
  "null_R1_p": 0.004975124378109453,
  "null_full_runs_with_flag": 0,
- "null_full_max_median_internal_share": 0.025,
+ "null_full_max_median_internal_share": 0.024,
  "pairs_tested": 9320,
  "pairs_bonferroni_family": 1898326,
  "pairs_flagged": 44,
@@ -549,7 +549,7 @@
   "next_best_p": 0.2376237623762376,
   "null_q05": -0.3796,
   "null_min": -0.5102,
-  "null_median": -0.1426,
+  "null_median": -0.1408,
   "null_runs": 100,
   "p": 0.019801980198019802,
   "3044_10228": {
@@ -624,7 +624,7 @@
      "shared_minutes": 77
     }
    ],
-   "null_median": -0.7774,
+   "null_median": -0.7743,
    "null_min": -0.9838,
    "p_top": 0.16831683168316833
   }
