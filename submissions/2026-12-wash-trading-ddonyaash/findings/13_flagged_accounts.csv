@@ -1,0 +1,13 @@
+account,case,flagged_trades,flagged_volume,flagged_usd,account_volume,flagged_share_of_account_volume,account_net_week,view1_counterparty_cluster,view2_shares_profile_with_R1,pair_screen_flag
+248,R1,266,44557.1,422880.0,68269.3,0.653,4250.9,True,True,True
+1515,R1,280,43691.7,409708.0,67669.8,0.646,-2240.0,True,True,True
+1818,R1,306,51697.5,492359.0,79350.6,0.652,3242.0,True,True,True
+2935,R1,284,46008.3,435484.0,71549.7,0.643,3131.5,True,True,True
+4476,R1,422,71912.5,680539.0,101286.7,0.71,-5432.7,True,True,True
+6435,R1,296,47871.0,450656.0,73868.6,0.648,5849.2,True,True,True
+6524,R1,290,50473.5,476229.0,76029.2,0.664,-5822.4,True,True,True
+7375,R1,310,50877.1,483520.0,76699.0,0.663,-2310.8,True,True,True
+9812,R1,394,63366.8,600864.0,86768.3,0.73,2623.7,True,True,True
+10189,R1,398,66399.1,627717.0,89604.8,0.741,-3291.4,True,True,True
+58,P1,474,8461.2,78900.0,17528.0,0.483,0.0,False,False,True
+8240,P1,474,8461.2,78900.0,17459.8,0.485,0.0,False,False,True

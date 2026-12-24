@@ -1,0 +1,2 @@
+pair,trades,first,last,volume,net_a,median_gap_s,share_gaps_270_330s,share_seconds_55_to_05,share_next_trade_same_size_reversed,share_sizes_netting_to_zero,distinct_sizes,max_trades_per_size_and_direction,size_min,size_max,median_abs_dev_bps,taker_share_a,case
+58-8240,474,2026-09-24 00:00:04.792000,2026-09-25 23:20:03.166000,8461.2,0.0,300.9,0.863,0.846,0.507,1.0,37,12,16.0,19.6,1.53,0.544,P1

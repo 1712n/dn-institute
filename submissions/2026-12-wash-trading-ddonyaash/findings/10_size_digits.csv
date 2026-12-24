@@ -1,0 +1,4 @@
+set,trades,median_size,share_last_digit_0,share_multiple_of_5,chi2_p_last_digit_uniform,benford_mad,last_digit_0,last_digit_1,last_digit_2,last_digit_3,last_digit_4,last_digit_5,last_digit_6,last_digit_7,last_digit_8,last_digit_9
+R1 internal,1623,145.5,0.0986,0.0173,0.7323100351631846,0.0377,160,151,167,163,182,169,166,143,159,163
+pair 58 / 8240,474,17.8,0.1055,0.0,0.027472521083313318,0.1553,50,54,54,54,58,50,40,34,52,28
+rest of market,632769,17.9,0.1679,0.049,0.0,0.0329,106263,65178,70887,61899,57974,55886,54894,52797,51183,55808

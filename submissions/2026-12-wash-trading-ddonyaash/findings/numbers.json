@@ -1,0 +1,909 @@
+{
+ "universe_accounts": 1949,
+ "universe_volume_coverage": 0.9595,
+ "view1_clusters": 2,
+ "view1_flagged_groups": {
+  "R1": [
+   248,
+   1515,
+   1818,
+   2935,
+   4476,
+   6435,
+   6524,
+   7375,
+   9812,
+   10189
+  ]
+ },
+ "grid_runs": 54,
+ "grid_runs_exact_ring": 49,
+ "grid_runs_ring_jaccard_ge_0.7": 49,
+ "grid_runs_extra_groups": 0,
+ "R1_stats": {
+  "size": 10.0,
+  "internal_volume": 268427.3,
+  "internal_share_total": 0.6786,
+  "internal_share_median_member": 0.658,
+  "internal_lift": 14.6797,
+  "pair_density": 1.0
+ },
+ "null_R1_internal_max": 6882.4,
+ "null_R1_internal_mean": 4336.6,
+ "null_R1_p": 0.004975124378109453,
+ "null_full_runs_with_flag": 0,
+ "null_full_max_median_internal_share": 0.024,
+ "pairs_tested": 9320,
+ "pairs_bonferroni_family": 1898326,
+ "pairs_flagged": 44,
+ "pairs_flagged_inside_R1": 43,
+ "pairs_flagged_outside": {
+  "P1": [
+   58,
+   8240
+  ]
+ },
+ "pair_mechanics": [
+  {
+   "pair": "58-8240",
+   "trades": 474,
+   "first": "2026-09-24 00:00:04.792000",
+   "last": "2026-09-25 23:20:03.166000",
+   "volume": 8461.2,
+   "net_a": 0.0,
+   "median_gap_s": 300.9,
+   "share_gaps_270_330s": 0.863,
+   "share_seconds_55_to_05": 0.846,
+   "share_next_trade_same_size_reversed": 0.507,
+   "share_sizes_netting_to_zero": 1.0,
+   "distinct_sizes": 37,
+   "max_trades_per_size_and_direction": 12,
+   "size_min": 16.0,
+   "size_max": 19.6,
+   "median_abs_dev_bps": 1.53,
+   "taker_share_a": 0.544,
+   "case": "P1"
+  }
+ ],
+ "fp_pcs": 9,
+ "fp_clusters": 8,
+ "fp_ring_labels": [
+  4
+ ],
+ "lookalikes": [
+  {
+   "account": 3044,
+   "trades": 541,
+   "volume": 39237.8,
+   "trades_with_R1": 0,
+   "expected_trades_with_R1": 2.9,
+   "volume_with_R1": 0.0,
+   "top_partner_share": 0.095,
+   "counterparties": 209,
+   "net_ratio": 0.006,
+   "flagged_pairs": 0
+  },
+  {
+   "account": 8444,
+   "trades": 1037,
+   "volume": 36395.6,
+   "trades_with_R1": 0,
+   "expected_trades_with_R1": 4.2,
+   "volume_with_R1": 0.0,
+   "top_partner_share": 0.11,
+   "counterparties": 155,
+   "net_ratio": 0.046,
+   "flagged_pairs": 0
+  },
+  {
+   "account": 10228,
+   "trades": 605,
+   "volume": 39702.0,
+   "trades_with_R1": 0,
+   "expected_trades_with_R1": 3.8,
+   "volume_with_R1": 0.0,
+   "top_partner_share": 0.093,
+   "counterparties": 207,
+   "net_ratio": 0.006,
+   "flagged_pairs": 0
+  }
+ ],
+ "R1_flatness": {
+  "group_net": 0.0,
+  "group_net_raw": -3.637978807091713e-12,
+  "members_flat": 0,
+  "pool_size": 205,
+  "sim_median_abs_net": 53278.7,
+  "sim_share_within_0.05": 0.0,
+  "p_value": 4.999750012499375e-05
+ },
+ "digits": [
+  {
+   "set": "R1 internal",
+   "trades": 1623,
+   "median_size": 145.5,
+   "share_last_digit_0": 0.0986,
+   "share_multiple_of_5": 0.0173,
+   "chi2_p_last_digit_uniform": 0.7323100351631846,
+   "benford_mad": 0.0377
+  },
+  {
+   "set": "pair 58 / 8240",
+   "trades": 474,
+   "median_size": 17.8,
+   "share_last_digit_0": 0.1055,
+   "share_multiple_of_5": 0.0,
+   "chi2_p_last_digit_uniform": 0.027472521083313318,
+   "benford_mad": 0.1553
+  },
+  {
+   "set": "rest of market",
+   "trades": 632769,
+   "median_size": 17.9,
+   "share_last_digit_0": 0.1679,
+   "share_multiple_of_5": 0.049,
+   "chi2_p_last_digit_uniform": 0.0,
+   "benford_mad": 0.0329
+  }
+ ],
+ "behaviour": [
+  {
+   "set": "R1 internal",
+   "trades": 1623,
+   "median_abs_dev_bps": 0.776,
+   "share_at_prevailing_price": 0.288,
+   "taker_buy_share": 0.494,
+   "chi2_p_second_of_minute_uniform": 0.0005435251651191036,
+   "median_gap_between_trades_s": 96.42
+  },
+  {
+   "set": "R1 vs outside",
+   "trades": 6317,
+   "median_abs_dev_bps": 0.728,
+   "share_at_prevailing_price": 0.278,
+   "taker_buy_share": 0.51,
+   "chi2_p_second_of_minute_uniform": 2.2194206817849018e-64,
+   "median_gap_between_trades_s": 0.0
+  },
+  {
+   "set": "pair 58 / 8240",
+   "trades": 474,
+   "median_abs_dev_bps": 1.527,
+   "share_at_prevailing_price": 0.084,
+   "taker_buy_share": 0.492,
+   "chi2_p_second_of_minute_uniform": 0.0,
+   "median_gap_between_trades_s": 300.86
+  },
+  {
+   "set": "rest of market",
+   "trades": 632769,
+   "median_abs_dev_bps": 1.732,
+   "share_at_prevailing_price": 0.162,
+   "taker_buy_share": 0.48,
+   "chi2_p_second_of_minute_uniform": 0.0,
+   "median_gap_between_trades_s": 0.0
+  }
+ ],
+ "R1_members": [
+  {
+   "account": 248,
+   "trades": 850,
+   "volume": 68269.3,
+   "internal_trades": 266,
+   "internal_volume": 44557.1,
+   "internal_share": 0.653,
+   "internal_partners": 9,
+   "net_total": 4250.9,
+   "net_vs_outside": 4252.4,
+   "max_abs_internal_position": 537.6,
+   "internal_turnover": 82.9,
+   "max_abs_position_all": 4461.0
+  },
+  {
+   "account": 1515,
+   "trades": 1008,
+   "volume": 67669.8,
+   "internal_trades": 280,
+   "internal_volume": 43691.7,
+   "internal_share": 0.646,
+   "internal_partners": 9,
+   "net_total": -2240.0,
+   "net_vs_outside": -2243.1,
+   "max_abs_internal_position": 713.5,
+   "internal_turnover": 61.2,
+   "max_abs_position_all": 2832.3
+  },
+  {
+   "account": 1818,
+   "trades": 992,
+   "volume": 79350.6,
+   "internal_trades": 306,
+   "internal_volume": 51697.5,
+   "internal_share": 0.652,
+   "internal_partners": 9,
+   "net_total": 3242.0,
+   "net_vs_outside": 3320.5,
+   "max_abs_internal_position": 606.3,
+   "internal_turnover": 85.3,
+   "max_abs_position_all": 3270.0
+  },
+  {
+   "account": 2935,
+   "trades": 839,
+   "volume": 71549.7,
+   "internal_trades": 284,
+   "internal_volume": 46008.3,
+   "internal_share": 0.643,
+   "internal_partners": 9,
+   "net_total": 3131.5,
+   "net_vs_outside": 3337.8,
+   "max_abs_internal_position": 823.5,
+   "internal_turnover": 55.9,
+   "max_abs_position_all": 3448.4
+  },
+  {
+   "account": 4476,
+   "trades": 1160,
+   "volume": 101286.7,
+   "internal_trades": 422,
+   "internal_volume": 71912.5,
+   "internal_share": 0.71,
+   "internal_partners": 9,
+   "net_total": -5432.7,
+   "net_vs_outside": -5429.2,
+   "max_abs_internal_position": 711.6,
+   "internal_turnover": 101.1,
+   "max_abs_position_all": 6012.0
+  },
+  {
+   "account": 6435,
+   "trades": 938,
+   "volume": 73868.6,
+   "internal_trades": 296,
+   "internal_volume": 47871.0,
+   "internal_share": 0.648,
+   "internal_partners": 9,
+   "net_total": 5849.2,
+   "net_vs_outside": 5911.6,
+   "max_abs_internal_position": 642.1,
+   "internal_turnover": 74.6,
+   "max_abs_position_all": 5962.4
+  },
+  {
+   "account": 6524,
+   "trades": 893,
+   "volume": 76029.2,
+   "internal_trades": 290,
+   "internal_volume": 50473.5,
+   "internal_share": 0.664,
+   "internal_partners": 9,
+   "net_total": -5822.4,
+   "net_vs_outside": -6071.1,
+   "max_abs_internal_position": 949.3,
+   "internal_turnover": 53.2,
+   "max_abs_position_all": 6239.3
+  },
+  {
+   "account": 7375,
+   "trades": 891,
+   "volume": 76699.0,
+   "internal_trades": 310,
+   "internal_volume": 50877.1,
+   "internal_share": 0.663,
+   "internal_partners": 9,
+   "net_total": -2310.8,
+   "net_vs_outside": -2560.7,
+   "max_abs_internal_position": 892.9,
+   "internal_turnover": 57.0,
+   "max_abs_position_all": 3103.3
+  },
+  {
+   "account": 9812,
+   "trades": 1002,
+   "volume": 86768.3,
+   "internal_trades": 394,
+   "internal_volume": 63366.8,
+   "internal_share": 0.73,
+   "internal_partners": 9,
+   "net_total": 2623.7,
+   "net_vs_outside": 2751.5,
+   "max_abs_internal_position": 679.9,
+   "internal_turnover": 93.2,
+   "max_abs_position_all": 3408.9
+  },
+  {
+   "account": 10189,
+   "trades": 990,
+   "volume": 89604.8,
+   "internal_trades": 398,
+   "internal_volume": 66399.1,
+   "internal_share": 0.741,
+   "internal_partners": 9,
+   "net_total": -3291.4,
+   "net_vs_outside": -3269.7,
+   "max_abs_internal_position": 792.5,
+   "internal_turnover": 83.8,
+   "max_abs_position_all": 3585.2
+  }
+ ],
+ "R1_internal_trades": 1623,
+ "R1_internal_volume": 268427.3,
+ "R1_internal_usd": 2539978.0,
+ "R1_daily_internal_volume": {
+  "2026-09-21": 51862.7,
+  "2026-09-22": 61993.9,
+  "2026-09-23": 56917.1,
+  "2026-09-24": 26592.1,
+  "2026-09-25": 29552.9,
+  "2026-09-26": 13180.4,
+  "2026-09-27": 28328.2
+ },
+ "turnover_R1_median": 22.3,
+ "turnover_others_median": 6.4,
+ "turnover_R1_rank_pct": 0.822,
+ "flagged_trades": 2097,
+ "flagged_volume": 276888.5,
+ "flagged_usd": 2618879.0,
+ "flagged_share_market_volume": 0.00611,
+ "flat_accounts_share": 0.444,
+ "flat_accounts_share_300plus": 0.072,
+ "sync": {
+  "big_blocks": 327,
+  "hubs": [
+   544,
+   5968,
+   6159,
+   6233,
+   7458,
+   8063,
+   9237
+  ],
+  "flagged_pairs": 7,
+  "null_mean": 0.96,
+  "null_max": 4,
+  "null_p": 0.004975124378109453,
+  "groups": {
+   "S1": {
+    "members": [
+     1096,
+     2128,
+     3931,
+     9048
+    ],
+    "mutual_trades": 0,
+    "first_trade_spread_min": 2223.7,
+    "last_trade_spread_min": 7.4,
+    "joint_episodes": [
+     {
+      "episode": "3",
+      "side": "BUY SELL",
+      "start": "2026-09-23 14:02:20.657",
+      "end": "2026-09-23 14:12:07.242",
+      "accounts": "1096 2128 3931 9048",
+      "n_accounts": "4",
+      "base": "136002.4",
+      "quote": "1283475.02",
+      "quote_cv": "0.5093",
+      "px_before": "9.587",
+      "px_end": "9.3199",
+      "px_end_plus_60m": "9.313"
+     },
+     {
+      "episode": "4",
+      "side": "BUY",
+      "start": "2026-09-23 17:17:44.144",
+      "end": "2026-09-23 17:19:50.209",
+      "accounts": "2128 9048",
+      "n_accounts": "2",
+      "base": "60395.9",
+      "quote": "555591.8",
+      "quote_cv": "0.1154",
+      "px_before": "9.1752",
+      "px_end": "9.1993",
+      "px_end_plus_60m": "9.1505"
+     },
+     {
+      "episode": "6",
+      "side": "SELL",
+      "start": "2026-09-25 14:03:45.791",
+      "end": "2026-09-25 14:11:12.043",
+      "accounts": "1096 2128 3931 9048",
+      "n_accounts": "4",
+      "base": "254006.9",
+      "quote": "2406074.45",
+      "quote_cv": "0.5708",
+      "px_before": "9.5317",
+      "px_end": "9.5775",
+      "px_end_plus_60m": "9.6634"
+     }
+    ],
+    "grid_runs_fully_recovered": 3,
+    "grid_runs_partly_recovered": 4,
+    "members_detail": [
+     {
+      "account": 1096,
+      "trades": 1142,
+      "volume": 177500.0,
+      "net_week": -27500.0,
+      "first_trade": "2026-09-22 01:01:33.031000",
+      "last_trade": "2026-09-25 14:11:12.043000",
+      "taker_share": 1.0,
+      "cash_week_quote": 232230.0,
+      "big_blocks": "BUY 09-23 12:22:13 50000.0 base 488,801 quote | BUY 09-25 09:32:45 25000.0 base 233,570 quote | SELL 09-22 01:01:33 25000.0 base 225,196 quote | SELL 09-23 14:11:54 52500.0 base 490,564 quote | SELL 09-25 14:06:12 25000.0 base 238,841 quote"
+     },
+     {
+      "account": 2128,
+      "trades": 391,
+      "volume": 165637.2,
+      "net_week": 0.0,
+      "first_trade": "2026-09-23 14:02:20.657000",
+      "last_trade": "2026-09-25 14:03:45.791000",
+      "taker_share": 0.992,
+      "cash_week_quote": 19071.0,
+      "big_blocks": "BUY 09-23 14:02:20 20861.1 base 200,162 quote | BUY 09-23 17:17:44 32691.0 base 300,465 quote | SELL 09-23 14:07:46 20861.1 base 197,671 quote | SELL 09-25 14:03:45 61957.5 base 588,789 quote"
+     },
+     {
+      "account": 3931,
+      "trades": 483,
+      "volume": 150505.0,
+      "net_week": -34.4,
+      "first_trade": "2026-09-23 14:05:17.117000",
+      "last_trade": "2026-09-25 14:05:54.348000",
+      "taker_share": 0.358,
+      "cash_week_quote": 11405.0,
+      "big_blocks": "SELL 09-23 14:08:17 20899.6 base 197,342 quote | SELL 09-25 14:05:54 54335.7 base 513,993 quote"
+     },
+     {
+      "account": 9048,
+      "trades": 666,
+      "volume": 267223.0,
+      "net_week": -34.4,
+      "first_trade": "2026-09-23 14:03:10.856000",
+      "last_trade": "2026-09-25 14:05:39.738000",
+      "taker_share": 0.536,
+      "cash_week_quote": 39242.0,
+      "big_blocks": "BUY 09-23 17:18:15 27704.9 base 255,127 quote | SELL 09-23 14:08:02 20880.6 base 197,736 quote | SELL 09-25 14:05:00 112713.7 base 1,064,451 quote"
+     }
+    ]
+   },
+   "S2": {
+    "members": [
+     3326,
+     4140
+    ],
+    "mutual_trades": 0,
+    "first_trade_spread_min": 2378.0,
+    "last_trade_spread_min": 2.8,
+    "joint_episodes": [
+     {
+      "episode": "1",
+      "side": "SELL",
+      "start": "2026-09-23 15:36:29.224",
+      "end": "2026-09-23 15:38:53.801",
+      "accounts": "3326 4140",
+      "n_accounts": "2",
+      "base": "120971.4",
+      "quote": "1118274.69",
+      "quote_cv": "0.1575",
+      "px_before": "9.2875",
+      "px_end": "9.2377",
+      "px_end_plus_60m": "9.1473"
+     },
+     {
+      "episode": "2",
+      "side": "BUY",
+      "start": "2026-09-25 11:28:00.911",
+      "end": "2026-09-25 11:40:32.699",
+      "accounts": "3326 4140",
+      "n_accounts": "2",
+      "base": "475323.3",
+      "quote": "4621252.68",
+      "quote_cv": "0.673",
+      "px_before": "9.5868",
+      "px_end": "9.8709",
+      "px_end_plus_60m": "9.8696"
+     }
+    ],
+    "grid_runs_fully_recovered": 12,
+    "grid_runs_partly_recovered": 12,
+    "members_detail": [
+     {
+      "account": 3326,
+      "trades": 790,
+      "volume": 284143.9,
+      "net_week": 138819.9,
+      "first_trade": "2026-09-23 14:20:51.382000",
+      "last_trade": "2026-09-25 11:40:32.699000",
+      "taker_share": 1.0,
+      "cash_week_quote": -1371386.0,
+      "big_blocks": "BUY 09-25 11:28:00 185956.1 base 1,791,223 quote | BUY 09-25 11:40:23 25525.8 base 251,933 quote | SELL 09-23 15:37:10 47231.6 base 436,420 quote"
+     },
+     {
+      "account": 4140,
+      "trades": 1028,
+      "volume": 354409.5,
+      "net_week": 206929.9,
+      "first_trade": "2026-09-21 22:42:48.947000",
+      "last_trade": "2026-09-25 11:37:44.248000",
+      "taker_share": 1.0,
+      "cash_week_quote": -2046287.0,
+      "big_blocks": "BUY 09-25 11:33:45 186469.0 base 1,816,905 quote | BUY 09-25 11:37:22 77372.4 base 761,191 quote | SELL 09-23 15:36:29 38994.7 base 361,153 quote | SELL 09-23 15:38:32 34745.1 base 320,702 quote"
+     }
+    ]
+   }
+  },
+  "grid_runs": 12
+ },
+ "mirror": {
+  "accounts": 880,
+  "pairs_tested": 3594,
+  "flagged": [
+   {
+    "a": 3044,
+    "b": 10228,
+    "corr": -0.4896,
+    "shared_minutes": 75
+   }
+  ],
+  "next_best_corr": -0.2094,
+  "next_best_p": 0.2376237623762376,
+  "null_q05": -0.3796,
+  "null_min": -0.5102,
+  "null_median": -0.1408,
+  "null_runs": 100,
+  "p": 0.019801980198019802,
+  "3044_10228": {
+   "leader": 3044,
+   "follower": 10228,
+   "lag_profile_min_corr": -0.3216,
+   "lag_profile_min_at_s": 2,
+   "lag_profile_nonzero": {
+    "1": -0.0497,
+    "2": -0.3216,
+    "3": -0.2948,
+    "4": -0.0779
+   },
+   "matched_orders": 60,
+   "lag_min": 1.348,
+   "lag_median": 2.5225,
+   "lag_max": 3.606,
+   "buy_first": 30,
+   "size_min": 315.5,
+   "size_max": 564.9,
+   "legs_base": 52248.6,
+   "pair_cash_quote": -306.5,
+   "second_leg_bps_median": -3.62,
+   "shared_maker_share": 0.417,
+   "by_day": {
+    "2026-09-21": 12,
+    "2026-09-22": 14,
+    "2026-09-23": 21,
+    "2026-09-24": 3,
+    "2026-09-25": 8,
+    "2026-09-26": 1,
+    "2026-09-27": 1
+   },
+   "direct_trades": 0,
+   "accounts": {
+    "3044": {
+     "trades": 541,
+     "taker_share": 0.784,
+     "orders_ge_min": 78,
+     "net": -223.4,
+     "first": "2026-09-21 00:34:05.743000",
+     "last": "2026-09-27 23:53:37.072000"
+    },
+    "10228": {
+     "trades": 605,
+     "taker_share": 0.79,
+     "orders_ge_min": 77,
+     "net": 238.4,
+     "first": "2026-09-21 00:35:01.198000",
+     "last": "2026-09-27 23:53:39.235000"
+    }
+   }
+  },
+  "coactive_check": {
+   "top": [
+    {
+     "a": 3044,
+     "b": 10228,
+     "corr": -0.9063,
+     "shared_minutes": 75
+    },
+    {
+     "a": 5339,
+     "b": 9261,
+     "corr": -0.7211,
+     "shared_minutes": 77
+    },
+    {
+     "a": 341,
+     "b": 9261,
+     "corr": -0.7198,
+     "shared_minutes": 77
+    }
+   ],
+   "null_median": -0.7743,
+   "null_min": -0.9838,
+   "p_top": 0.16831683168316833
+  }
+ },
+ "dni": {
+  "recurring_sizes_top5": [
+   {
+    "size": 1.2,
+    "trades": 17840,
+    "share_of_all_trades": 0.0281,
+    "accounts": 1500,
+    "top_account": 6994,
+    "top_account_share_of_size": 0.732,
+    "top_account_buy_share": 0.009,
+    "top_account_taker_share": 0.997
+   },
+   {
+    "size": 1.1,
+    "trades": 12353,
+    "share_of_all_trades": 0.0195,
+    "accounts": 1147,
+    "top_account": 6994,
+    "top_account_share_of_size": 0.618,
+    "top_account_buy_share": 0.019,
+    "top_account_taker_share": 0.992
+   },
+   {
+    "size": 1.3,
+    "trades": 11536,
+    "share_of_all_trades": 0.0182,
+    "accounts": 1603,
+    "top_account": 6994,
+    "top_account_share_of_size": 0.502,
+    "top_account_buy_share": 0.012,
+    "top_account_taker_share": 0.992
+   },
+   {
+    "size": 5.0,
+    "trades": 9789,
+    "share_of_all_trades": 0.0154,
+    "accounts": 1256,
+    "top_account": 10340,
+    "top_account_share_of_size": 0.41,
+    "top_account_buy_share": 0.281,
+    "top_account_taker_share": 0.0
+   },
+   {
+    "size": 11.0,
+    "trades": 8620,
+    "share_of_all_trades": 0.0136,
+    "accounts": 927,
+    "top_account": 6994,
+    "top_account_share_of_size": 0.112,
+    "top_account_buy_share": 0.241,
+    "top_account_taker_share": 0.749
+   }
+  ],
+  "clip_accounts": 18,
+  "clip_accounts_one_sided": 9,
+  "clip_accounts_two_sided": [
+   4105,
+   4664,
+   5487,
+   4014,
+   5181,
+   5014,
+   4379,
+   562,
+   885
+  ],
+  "clip_two_sided_top_counterparties": [
+   6994,
+   10416
+  ],
+  "clip_two_sided_max_top_cp_share": 0.321,
+  "clip_two_sided_max_pair_lift": 4.67,
+  "clip_accounts_flagged_pairs": 0,
+  "clip_accounts_in_flagged_cases": [],
+  "second_uniform_share": 0.0167,
+  "second_max_share": 0.0221,
+  "second_min_share": 0.0145,
+  "second_top2": [
+   {
+    "second": 11,
+    "share": 0.0221,
+    "taker_buy_share": 0.629,
+    "top_excess_account": 1357,
+    "top_excess_trades": 2601
+   },
+   {
+    "second": 41,
+    "share": 0.0214,
+    "taker_buy_share": 0.5969,
+    "top_excess_account": 1357,
+    "top_excess_trades": 2611
+   }
+  ],
+  "benford_ks": [
+   {
+    "set": "R1 internal",
+    "trades": 1623,
+    "ks_distance": 0.156,
+    "share_digit_1": 0.439
+   },
+   {
+    "set": "pair 58 / 8240",
+    "trades": 474,
+    "ks_distance": 0.699,
+    "share_digit_1": 1.0
+   },
+   {
+    "set": "rest of market",
+    "trades": 632769,
+    "ks_distance": 0.094,
+    "share_digit_1": 0.378
+   }
+  ],
+  "hill_by_day": {
+   "2026-09-21": 2.398,
+   "2026-09-22": 1.882,
+   "2026-09-23": 1.592,
+   "2026-09-24": 1.699,
+   "2026-09-25": 1.405,
+   "2026-09-26": 2.504,
+   "2026-09-27": 1.75
+  },
+  "second_other_taker_buy_share": 0.474,
+  "second_top_account": {
+   "account": 1357,
+   "trades": 5418,
+   "share_on_top2_seconds": 0.995,
+   "buy_share": 1.0,
+   "median_gap_s": 30.0,
+   "first": "2026-09-25 17:20:11.042000",
+   "last": "2026-09-27 13:51:11.034000"
+  }
+ },
+ "literature": {
+  "scc_passes": 12845,
+  "scc_distinct": 151,
+  "scc_cut_count": 100.0,
+  "scc_candidates": 4,
+  "scc_top5": [
+   {
+    "members": "965 5212 6233 10416",
+    "count": 539,
+    "overlap_R1": 0,
+    "overlap_P1": 0
+   },
+   {
+    "members": "6233 10416",
+    "count": 428,
+    "overlap_R1": 0,
+    "overlap_P1": 0
+   },
+   {
+    "members": "58 8240",
+    "count": 232,
+    "overlap_R1": 0,
+    "overlap_P1": 2
+   },
+   {
+    "members": "965 3074 5212 6233 10416",
+    "count": 175,
+    "overlap_R1": 0,
+    "overlap_P1": 0
+   },
+   {
+    "members": "959 965 3074 5212 6233 10416",
+    "count": 64,
+    "overlap_R1": 0,
+    "overlap_P1": 0
+   }
+  ],
+  "scc_P1_rank": 3,
+  "scc_R1_alone_ever": false,
+  "scc_smallest_containing_R1": 120,
+  "vm_matched": {
+   "58 8240": {
+    "trades": 474,
+    "base": 8461.2,
+    "by_window": {
+     "1D": 178,
+     "1h": 296
+    }
+   },
+   "6233 10416": {
+    "trades": 45,
+    "base": 1825.1,
+    "by_window": {
+     "1h": 45
+    }
+   },
+   "965 5212 6233 10416": {
+    "trades": 10,
+    "base": 434.7,
+    "by_window": {
+     "1h": 10
+    }
+   }
+  },
+  "vm_R1_given_matched_trades": 6,
+  "R1_internal_trades": 1623,
+  "R1_internal_net_abs_max": 249.9,
+  "R1_internal_mean_size": 165.39,
+  "R1_net_over_internal_max": 0.004927,
+  "R1_net_over_internal_median": 0.001411,
+  "netting_null_median": 0.1177,
+  "netting_null_min": 0.0364,
+  "netting_null_p": 0.0004997501249375312,
+  "nw_iterations": 12,
+  "nw_score_quantiles": {
+   "0.5": 0.431,
+   "0.9": 0.908,
+   "0.99": 0.917
+  },
+  "nw_R1": [
+   0.392,
+   0.464,
+   0.448,
+   0.608,
+   0.43,
+   0.456,
+   0.521,
+   0.325,
+   0.445,
+   0.379
+  ],
+  "nw_R1_x0": [
+   0.234,
+   0.364,
+   0.34,
+   0.672,
+   0.329,
+   0.363,
+   0.504,
+   0.107,
+   0.358,
+   0.226
+  ],
+  "nw_P1": [
+   0.648,
+   0.688
+  ],
+  "nw_makers_6233_10416": [
+   0.748,
+   0.82
+  ],
+  "nw_flags": [
+   {
+    "theta": 0.8,
+    "trades": 111819,
+    "base": 5927951.7,
+    "accounts": 3675,
+    "account_list": ""
+   },
+   {
+    "theta": 0.85,
+    "trades": 4706,
+    "base": 783677.7,
+    "accounts": 808,
+    "account_list": ""
+   },
+   {
+    "theta": 0.9,
+    "trades": 8,
+    "base": 262.5,
+    "accounts": 15,
+    "account_list": "31 722 748 2634 3990 4723 4940 5256 5483 6232 6440 7753 8954 9904 10566"
+   },
+   {
+    "theta": 0.95,
+    "trades": 0,
+    "base": 0.0,
+    "accounts": 0,
+    "account_list": ""
+   }
+  ],
+  "makers_6233_10416_trades": 4452,
+  "makers_6233_10416_taker_6233_share": 1.0
+ }
+}

@@ -1,0 +1,4 @@
+account,trades,volume,trades_with_R1,expected_trades_with_R1,volume_with_R1,top_partner_share,counterparties,net_ratio,flagged_pairs
+3044,541,39237.8,0,2.9,0.0,0.095,209,0.006,0
+8444,1037,36395.6,0,4.2,0.0,0.11,155,0.046,0
+10228,605,39702.0,0,3.8,0.0,0.093,207,0.006,0
