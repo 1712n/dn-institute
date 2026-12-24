@@ -1,0 +1,14 @@
+,value
+rows_used,634866
+rows_dropped_invalid,0
+exact_duplicate_rows,6696
+self_trades_taker_eq_maker,0
+accounts,10631
+t_start,2026-09-21 00:00:02.652000
+t_end,2026-09-27 23:59:10.774000
+base_volume,45302999.9
+quote_volume,429234828.5
+price_min,8.52
+price_max,10.95
+max_gap_minutes,162.5
+share_integer_sizes,0.1677

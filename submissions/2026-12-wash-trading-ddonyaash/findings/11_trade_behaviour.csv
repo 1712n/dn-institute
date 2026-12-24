@@ -1,0 +1,5 @@
+set,trades,median_abs_dev_bps,share_at_prevailing_price,taker_buy_share,chi2_p_second_of_minute_uniform,median_gap_between_trades_s
+R1 internal,1623,0.776,0.288,0.494,0.0005435251651191036,96.42
+R1 vs outside,6317,0.728,0.278,0.51,2.2194206817849018e-64,0.0
+pair 58 / 8240,474,1.527,0.084,0.492,0.0,300.86
+rest of market,632769,1.732,0.162,0.48,0.0,0.0

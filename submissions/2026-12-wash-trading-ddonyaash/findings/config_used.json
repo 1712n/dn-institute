@@ -1,0 +1,84 @@
+{
+ "seed": 7,
+ "cell_minutes": 5,
+ "min_trades": 30,
+ "svd_k": 32,
+ "hdbscan_min_cluster_size": 3,
+ "max_cluster_size": 200,
+ "min_internal_share": 0.25,
+ "min_internal_lift": 5.0,
+ "grid_svd_k": [
+  16,
+  32,
+  64
+ ],
+ "grid_min_cluster_size": [
+  2,
+  3,
+  5
+ ],
+ "grid_seeds": [
+  0,
+  1,
+  2
+ ],
+ "n_null_runs": 200,
+ "n_null_full_pipeline": 30,
+ "n_flat_sims": 20000,
+ "pair_min_trades": 10,
+ "pair_min_lift": 5.0,
+ "pair_min_share": 0.05,
+ "fp_pca_var": 0.9,
+ "fp_min_cluster_size": 8,
+ "fp_min_samples": 3,
+ "sync_block_gap_s": 60,
+ "sync_min_block": 20000,
+ "sync_window_s": 600,
+ "sync_occasion_sep_s": 3600,
+ "sync_min_occasions": 2,
+ "sync_hub_partners": 10,
+ "sync_grid_blocks": [
+  15000,
+  20000,
+  30000
+ ],
+ "sync_grid_hubs": [
+  5,
+  8,
+  10,
+  15
+ ],
+ "n_sync_null": 200,
+ "flow_min_trades": 100,
+ "flow_clip": 3,
+ "flow_trend_minutes": 61,
+ "flow_min_shared": 50,
+ "n_flow_null": 100,
+ "flow_alpha": 0.05,
+ "flow_max_lag_s": 10,
+ "mirror_min_order": 100,
+ "mirror_window_s": 5,
+ "mirror_tol": 0.01,
+ "clip_top_sizes": 15,
+ "clip_min_trades": 200,
+ "clip_min_share": 0.5,
+ "clip_one_sided": 0.1,
+ "hill_k": 500,
+ "vw_top_share": 0.03,
+ "vw_windows": [
+  "1h",
+  "1D",
+  "7D"
+ ],
+ "vw_margin": 0.01,
+ "nw_c": 0.005,
+ "nw_rho": 0.5,
+ "nw_tol": 1e-05,
+ "nw_thetas": [
+  0.8,
+  0.85,
+  0.9,
+  0.95
+ ],
+ "n_netting_sims": 2000
+}
