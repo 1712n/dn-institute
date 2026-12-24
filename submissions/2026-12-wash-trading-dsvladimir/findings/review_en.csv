@@ -1,0 +1,67 @@
+﻿ID,Suspicion,Reason for review,Detection method,Follow-up
+58,High,237 equal-size round trips. Zero net position within the pair.,"§03, 12 · Size matching, 300 s grid and mutual fill frequency","Ownership, order times and price risk"
+8240,High,237 equal-size round trips. Zero net position within the pair.,"§03, 12 · Size matching, 300 s grid and mutual fill frequency","Ownership, order times and price risk"
+248,High,414 cycles cover 1495 of 1623 internal fills.,§04–05 · Cycles of 3–5 IDs and size permutations,Common control and order sequence
+1515,High,414 cycles cover 1495 of 1623 internal fills.,§04–05 · Cycles of 3–5 IDs and size permutations,Common control and order sequence
+1818,High,414 cycles cover 1495 of 1623 internal fills.,§04–05 · Cycles of 3–5 IDs and size permutations,Common control and order sequence
+2935,High,414 cycles cover 1495 of 1623 internal fills.,§04–05 · Cycles of 3–5 IDs and size permutations,Common control and order sequence
+4476,High,414 cycles cover 1495 of 1623 internal fills.,§04–05 · Cycles of 3–5 IDs and size permutations,Common control and order sequence
+6435,High,414 cycles cover 1495 of 1623 internal fills.,§04–05 · Cycles of 3–5 IDs and size permutations,Common control and order sequence
+6524,High,414 cycles cover 1495 of 1623 internal fills.,§04–05 · Cycles of 3–5 IDs and size permutations,Common control and order sequence
+7375,High,414 cycles cover 1495 of 1623 internal fills.,§04–05 · Cycles of 3–5 IDs and size permutations,Common control and order sequence
+9812,High,414 cycles cover 1495 of 1623 internal fills.,§04–05 · Cycles of 3–5 IDs and size permutations,Common control and order sequence
+10189,High,414 cycles cover 1495 of 1623 internal fills.,§04–05 · Cycles of 3–5 IDs and size permutations,Common control and order sequence
+3044,Medium,60 opposite-side episodes of similar size. No direct trades.,"§06, 19–20 · Time shifts and minute range reconstruction",Hedging and feed construction
+10228,Medium,60 opposite-side episodes of similar size. No direct trades.,"§06, 19–20 · Time shifts and minute range reconstruction",Hedging and feed construction
+679,Medium,"809 fills, flat position and 2650.17 pre-fee session loss.",§22–23 · Rolling market share and cash flows,Check incentives and duplicate sensitivity
+2224,Low,Two shared lot sizes across 14 timestamps.,§21 · Hourly lot matching and deduplication,Shared strategy or standard sizing
+8515,Low,Two shared lot sizes across 14 timestamps.,§21 · Hourly lot matching and deduplication,Shared strategy or standard sizing
+582,Low,In 44 matches 7623 follows 582 at a rounded 1% size.,§15 · Lag and size ratio,Possible copy trading
+7623,Low,In 44 matches 7623 follows 582 at a rounded 1% size.,§15 · Lag and size ratio,Possible copy trading
+1126,Low,Sync 14 · 5270 of 9256 events synchronized. Internal fills: 1222.,"§11–13 · ≥50 matches per edge on time, side and size",Shared signal. Links may be indirect
+1312,Low,Sync 14 · 5270 of 9256 events synchronized. Internal fills: 1222.,"§11–13 · ≥50 matches per edge on time, side and size",Shared signal. Links may be indirect
+2335,Low,Sync 14 · 5270 of 9256 events synchronized. Internal fills: 1222.,"§11–13 · ≥50 matches per edge on time, side and size",Shared signal. Links may be indirect
+3192,Low,Sync 14 · 5270 of 9256 events synchronized. Internal fills: 1222.,"§11–13 · ≥50 matches per edge on time, side and size",Shared signal. Links may be indirect
+4197,Low,Sync 14 · 5270 of 9256 events synchronized. Internal fills: 1222.,"§11–13 · ≥50 matches per edge on time, side and size",Shared signal. Links may be indirect
+4823,Low,Sync 14 · 5270 of 9256 events synchronized. Internal fills: 1222.,"§11–13 · ≥50 matches per edge on time, side and size",Shared signal. Links may be indirect
+8459,Low,Sync 14 · 5270 of 9256 events synchronized. Internal fills: 1222.,"§11–13 · ≥50 matches per edge on time, side and size",Shared signal. Links may be indirect
+8635,Low,Sync 14 · 5270 of 9256 events synchronized. Internal fills: 1222.,"§11–13 · ≥50 matches per edge on time, side and size",Shared signal. Links may be indirect
+8665,Low,Sync 14 · 5270 of 9256 events synchronized. Internal fills: 1222.,"§11–13 · ≥50 matches per edge on time, side and size",Shared signal. Links may be indirect
+9260,Low,Sync 14 · 5270 of 9256 events synchronized. Internal fills: 1222.,"§11–13 · ≥50 matches per edge on time, side and size",Shared signal. Links may be indirect
+9707,Low,Sync 14 · 5270 of 9256 events synchronized. Internal fills: 1222.,"§11–13 · ≥50 matches per edge on time, side and size",Shared signal. Links may be indirect
+10197,Low,Sync 14 · 5270 of 9256 events synchronized. Internal fills: 1222.,"§11–13 · ≥50 matches per edge on time, side and size",Shared signal. Links may be indirect
+10407,Low,Sync 14 · 5270 of 9256 events synchronized. Internal fills: 1222.,"§11–13 · ≥50 matches per edge on time, side and size",Shared signal. Links may be indirect
+10503,Low,Sync 14 · 5270 of 9256 events synchronized. Internal fills: 1222.,"§11–13 · ≥50 matches per edge on time, side and size",Shared signal. Links may be indirect
+1990,Low,Sync 10 · 3716 of 8635 events synchronized. Internal fills: 235.,"§11–13 · ≥50 matches per edge on time, side and size",Shared signal. Links may be indirect
+2528,Low,Sync 10 · 3716 of 8635 events synchronized. Internal fills: 235.,"§11–13 · ≥50 matches per edge on time, side and size",Shared signal. Links may be indirect
+2667,Low,Sync 10 · 3716 of 8635 events synchronized. Internal fills: 235.,"§11–13 · ≥50 matches per edge on time, side and size",Shared signal. Links may be indirect
+4317,Low,Sync 10 · 3716 of 8635 events synchronized. Internal fills: 235.,"§11–13 · ≥50 matches per edge on time, side and size",Shared signal. Links may be indirect
+6428,Low,Sync 10 · 3716 of 8635 events synchronized. Internal fills: 235.,"§11–13 · ≥50 matches per edge on time, side and size",Shared signal. Links may be indirect
+7515,Low,Sync 10 · 3716 of 8635 events synchronized. Internal fills: 235.,"§11–13 · ≥50 matches per edge on time, side and size",Shared signal. Links may be indirect
+7829,Low,Sync 10 · 3716 of 8635 events synchronized. Internal fills: 235.,"§11–13 · ≥50 matches per edge on time, side and size",Shared signal. Links may be indirect
+8103,Low,Sync 10 · 3716 of 8635 events synchronized. Internal fills: 235.,"§11–13 · ≥50 matches per edge on time, side and size",Shared signal. Links may be indirect
+8115,Low,Sync 10 · 3716 of 8635 events synchronized. Internal fills: 235.,"§11–13 · ≥50 matches per edge on time, side and size",Shared signal. Links may be indirect
+8534,Low,Sync 10 · 3716 of 8635 events synchronized. Internal fills: 235.,"§11–13 · ≥50 matches per edge on time, side and size",Shared signal. Links may be indirect
+273,Low,Sync 8 · 2799 of 6287 events synchronized. Internal fills: 403.,"§11–13 · ≥50 matches per edge on time, side and size",Shared signal. Links may be indirect
+951,Low,Sync 8 · 2799 of 6287 events synchronized. Internal fills: 403.,"§11–13 · ≥50 matches per edge on time, side and size",Shared signal. Links may be indirect
+1424,Low,"Sync 8 · 2799 of 6287 events synchronized. Internal fills: 403. | Exact reversals within 5 s, 3 of 81 transitions.","§11–13 · ≥50 matches per edge on time, side and size | §24 · Within-day permutations · BY = 0.0192",Shared signal. Links may be indirect | Possible automation. Inspect counterparties
+1698,Low,Sync 8 · 2799 of 6287 events synchronized. Internal fills: 403.,"§11–13 · ≥50 matches per edge on time, side and size",Shared signal. Links may be indirect
+5688,Low,Sync 8 · 2799 of 6287 events synchronized. Internal fills: 403.,"§11–13 · ≥50 matches per edge on time, side and size",Shared signal. Links may be indirect
+6155,Low,Sync 8 · 2799 of 6287 events synchronized. Internal fills: 403.,"§11–13 · ≥50 matches per edge on time, side and size",Shared signal. Links may be indirect
+6176,Low,Sync 8 · 2799 of 6287 events synchronized. Internal fills: 403.,"§11–13 · ≥50 matches per edge on time, side and size",Shared signal. Links may be indirect
+8826,Low,Sync 8 · 2799 of 6287 events synchronized. Internal fills: 403.,"§11–13 · ≥50 matches per edge on time, side and size",Shared signal. Links may be indirect
+3439,Low,Sync 4 · 647 of 2929 events synchronized. Internal fills: 0.,"§11–13 · ≥50 matches per edge on time, side and size",Shared signal. Links may be indirect
+4210,Low,Sync 4 · 647 of 2929 events synchronized. Internal fills: 0.,"§11–13 · ≥50 matches per edge on time, side and size",Shared signal. Links may be indirect
+7357,Low,Sync 4 · 647 of 2929 events synchronized. Internal fills: 0.,"§11–13 · ≥50 matches per edge on time, side and size",Shared signal. Links may be indirect
+7944,Low,Sync 4 · 647 of 2929 events synchronized. Internal fills: 0.,"§11–13 · ≥50 matches per edge on time, side and size",Shared signal. Links may be indirect
+4455,Low,Sync 2 · 418 of 7021 events synchronized. Internal fills: 0.,"§11–13 · ≥50 matches per edge on time, side and size",Shared signal. Links may be indirect
+7710,Low,Sync 2 · 418 of 7021 events synchronized. Internal fills: 0.,"§11–13 · ≥50 matches per edge on time, side and size",Shared signal. Links may be indirect
+5487,Low,"Exact reversals within 5 s, 558 of 610 transitions.",§24 · Within-day permutations · BY = 0.0192,Possible automation. Inspect counterparties
+5968,Low,"Exact reversals within 5 s, 41 of 705 transitions.",§24 · Within-day permutations · BY = 0.0192,Possible automation. Inspect counterparties
+595,Low,"Exact reversals within 5 s, 40 of 40 transitions.",§24 · Within-day permutations · BY = 0.0192,Possible automation. Inspect counterparties
+92,Low,"Exact reversals within 5 s, 35 of 49 transitions.",§24 · Within-day permutations · BY = 0.0192,Possible automation. Inspect counterparties
+1676,Low,"Exact reversals within 5 s, 22 of 36 transitions.",§24 · Within-day permutations · BY = 0.0192,Possible automation. Inspect counterparties
+6816,Low,"Exact reversals within 5 s, 22 of 24 transitions.",§24 · Within-day permutations · BY = 0.0192,Possible automation. Inspect counterparties
+9595,Low,"Exact reversals within 5 s, 18 of 627 transitions.",§24 · Within-day permutations · BY = 0.0192,Possible automation. Inspect counterparties
+5914,Low,"Exact reversals within 5 s, 12 of 604 transitions.",§24 · Within-day permutations · BY = 0.0192,Possible automation. Inspect counterparties
+1017,Low,"Exact reversals within 5 s, 4 of 28 transitions.",§24 · Within-day permutations · BY = 0.0192,Possible automation. Inspect counterparties
