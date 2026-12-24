@@ -64,7 +64,7 @@
  "clip_min_share": 0.5,
  "clip_one_sided": 0.1,
  "hill_k": 500,
- "vw_top_share": 0.03,
+ "vw_min_count": 100,
  "vw_windows": [
   "1h",
   "1D",

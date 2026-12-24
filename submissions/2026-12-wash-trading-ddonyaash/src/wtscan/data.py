@@ -52,5 +52,7 @@ def account_volume(df):
     out["bought"] = b.reindex(out.index).fillna(0)
     out["sold"] = s.reindex(out.index).fillna(0)
     out["volume"] = out["bought"] + out["sold"]
-    out["net"] = (out["bought"] - out["sold"]).round(1)
+    # raw net for analysis; sizes carry one decimal, so a net within 1e-6 of zero is flat (float noise only)
+    out["net"] = out["bought"] - out["sold"]
+    out["flat"] = out["net"].abs() <= 1e-6
     return out

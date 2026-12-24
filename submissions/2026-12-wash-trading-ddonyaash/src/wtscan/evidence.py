@@ -27,7 +27,7 @@ def member_table(df, group, acc):
             "internal_trades": len(I), "internal_volume": round(I["q"].sum(), 1),
             "internal_share": round(I["q"].sum() / acc.loc[a, "volume"], 3),
             "internal_partners": int(pd.concat([I["buyer"], I["seller"]]).nunique() - 1),
-            "net_total": acc.loc[a, "net"], "net_vs_outside": round(float(np.where(X["buyer"] == a, 1, -1) @ X["q"].values), 1),
+            "net_total": round(float(acc.loc[a, "net"]), 1), "net_vs_outside": round(float(np.where(X["buyer"] == a, 1, -1) @ X["q"].values), 1),
             "max_abs_internal_position": round(np.abs(pos_in).max(), 1),
             "internal_turnover": round(I["q"].sum() / max(np.abs(pos_in).max(), 1e-9), 1),
             "max_abs_position_all": round(np.abs(pos_all).max(), 1),
@@ -39,10 +39,11 @@ def group_flatness_test(acc, group, cfg, rng):
     """Is the group's combined weekly net closer to zero than random groups of similar accounts?"""
     obs = abs(acc.loc[group, "net"].sum())
     v = acc.loc[group, "volume"]
-    pool = acc[(acc["volume"] >= v.min() * 0.4) & (acc["volume"] <= v.max() * 1.5) & (acc["net"] != 0)].index.difference(group)
+    pool = acc[(acc["volume"] >= v.min() * 0.4) & (acc["volume"] <= v.max() * 1.5) & ~acc["flat"]].index.difference(group)
     sims = np.array([abs(acc.loc[rng.choice(pool, len(group), replace=False), "net"].sum()) for _ in range(cfg["n_flat_sims"])])
     p = (1 + (sims <= obs + 0.05).sum()) / (1 + len(sims))
-    return {"group_net": round(acc.loc[group, "net"].sum(), 2), "members_flat": int((acc.loc[group, "net"] == 0).sum()),
+    return {"group_net": round(float(acc.loc[group, "net"].sum()), 2) + 0.0, "group_net_raw": float(acc.loc[group, "net"].sum()),
+            "members_flat": int(acc.loc[group, "flat"].sum()),
             "pool_size": len(pool), "sim_median_abs_net": round(np.median(sims), 1),
             "sim_share_within_0.05": float((sims <= 0.05).mean()), "p_value": p}, sims
 

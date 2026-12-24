@@ -28,7 +28,7 @@ svd_k,min_cluster_size,selection,seed,flagged_clusters,best_jaccard_with_ring
 32,3,eom,2,1,1.0
 32,3,leaf,0,1,1.0
 32,3,leaf,1,1,1.0
-32,3,leaf,2,1,1.0
+32,3,leaf,2,0,0.0
 32,5,eom,0,1,1.0
 32,5,eom,1,1,1.0
 32,5,eom,2,1,1.0

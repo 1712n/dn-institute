@@ -115,7 +115,7 @@ def pair_plot(P, a, path):
     y.scatter(k[buy_a], P["q"].values[buy_a], s=14, c=BLUE, lw=0, label=f"{a} buys")
     y.scatter(k[~buy_a], P["q"].values[~buy_a], s=34, facecolors="none", edgecolors=ORANGE, lw=1.2, label=f"{a} sells")
     y.set_xlabel("trade number within the pair"); y.set_ylabel("size (base)")
-    y.set_title("Each size goes one way, then straight back", color=INK, loc="left")
+    y.set_title("Every size is traded equally often each way", color=INK, loc="left")
     y.legend(loc="lower left", bbox_to_anchor=(0, 1.08), ncol=2)
     _save(fig, path)
 

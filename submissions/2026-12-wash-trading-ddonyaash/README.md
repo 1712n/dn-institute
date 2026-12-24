@@ -12,20 +12,20 @@ pip install -r requirements.txt
 python run_all.py --data data/xms-challenge-data.csv --out .
 ```
 
-A run takes about 4 minutes on a laptop. It writes `findings/` and `report/figures/` and is deterministic (`seed = 7` in `run_all.py`). It prints:
+A run takes about 6 minutes on a laptop. It writes `findings/` and `report/figures/` and is deterministic (`seed = 7` in `run_all.py`). It prints:
 
 ```
 view 1 flagged: {'R1': [248, 1515, 1818, 2935, 4476, 6435, 6524, 7375, 9812, 10189]}
-null: 0.004975124378109453 0 0.192
+null: 0.004975124378109453 0 0.025
 pairs: {'P1': [58, 8240]}
 fingerprint ring labels [4] lookalikes [3044, 8444, 10228]
 flow pairs: [{'a': 3044, 'b': 10228, 'corr': -0.4896, 'shared_minutes': 75}] next -0.2094 null min -0.5102 p 0.019801980198019802
 sync groups: {'S1': [1096, 2128, 3931, 9048], 'S2': [3326, 4140]} null mean 0.96 p 0.004975124378109453
 dni: clip accounts 18 two-sided [4105, 4664, 5487, 4014, 5181, 5014, 4379, 562, 885]
-literature: SCC candidates 5 VM matched {'58 8240': 474, '6233 10416': 45, '965 5212 6233 10416': 10} R1 netting p 0.0004997501249375312
+literature: SCC candidates 4 VM matched {'58 8240': 474, '6233 10416': 45, '965 5212 6233 10416': 10} R1 netting p 0.0004997501249375312
 ```
 
-All thresholds are in the `CFG` dictionary at the top of `run_all.py`, and a run copies them to `findings/config_used.json`. The script works on any tape with the same six columns. On a much thinner tape, lower `min_trades` and `pair_min_trades`.
+All thresholds are in the `CFG` dictionary at the top of `run_all.py`, and a run copies them to `findings/config_used.json`. The script reproduces this investigation on this tape. It reads any tape with the same six columns, but the case sections (R1, P1, the synchronised groups, M1) assume those cases are found, so on another tape some steps would need guards. On a much thinner tape, lower `min_trades` and `pair_min_trades`.
 
 ## Code
 
@@ -40,7 +40,7 @@ All thresholds are in the `CFG` dictionary at the top of `run_all.py`, and a run
 | `src/wtscan/evidence.py` | checks run after detection: member table, combined flatness test, size digits, price and timing |
 | `src/wtscan/sync.py` | other suspicious activity: taker order blocks, synchronised-block pair screen, shifted-time null, sensitivity grid, group cards, mirrored orders of a flagged pair |
 | `src/wtscan/clips.py` | standard market-health checks: recurring clip sizes and their buy/sell balance, accounts with a dominant size, second of minute, Benford KS distance, Hill tail exponent by day |
-| `src/wtscan/literature.py` | published detectors as cross checks: iterative SCC counting with volume matching (Victor and Weintraud 2021), iterative network score (Sirolly, Ma and Kanoria 2025), R1 internal netting and its random-direction null |
+| `src/wtscan/literature.py` | published detectors as cross checks: iterative SCC counting with volume matching (Victor and Weintraud 2021), iterative network score (Sirolly, Ma, Kanoria and Sethi 2025), R1 internal netting and its random-direction null |
 | `src/wtscan/flows.py` | pairs of accounts with opposite position flows: minute flows, robust scaling and detrending, pair correlations, shifted-tape null, per-second lag profile |
 | `src/wtscan/figures.py` | figures in `report/figures/` |
 
@@ -64,7 +64,7 @@ All thresholds are in the `CFG` dictionary at the top of `run_all.py`, and a run
 | `findings/15_sync_pair_screen.csv` | account pairs with simultaneous large same-side blocks on 2 or more occasions |
 | `findings/16_sync_null.csv` | flagged pairs in 200 tapes with shifted block times |
 | `findings/17_sync_sensitivity.csv` | synchronised-block screen over block size and hub cut-off |
-| `findings/30_flow_pairs.csv`, `31_flow_null.csv` | most negative minute-flow correlations between accounts with no direct trades, and the shifted-tape null |
+| `findings/30_flow_pairs.csv`, `30b_flow_pairs_coactive.csv`, `31_flow_null.csv` | most negative minute-flow correlations between accounts with no direct trades, and the shifted-tape null |
 | `findings/32_flow_lag_profile.csv`, `33_mirror_legs.csv` | M1 per-second lag profile and its mirrored orders with prices and makers |
 | `findings/18_sync_group_members.csv`, `19_sync_group_episodes.csv` | S1 and S2 members, their large blocks, joint episodes with prices |
 | `findings/20_recurring_sizes.csv` | most frequent exact sizes, the account that carries each and its buy share |
@@ -80,4 +80,4 @@ All thresholds are in the `CFG` dictionary at the top of `run_all.py`, and a run
 
 The committed outputs come from Linux, Python 3.13, numpy 2.5.3, pandas 3.0.5, scipy 1.18.1, scikit-learn 1.9.1, matplotlib 3.11.2. The same numbers come out with numpy 2.5.5, pandas 3.1.2 and scikit-learn 1.10.0. Every random step uses `seed = 7`.
 
-One value is platform dependent: `null_full_max_median_internal_share` in `findings/numbers.json` (the most inward-looking cluster in the 30 full-pipeline shuffles) is 0.192 on Linux and 0.116 on macOS, because the SVD of near-random matrices differs in the last bits between BLAS libraries. Nothing is flagged in the shuffles on either platform. A few columns of `findings/05_account_profiles.csv` can differ in the fourth decimal for the same reason.
+One value can be platform dependent: `null_full_max_median_internal_share` in `findings/numbers.json` (the most inward-looking cluster in the 30 full-pipeline shuffles) comes from the SVD of near-random matrices, which differs in the last bits between BLAS libraries, so it can come out slightly different on macOS. Nothing is flagged in the shuffles either way. A few columns of `findings/05_account_profiles.csv` can differ in the fourth decimal for the same reason.

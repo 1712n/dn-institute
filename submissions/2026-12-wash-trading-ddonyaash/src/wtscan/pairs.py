@@ -36,6 +36,7 @@ def pair_mechanics(df, a, b):
     flips = P["buyer"].values[1:] != P["buyer"].values[:-1]
     same = q[1:] == q[:-1]
     sizes = P.assign(direction=np.where(P["buyer"] == a, 1, -1)).groupby("q")["direction"].sum()
+    per_dir = P.assign(a_buys=P["buyer"] == a).groupby(["q", "a_buys"]).size()
     return {
         "pair": f"{a}-{b}", "trades": len(P), "first": str(P["ts"].min()), "last": str(P["ts"].max()),
         "volume": round(P["q"].sum(), 1), "net_a": round(float(np.where(P["buyer"] == a, 1, -1) @ P["q"].values), 4),
@@ -43,6 +44,7 @@ def pair_mechanics(df, a, b):
         "share_seconds_55_to_05": round(P["ts"].dt.second.isin([55, 56, 57, 58, 59, 0, 1, 2, 3, 4, 5]).mean(), 3),
         "share_next_trade_same_size_reversed": round((same & flips).mean(), 3),
         "share_sizes_netting_to_zero": round((sizes == 0).mean(), 3),
+        "distinct_sizes": int(P["q"].nunique()), "max_trades_per_size_and_direction": int(per_dir.max()),
         "size_min": q.min(), "size_max": q.max(),
         "median_abs_dev_bps": round(P["dev_bps"].abs().median(), 2),
         "taker_share_a": round((P["user_taker_id"] == a).mean(), 3),

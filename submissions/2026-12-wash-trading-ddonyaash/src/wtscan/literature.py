@@ -1,9 +1,9 @@
 """Two published wash-trading detectors, re-implemented and run on this tape as cross checks.
 
 1. Victor and Weintraud (2021), Detecting and Quantifying Wash Trading on Decentralized Cryptocurrency
-   Exchanges: iterative strongly connected component counting on the seller -> buyer trade graph, then
+   Exchanges, WWW '21, https://doi.org/10.1145/3442381.3449824 (arXiv:2102.07001): iterative strongly connected component counting on the seller -> buyer trade graph, then
    volume matching inside 1 hour, 1 day and 1 week windows.
-2. Sirolly, Ma and Kanoria (2025), network-based detection of wash trading: an account's score starts from
+2. Sirolly, Ma, Kanoria and Sethi (2025), Network-Based Detection of Wash Trading, working paper, 6 November 2025: an account's score starts from
    whether it closes its positions and is then averaged with the volume-weighted scores of its counterparties,
    x = rho * x0 + (1 - rho) * B x. Wash traders keep a high score because they trade mostly with each other;
    market makers close positions too but trade with everyone, so their score is pulled down.

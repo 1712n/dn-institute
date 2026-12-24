@@ -61,15 +61,25 @@ CFG = {
     "clip_one_sided": 0.1,          # buy share <= 10% or >= 90% on the clip reads as one-sided
     "hill_k": 500,                  # largest trades per day used for the tail exponent
     # published detectors used as cross checks
-    "vw_top_share": 0.03,           # Victor and Weintraud: keep the 3% most persistent SCCs
+    "vw_min_count": 100,            # Victor and Weintraud: candidate sets appear as an SCC at least 100 times
     "vw_windows": ["1h", "1D", "7D"],
     "vw_margin": 0.01,              # every account within 1% of the mean trade size
-    "nw_c": 0.005,                  # Sirolly, Ma and Kanoria: position closed when |pos| <= 0.5% of its running max
+    "nw_c": 0.005,                  # Sirolly et al.: position closed when |pos| <= 0.5% of its running max
     "nw_rho": 0.5,
     "nw_tol": 1e-5,
     "nw_thetas": [0.8, 0.85, 0.9, 0.95],
     "n_netting_sims": 2000,
 }
+
+
+def _stop(fd, N, msg):
+    """Write what exists so far and stop: the case sections below need the cases they describe."""
+    N["stopped_early"] = msg
+    with open(fd / "numbers.json", "w") as f:
+        json.dump(N, f, indent=1, default=lambda o: o.item() if hasattr(o, "item") else str(o))
+    with open(fd / "config_used.json", "w") as f:
+        json.dump(CFG, f, indent=1)
+    print("stopped:", msg)
 
 
 def main():
@@ -105,6 +115,8 @@ def main():
     N["view1_clusters"] = int(len(cl))
     N["view1_flagged_groups"] = {k: v for k, v in groups.items()}
     print("view 1 flagged:", groups)
+    if "R1" not in groups:
+        return _stop(fd, N, "view 1 flagged no group; the screen outputs are written, the case sections are skipped")
     ring = groups["R1"]
     ring_idx = ix[ring].values
 
@@ -147,6 +159,8 @@ def main():
     pd.DataFrame(mech).to_csv(fd / "08_pair_mechanics.csv", index=False)
     N["pair_mechanics"] = mech
     print("pairs:", pair_cases)
+    if "P1" not in pair_cases:
+        return _stop(fd, N, "the pair screen flagged no pair outside R1; the case sections that compare R1 and P1 are skipped")
 
     # 3. view 2: behavioural profiles
     prof = fingerprints.profiles(df, U)
@@ -225,7 +239,7 @@ def main():
             fa.append({"account": a, "case": k, "flagged_trades": len(T), "flagged_volume": round(T["q"].sum(), 1),
                        "flagged_usd": round(T["usd"].sum(), 0), "account_volume": round(acc.loc[a, "volume"], 1),
                        "flagged_share_of_account_volume": round(T["q"].sum() / acc.loc[a, "volume"], 3),
-                       "account_net_week": acc.loc[a, "net"],
+                       "account_net_week": round(float(acc.loc[a, "net"]), 1),
                        "view1_counterparty_cluster": a in sum(groups.values(), []),
                        "view2_shares_profile_with_R1": bool(a in prof.index and prof.loc[a, "fingerprint_cluster"] == ring_fp.mode().iloc[0]),
                        "pair_screen_flag": bool(ps[(ps["flag"]) & ((ps["a"] == a) | (ps["b"] == a))].shape[0] > 0)})
@@ -236,7 +250,7 @@ def main():
     N["flagged_share_market_volume"] = round(ft["q"].sum() / df["q"].sum(), 5)
 
     # other: individually flat accounts with large inventory swings (not wash, listed for context)
-    big_flat = acc[(acc["net"] == 0) & (acc["volume"] >= 80000)].index
+    big_flat = acc[acc["flat"] & (acc["volume"] >= 80000)].index
     oth = []
     for a in big_flat:
         T = df[(df["buyer"] == a) | (df["seller"] == a)]
@@ -248,8 +262,8 @@ def main():
                     "vwap_buy": round((B["usd"].sum() / B["q"].sum()), 4), "vwap_sell": round((Sx["usd"].sum() / Sx["q"].sum()), 4),
                     "median_abs_dev_bps": round(T["dev_bps"].abs().median(), 2), "counterparties": int(pd.concat([T["buyer"], T["seller"]]).nunique() - 1)})
     pd.DataFrame(oth).sort_values("volume", ascending=False).to_csv(fd / "14_other_large_flat_accounts.csv", index=False)
-    N["flat_accounts_share"] = round(float((acc["net"] == 0).mean()), 3)
-    N["flat_accounts_share_300plus"] = round(float((acc.loc[acc["trades"] >= 300, "net"] == 0).mean()), 3)
+    N["flat_accounts_share"] = round(float(acc["flat"].mean()), 3)
+    N["flat_accounts_share_300plus"] = round(float(acc.loc[acc["trades"] >= 300, "flat"].mean()), 3)
 
     # 5. other suspicious activity: synchronised one-sided taker orders (not wash trading)
     blk = sync.taker_blocks(df, CFG["sync_block_gap_s"])
@@ -274,8 +288,9 @@ def main():
         summ["grid_runs_partly_recovered"] = int((sgrid[f"{k}_members_recovered"] >= 2).sum())
         summ["members_detail"] = card.to_dict("records")
         N["sync"]["groups"][k] = summ
-    pd.concat(cards).to_csv(fd / "18_sync_group_members.csv", index=False)
-    pd.concat(eps).round({"base": 1, "quote": 0, "quote_cv": 4}).to_csv(fd / "19_sync_group_episodes.csv", index=False)
+    if sgroups:
+        pd.concat(cards).to_csv(fd / "18_sync_group_members.csv", index=False)
+        pd.concat(eps).round({"base": 1, "quote": 0, "quote_cv": 4}).to_csv(fd / "19_sync_group_episodes.csv", index=False)
     N["sync"]["grid_runs"] = len(sgrid)
     # pairs with opposite position flows (no direct trades)
     Fm = flows.minute_flows(df, CFG["flow_min_trades"])
@@ -288,10 +303,11 @@ def main():
     pd.Series(fnull.round(4), name="most_negative_corr_shifted").to_csv(fd / "31_flow_null.csv", index=False)
     mflag = fpairs[fpairs["familywise_p"] <= CFG["flow_alpha"]]
     N["mirror"] = {"accounts": len(ids_f), "pairs_tested": n_fpairs, "flagged": mflag[["a", "b", "corr", "shared_minutes"]].to_dict("records"),
-                   "next_best_corr": float(fpairs["corr"].iloc[len(mflag)]), "next_best_p": float(fpairs["familywise_p"].iloc[len(mflag)]),
+                   "next_best_corr": float(fpairs["corr"].iloc[len(mflag)]) if len(fpairs) > len(mflag) else None,
+                   "next_best_p": float(fpairs["familywise_p"].iloc[len(mflag)]) if len(fpairs) > len(mflag) else None,
                    "null_q05": round(float(np.quantile(fnull, 0.05)), 4), "null_min": round(float(fnull.min()), 4),
                    "null_median": round(float(np.median(fnull)), 4), "null_runs": len(fnull),
-                   "p": (1 + int((fnull <= fpairs["corr"].iloc[0]).sum())) / (1 + len(fnull))}
+                   "p": (1 + int((fnull <= fpairs["corr"].iloc[0]).sum())) / (1 + len(fnull)) if len(fpairs) else None}
     tev = sync.taker_events(df, CFG["mirror_min_order"])
     mdet, lags = [], []
     for r in mflag.itertuples():
@@ -310,6 +326,10 @@ def main():
                        "net": round(float(T.loc[T["buyer"] == x, "q"].sum() - T.loc[T["seller"] == x, "q"].sum()), 1),
                        "first": str(T["ts"].min()), "last": str(T["ts"].max())}
         best = lp2.loc[lp2["corr"].idxmin()]
+        if not len(mp):
+            N["mirror"][f"{lead}_{follow}"] = {"leader": lead, "follower": follow, "matched_orders": 0,
+                                               "lag_profile_min_corr": float(best["corr"]), "lag_profile_min_at_s": int(best["lag_s"])}
+            continue
         N["mirror"][f"{lead}_{follow}"] = {
             "leader": lead, "follower": follow, "lag_profile_min_corr": float(best["corr"]), "lag_profile_min_at_s": int(best["lag_s"]),
             "lag_profile_nonzero": lp2[lp2["corr"].abs() >= 0.01].set_index("lag_s")["corr"].to_dict(),
@@ -323,6 +343,14 @@ def main():
     if mdet:
         pd.concat(lags).to_csv(fd / "32_flow_lag_profile.csv", index=False)
         pd.concat(mdet).to_csv(fd / "33_mirror_legs.csv", index=False)
+    # check: the same screen with correlations over co-active minutes only (own generator, so the main
+    # random stream is unchanged)
+    cpairs, _ = flows.pair_correlations(Xf, actf, ids_f, flows.direct_mask(df, ids_f), CFG["flow_min_shared"], 5, coactive=True)
+    cnull = flows.shift_null(Xf, actf, CFG["flow_min_shared"], np.random.default_rng(CFG["seed"] + 1), CFG["n_flow_null"], coactive=True)
+    cpairs.to_csv(fd / "30b_flow_pairs_coactive.csv", index=False)
+    N["mirror"]["coactive_check"] = {"top": cpairs.head(3).to_dict("records"),
+                                     "null_median": round(float(np.median(cnull)), 4), "null_min": round(float(cnull.min()), 4),
+                                     "p_top": (1 + int((cnull <= cpairs["corr"].iloc[0]).sum())) / (1 + len(cnull)) if len(cpairs) else None}
     print("flow pairs:", N["mirror"]["flagged"], "next", N["mirror"]["next_best_corr"], "null min", N["mirror"]["null_min"], "p", N["mirror"]["p"])
     print("sync groups:", sgroups, "null mean", N["sync"]["null_mean"], "p", N["sync"]["null_p"])
 
@@ -373,7 +401,7 @@ def main():
     sc, passes = literature.scc_counts(df)
     for k, mem in cases.items():
         sc[f"overlap_{k}"] = sc["members"].map(lambda m: len(set(m) & set(mem)))
-    cut = sc["count"].quantile(1 - CFG["vw_top_share"])
+    cut = CFG["vw_min_count"]
     cand = sc[sc["count"] >= cut]
     sc.assign(members=sc["members"].map(lambda m: " ".join(map(str, m)) if len(m) <= 40 else f"{len(m)} accounts")).to_csv(fd / "25_scc_counts.csv", index=False)
     vm = literature.volume_matching(df, cand, CFG["vw_windows"], CFG["vw_margin"])
@@ -437,8 +465,9 @@ def main():
     px = df.set_index("ts")["price"].resample("5min").last().dropna()
     figures.second_plot(som, figd / "10_second_of_minute.png")
     if lags:
-        figures.flow_pair_plot(fnull, float(mflag["corr"].iloc[0]), lp2, "M1 3044 / 10228", figd / "12_M1_flows.png")
-    figures.sync_plot(px, pd.concat(sblocks), figd / "09_sync_blocks.png")
+        figures.flow_pair_plot(fnull, float(mflag["corr"].iloc[0]), lp2, f"M1 {lead} / {follow}", figd / "12_M1_flows.png")
+    if sblocks:
+        figures.sync_plot(px, pd.concat(sblocks), figd / "09_sync_blocks.png")
 
     with open(fd / "numbers.json", "w") as f:
         json.dump(N, f, indent=1, default=lambda o: o.item() if hasattr(o, "item") else str(o))

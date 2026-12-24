@@ -17,22 +17,22 @@
   ]
  },
  "grid_runs": 54,
- "grid_runs_exact_ring": 50,
- "grid_runs_ring_jaccard_ge_0.7": 50,
+ "grid_runs_exact_ring": 49,
+ "grid_runs_ring_jaccard_ge_0.7": 49,
  "grid_runs_extra_groups": 0,
  "R1_stats": {
   "size": 10.0,
   "internal_volume": 268427.3,
   "internal_share_total": 0.6788,
   "internal_share_median_member": 0.658,
-  "internal_lift": 13.0908,
+  "internal_lift": 14.6797,
   "pair_density": 1.0
  },
- "null_R1_internal_max": 7931.4,
- "null_R1_internal_mean": 4877.8,
+ "null_R1_internal_max": 6882.4,
+ "null_R1_internal_mean": 4336.6,
  "null_R1_p": 0.004975124378109453,
  "null_full_runs_with_flag": 0,
- "null_full_max_median_internal_share": 0.192,
+ "null_full_max_median_internal_share": 0.025,
  "pairs_tested": 9320,
  "pairs_bonferroni_family": 1898326,
  "pairs_flagged": 44,
@@ -56,6 +56,8 @@
    "share_seconds_55_to_05": 0.846,
    "share_next_trade_same_size_reversed": 0.507,
    "share_sizes_netting_to_zero": 1.0,
+   "distinct_sizes": 37,
+   "max_trades_per_size_and_direction": 12,
    "size_min": 16.0,
    "size_max": 19.6,
    "median_abs_dev_bps": 1.53,
@@ -107,7 +109,8 @@
   }
  ],
  "R1_flatness": {
-  "group_net": -0.0,
+  "group_net": 0.0,
+  "group_net_raw": -3.637978807091713e-12,
   "members_flat": 0,
   "pool_size": 205,
   "sim_median_abs_net": 53278.7,
@@ -599,6 +602,31 @@
      "last": "2026-09-27 23:53:39.235000"
     }
    }
+  },
+  "coactive_check": {
+   "top": [
+    {
+     "a": 3044,
+     "b": 10228,
+     "corr": -0.9063,
+     "shared_minutes": 75
+    },
+    {
+     "a": 5339,
+     "b": 9261,
+     "corr": -0.7211,
+     "shared_minutes": 77
+    },
+    {
+     "a": 341,
+     "b": 9261,
+     "corr": -0.7198,
+     "shared_minutes": 77
+    }
+   ],
+   "null_median": -0.7774,
+   "null_min": -0.9838,
+   "p_top": 0.16831683168316833
   }
  },
  "dni": {
@@ -737,8 +765,8 @@
  "literature": {
   "scc_passes": 12845,
   "scc_distinct": 151,
-  "scc_cut_count": 55.5,
-  "scc_candidates": 5,
+  "scc_cut_count": 100.0,
+  "scc_candidates": 4,
   "scc_top5": [
    {
     "members": "965 5212 6233 10416",

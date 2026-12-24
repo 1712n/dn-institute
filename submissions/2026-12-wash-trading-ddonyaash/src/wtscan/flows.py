@@ -35,11 +35,25 @@ def prepare(F, clip, trend_minutes):
     return (X - trend) * act, act
 
 
-def _corr(X, act, mask, min_shared):
-    C = np.corrcoef(X.T)
-    A = act.astype(np.float32)
+def _corr(X, act, mask, min_shared, coactive=False):
+    """Pearson correlation of every pair of prepared minute series.
+
+    Default: over the whole week, with zeros in inactive minutes. The products, and so the covariance, come
+    only from minutes in which both accounts trade; the zeros set each account's own scale.
+    coactive=True: over the minutes in which both accounts are active only, from matrix products
+    (n = A'A, sum x = X'A, sum x^2 = (X^2)'A, sum xy = X'X). Reported as a check.
+    """
+    A = act.astype(float)
     S = A.T @ A
-    C[(S < min_shared) | mask] = np.nan
+    if coactive:
+        sx = X.T @ A
+        sxx = (X * X).T @ A
+        sxy = X.T @ X
+        with np.errstate(invalid="ignore", divide="ignore"):
+            C = (S * sxy - sx * sx.T) / np.sqrt((S * sxx - sx ** 2) * (S * sxx.T - sx.T ** 2))
+    else:
+        C = np.corrcoef(X.T)
+    C[(S < min_shared) | mask | ~np.isfinite(C)] = np.nan
     np.fill_diagonal(C, np.nan)
     return C, S
 
@@ -52,9 +66,9 @@ def direct_mask(df, ids):
     return m | m.T
 
 
-def pair_correlations(X, act, ids, mask, min_shared, top):
+def pair_correlations(X, act, ids, mask, min_shared, top, coactive=False):
     """Most negative correlations among pairs with no direct trades and at least min_shared common active minutes."""
-    C, S = _corr(X, act, mask, min_shared)
+    C, S = _corr(X, act, mask, min_shared, coactive)
     iu = np.triu_indices_from(C, 1)
     c, s = C[iu], S[iu]
     ok = np.isfinite(c)
@@ -63,7 +77,7 @@ def pair_correlations(X, act, ids, mask, min_shared, top):
                          "corr": c[ok][order].round(4), "shared_minutes": s[ok][order].astype(int)}), int(ok.sum())
 
 
-def shift_null(X, act, min_shared, rng, n_runs):
+def shift_null(X, act, min_shared, rng, n_runs, coactive=False):
     """Roll every account's prepared series by its own random offset; record the most negative pair correlation."""
     T, n = X.shape
     cols = np.arange(n)[None, :]
@@ -71,7 +85,7 @@ def shift_null(X, act, min_shared, rng, n_runs):
     out = np.empty(n_runs)
     for k in range(n_runs):
         idx = (np.arange(T)[:, None] - rng.integers(0, T, n)[None, :]) % T
-        C, _ = _corr(X[idx, cols], act[idx, cols], none, min_shared)
+        C, _ = _corr(X[idx, cols], act[idx, cols], none, min_shared, coactive)
         out[k] = np.nanmin(C)
     return out
 

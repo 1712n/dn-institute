@@ -88,6 +88,33 @@ def stability_grid(O_q, E_q, U, cfg, target):
     return pd.DataFrame(rows)
 
 
+def _repair_self_matches(maker, taker, order, bounds, rng, rounds=50):
+    """The venue has no self-trades, so a shuffle must not create any. Each position where the shuffled
+    maker equals the taker swaps its maker with a random position of the same cell, when the swap creates
+    no new self-match. Positions that cannot be repaired are left out of the matrix by the caller."""
+    seg_id = np.empty(len(maker), dtype=np.int64)
+    seg_start = np.r_[0, bounds]
+    seg_len = np.diff(np.r_[seg_start, len(order)])
+    seg_of_rank = np.repeat(np.arange(len(seg_start)), seg_len)
+    seg_id[order] = seg_of_rank
+    rank = np.empty(len(maker), dtype=np.int64)
+    rank[order] = np.arange(len(order))
+    for _ in range(rounds):
+        bad = np.flatnonzero(maker == taker)
+        if not len(bad):
+            break
+        s = seg_id[bad]
+        cand = order[seg_start[s] + (rng.random(len(bad)) * seg_len[s]).astype(np.int64)]
+        ok = (maker[cand] != taker[bad]) & (maker[bad] != taker[cand]) & (cand != bad)
+        p, q = bad[ok], cand[ok]
+        _, first = np.unique(q, return_index=True)
+        p, q = p[first], q[first]
+        keep = ~np.isin(q, p)
+        p, q = p[keep], q[keep]
+        maker[p], maker[q] = maker[q], maker[p].copy()
+    return maker
+
+
 def shuffled_O(df, ix, n, rng):
     """Random matching null: permute maker ids inside each (5-minute bin, taker side) cell."""
     maker = df["user_maker_id"].values.copy()
@@ -97,9 +124,10 @@ def shuffled_O(df, ix, n, rng):
     for seg in np.split(order, bounds):
         if len(seg) > 1:
             maker[seg] = maker[rng.permutation(seg)]
+    maker = _repair_self_matches(maker, df["user_taker_id"].values, order, bounds, rng)
     ti = df["user_taker_id"].map(ix)
     mi = pd.Series(maker).map(ix)
-    ok = (ti.notna() & mi.notna()).values
+    ok = (ti.notna() & mi.notna()).values & (maker != df["user_taker_id"].values)
     from .matrices import PairMatrices
     return PairMatrices.observed(ti.where(ok), mi.where(ok), df["q"].values, n), maker
 

@@ -50,6 +50,9 @@ def co_block_screen(b, cfg):
     """
     big = b[b["q"] >= cfg["sync_min_block"]]
     h = _pair_hits(big, cfg["sync_window_s"])
+    cols = ["a", "b", "occasions", "sides", "first_hit", "hub_involved", "flag"]
+    if h.empty:
+        return pd.DataFrame(columns=cols).astype({"occasions": int, "flag": bool}), [], len(big)
     partners = pd.concat([h[["a", "b"]], h[["b", "a"]].set_axis(["a", "b"], axis=1)]).drop_duplicates()
     deg = partners.groupby("a").size()
     hubs = set(deg[deg >= cfg["sync_hub_partners"]].index)
@@ -105,7 +108,7 @@ def group_card(df, acc, grp, b, cfg):
         T = df[(df["buyer"] == a) | (df["seller"] == a)]
         bb = b[(b["acc"] == a) & (b["q"] >= cfg["sync_min_block"])]
         rows.append({"account": a, "trades": len(T), "volume": round(acc.loc[a, "volume"], 1),
-                     "net_week": acc.loc[a, "net"], "first_trade": str(T["ts"].min()), "last_trade": str(T["ts"].max()),
+                     "net_week": round(float(acc.loc[a, "net"]), 1), "first_trade": str(T["ts"].min()), "last_trade": str(T["ts"].max()),
                      "taker_share": round((T["user_taker_id"] == a).mean(), 3),
                      "cash_week_quote": round(T.loc[T["seller"] == a, "usd"].sum() - T.loc[T["buyer"] == a, "usd"].sum(), 0),
                      "big_blocks": " | ".join(f"{r.side} {r.t0:%m-%d %H:%M:%S} {r.q:.1f} base {r.usd:,.0f} quote" for r in bb.itertuples())})
@@ -174,8 +177,8 @@ def mirror_pairs(ev, df, a, b, lo, hi, tol):
             s = B.iloc[j]
             if j not in used and s["taker_side"] != r.taker_side and abs(s["q"] - r.q) <= tol * max(s["q"], r.q):
                 used.add(j)
-                fa = df[(df["ts"] == r.ts) & (df["user_taker_id"] == a)]
-                fb = df[(df["ts"] == s["ts"]) & (df["user_taker_id"] == b)]
+                fa = df[(df["ts"] == r.ts) & (df["user_taker_id"] == a) & (df["taker_side"] == r.taker_side)]
+                fb = df[(df["ts"] == s["ts"]) & (df["user_taker_id"] == b) & (df["taker_side"] == s["taker_side"])]
                 sign = 1 if r.taker_side == "BUY" else -1
                 pa, pb = r.usd / r.q, s["usd"] / s["q"]
                 rows.append({"ts_a": r.ts, "side_a": r.taker_side, "q_a": round(r.q, 1), "px_a": round(pa, 5),
@@ -187,4 +190,6 @@ def mirror_pairs(ev, df, a, b, lo, hi, tol):
                              "makers_b": " ".join(map(str, sorted(set(fb["user_maker_id"])))),
                              "shared_maker": bool(set(fa["user_maker_id"]) & set(fb["user_maker_id"]))})
                 break
-    return pd.DataFrame(rows)
+    cols = ["ts_a", "side_a", "q_a", "px_a", "ts_b", "q_b", "px_b", "lag_s", "second_leg_bps", "pair_cash_quote",
+            "makers_a", "makers_b", "shared_maker"]
+    return pd.DataFrame(rows, columns=cols)

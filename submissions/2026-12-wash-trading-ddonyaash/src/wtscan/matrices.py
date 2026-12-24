@@ -5,8 +5,11 @@ import scipy.sparse as sp
 
 
 def add_cells(df, minutes):
-    b = df["ts"].dt.floor(f"{minutes}min").astype("int64") // (minutes * 60 * 10**9)
-    df["cell"] = (b - b.min()) * 2 + (df["taker_side"] == "BUY").astype(int)
+    # bin index from timedeltas, so it does not depend on whether pandas parses ns or us timestamps
+    step = pd.Timedelta(minutes=minutes)
+    start = df["ts"].min().floor(step)
+    b = ((df["ts"].dt.floor(step) - start) // step).astype("int64")
+    df["cell"] = b * 2 + (df["taker_side"] == "BUY").astype(int)
     return df
 
 
@@ -31,11 +34,19 @@ class PairMatrices:
 
     @staticmethod
     def _expected(df, ti, mi, okt, okm, w, n, nc):
+        """Expected taker-maker volume when a taker's flow in a cell is split over that cell's makers in
+        proportion to their maker volume. The venue has no self-trades, so a taker is never matched to
+        itself: its own maker volume is removed from the cell total before splitting, and the diagonal is 0."""
         cell = df["cell"].values
-        T = sp.csr_matrix((w[okt], (ti[okt].astype(int), cell[okt])), shape=(n, nc))
+        T = sp.csr_matrix((w[okt], (ti[okt].astype(int), cell[okt])), shape=(n, nc)).tocoo()
         M = sp.csr_matrix((w[okm], (mi[okm].astype(int), cell[okm])), shape=(n, nc))
         tot = np.bincount(cell, weights=w, minlength=nc)
-        E = (T @ (M @ sp.diags(1 / np.where(tot > 0, tot, 1))).T).toarray()
+        own = np.asarray(M[T.row, T.col]).ravel()
+        avail = tot[T.col] - own
+        share = np.where(avail > 0, T.data / np.where(avail > 0, avail, 1), 0.0)
+        Tn = sp.csr_matrix((share, (T.row, T.col)), shape=(n, nc))
+        E = (Tn @ M.T).toarray()
+        np.fill_diagonal(E, 0.0)
         return E + E.T
 
     @staticmethod
