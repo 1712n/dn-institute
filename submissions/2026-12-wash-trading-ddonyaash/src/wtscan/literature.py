@@ -131,9 +131,11 @@ def internal_netting(df, members):
     t = df[df["buyer"].isin(members) & df["seller"].isin(members)]
     b = t.groupby("buyer")["q"].sum().reindex(members, fill_value=0)
     s_ = t.groupby("seller")["q"].sum().reindex(members, fill_value=0)
-    out = pd.DataFrame({"account": members, "internal_bought": b.values.round(1), "internal_sold": s_.values.round(1)})
-    out["internal_net"] = (out["internal_bought"] - out["internal_sold"]).round(1)
-    out["net_over_internal_volume"] = (out["internal_net"].abs() / (out["internal_bought"] + out["internal_sold"])).round(4)
+    # statistics from raw sums; rounding only for the exported columns
+    net = b.values - s_.values
+    ratio = np.abs(net) / (b.values + s_.values)
+    out = pd.DataFrame({"account": members, "internal_bought": b.values.round(1), "internal_sold": s_.values.round(1),
+                        "internal_net": net.round(1), "net_over_internal_volume": ratio.round(4), "ratio_raw": ratio})
     out["mean_trade_size"] = round(float(t["q"].mean()), 2)
     return out
 

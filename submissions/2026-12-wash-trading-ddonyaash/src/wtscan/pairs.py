@@ -18,7 +18,9 @@ def pair_screen(df, pm, vol, cfg):
     g["share_of_a"] = g["volume"] / vol.loc[g["a"]].values
     g["share_of_b"] = g["volume"] / vol.loc[g["b"]].values
     g["net_ratio"] = g["net_a"].abs() / g["volume"]
-    n_tests = len(g)
+    # Bonferroni over every unordered pair of embedded accounts, not only the pairs that passed the
+    # trade-count filter, so the family does not depend on the observed counts
+    n_tests = len(pm.U) * (len(pm.U) - 1) // 2
     g["p_poisson"] = poisson.sf(g["trades"] - 1, g["expected_trades"])
     g["p_bonferroni"] = np.minimum(g["p_poisson"] * n_tests, 1.0)
     g["flag"] = ((g["lift_trades"] >= cfg["pair_min_lift"]) & (g["p_bonferroni"] < 0.01)
@@ -33,7 +35,7 @@ def pair_mechanics(df, a, b):
     q = P["q"].values
     flips = P["buyer"].values[1:] != P["buyer"].values[:-1]
     same = q[1:] == q[:-1]
-    sizes = P.groupby("q").apply(lambda x: (x["buyer"] == a).sum() - (x["buyer"] == b).sum(), include_groups=False)
+    sizes = P.assign(direction=np.where(P["buyer"] == a, 1, -1)).groupby("q")["direction"].sum()
     return {
         "pair": f"{a}-{b}", "trades": len(P), "first": str(P["ts"].min()), "last": str(P["ts"].max()),
         "volume": round(P["q"].sum(), 1), "net_a": round(float(np.where(P["buyer"] == a, 1, -1) @ P["q"].values), 4),

@@ -134,6 +134,7 @@ def main():
     pf = ps[ps["flag"] & ~ps["inside_group"]]
     pair_cases = {f"P{i + 1}": [int(r.a), int(r.b)] for i, r in enumerate(pf.itertuples())}
     N["pairs_tested"] = len(ps)
+    N["pairs_bonferroni_family"] = len(pm.U) * (len(pm.U) - 1) // 2
     N["pairs_flagged"] = int(ps["flag"].sum())
     N["pairs_flagged_inside_R1"] = int((ps["flag"] & ps["inside_group"]).sum())
     N["pairs_flagged_outside"] = {k: v for k, v in pair_cases.items()}
@@ -381,14 +382,14 @@ def main():
     vm_given = literature.volume_matching(df, pd.DataFrame({"members": [tuple(cases["R1"])]}), CFG["vw_windows"], CFG["vw_margin"])
     net_in = literature.internal_netting(df, cases["R1"])
     net_null = literature.netting_null(df, cases["R1"], rng, CFG["n_netting_sims"])
-    net_in.to_csv(fd / "27_r1_internal_netting.csv", index=False)
+    net_in.drop(columns="ratio_raw").to_csv(fd / "27_r1_internal_netting.csv", index=False)
     x0 = literature.closure_score(df, CFG["nw_c"])
     xs, iters = literature.network_score(df, x0, CFG["nw_rho"], CFG["nw_tol"])
     pd.DataFrame({"account": xs.index, "x0": x0.round(4).values, "score": xs.round(4).values}).to_csv(fd / "28_network_scores.csv", index=False)
     nf, _ = literature.score_flags(df, xs, CFG["nw_thetas"])
     nf.to_csv(fd / "29_network_score_flags.csv", index=False)
     by = vm.groupby("candidate_members")
-    obs_max = float(net_in["net_over_internal_volume"].max())
+    obs_max = float(net_in["ratio_raw"].max())
     N["literature"] = {
         "scc_passes": passes, "scc_distinct": len(sc), "scc_cut_count": float(cut), "scc_candidates": len(cand),
         "scc_top5": sc.head(5).assign(members=sc["members"].map(lambda m: " ".join(map(str, m)))).drop(columns="size").to_dict("records"),
@@ -398,7 +399,7 @@ def main():
         "vm_matched": {k: {"trades": len(g), "base": round(float(g["q"].sum()), 1), "by_window": g.groupby("window").size().to_dict()} for k, g in by},
         "vm_R1_given_matched_trades": len(vm_given), "R1_internal_trades": int((df["buyer"].isin(cases["R1"]) & df["seller"].isin(cases["R1"])).sum()),
         "R1_internal_net_abs_max": float(net_in["internal_net"].abs().max()), "R1_internal_mean_size": float(net_in["mean_trade_size"].iloc[0]),
-        "R1_net_over_internal_max": obs_max, "R1_net_over_internal_median": float(net_in["net_over_internal_volume"].median()),
+        "R1_net_over_internal_max": round(obs_max, 6), "R1_net_over_internal_median": round(float(net_in["ratio_raw"].median()), 6),
         "netting_null_median": round(float(np.median(net_null)), 4), "netting_null_min": round(float(net_null.min()), 4),
         "netting_null_p": (1 + int((net_null <= obs_max).sum())) / (1 + len(net_null)),
         "nw_iterations": iters, "nw_score_quantiles": xs.quantile([0.5, 0.9, 0.99]).round(3).to_dict(),

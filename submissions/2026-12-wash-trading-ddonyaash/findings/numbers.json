@@ -34,6 +34,7 @@
  "null_full_runs_with_flag": 0,
  "null_full_max_median_internal_share": 0.192,
  "pairs_tested": 9320,
+ "pairs_bonferroni_family": 1898326,
  "pairs_flagged": 44,
  "pairs_flagged_inside_R1": 43,
  "pairs_flagged_outside": {
@@ -801,8 +802,8 @@
   "R1_internal_trades": 1623,
   "R1_internal_net_abs_max": 249.9,
   "R1_internal_mean_size": 165.39,
-  "R1_net_over_internal_max": 0.0049,
-  "R1_net_over_internal_median": 0.0014,
+  "R1_net_over_internal_max": 0.004927,
+  "R1_net_over_internal_median": 0.001411,
   "netting_null_median": 0.1177,
   "netting_null_min": 0.0364,
   "netting_null_p": 0.0004997501249375312,
