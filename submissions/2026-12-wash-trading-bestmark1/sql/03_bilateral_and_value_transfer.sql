@@ -81,6 +81,7 @@ WITH edge_trades AS (
         END AS signed_edge_to_a_usd,
         ABS(price - rolling_med_price) / NULLIF(rolling_med_price, 0.0) * 10000.0 AS abs_dev_bps
     FROM v_trades_with_ref
+    WHERE buyer_id != seller_id
 )
 SELECT
     acct_a,
@@ -88,6 +89,8 @@ SELECT
     COUNT(*) AS n_trades,
     ROUND(SUM(quote_amount), 2) AS pair_quote_vol,
     ROUND(SUM(signed_edge_to_a_usd), 2) AS net_edge_to_a_usd,
+    ABS(SUM(signed_edge_to_a_usd)) AS raw_abs_net_edge_usd,
+    10000.0 * ABS(SUM(signed_edge_to_a_usd)) / NULLIF(SUM(quote_amount), 0.0) AS raw_abs_edge_bps,
     ROUND(ABS(SUM(signed_edge_to_a_usd)), 2) AS abs_net_edge_usd,
     ROUND(10000.0 * ABS(SUM(signed_edge_to_a_usd)) / NULLIF(SUM(quote_amount), 0.0), 2) AS abs_edge_bps,
     ROUND(MEDIAN(abs_dev_bps), 2) AS median_abs_dev_bps,
@@ -95,4 +98,4 @@ SELECT
 FROM edge_trades
 GROUP BY 1, 2
 HAVING COUNT(*) >= 5 AND SUM(quote_amount) >= 20000.0
-ORDER BY abs_edge_bps DESC, abs_net_edge_usd DESC;
+ORDER BY raw_abs_edge_bps DESC, raw_abs_net_edge_usd DESC;

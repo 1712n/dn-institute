@@ -126,6 +126,19 @@ def test_value_transfer_scanner_catches_injected_off_market_laundering(tmp_path:
             }
         )
 
+    # Inject 5 direct self-trades at 9.90 that MUST NOT be counted as bilateral value transfer
+    for i in range(5):
+        rows.append(
+            {
+                "time_exchange": (ts_base + pd.Timedelta(seconds=100 + i * 2)).strftime("%Y-%m-%d %H:%M:%S.%f")[:-3],
+                "price": 9.90,
+                "base_amount": 2000.0,
+                "taker_side": "BUY",
+                "user_taker_id": 77,
+                "user_maker_id": 77,
+            }
+        )
+
     csv_path = _write_csv(tmp_path / "synthetic_vt.csv", rows)
     con = _connect_and_prepare(csv_path)
     vt = con.execute("SELECT * FROM v_value_transfer_scan").df()
@@ -135,6 +148,27 @@ def test_value_transfer_scanner_catches_injected_off_market_laundering(tmp_path:
     assert len(pair) == 1
     assert float(pair.iloc[0]["abs_edge_bps"]) == pytest.approx(80.65, abs=0.5)
     assert float(pair.iloc[0]["net_edge_to_a_usd"]) == pytest.approx(240.0, abs=1.0)
+    # Self-trades must be excluded from bilateral transfer scan
+    assert len(vt[(vt["acct_a"] == 77) & (vt["acct_b"] == 77)]) == 0
+
+
+def test_blank_taker_side_rejected_by_schema_validation(tmp_path: Path) -> None:
+    """Blank/NULL taker_side must raise ValueError instead of corrupting buyer/seller IDs."""
+    csv_path = _write_csv(
+        tmp_path / "bad_side.csv",
+        [
+            {
+                "time_exchange": "2026-09-21 00:00:00.000",
+                "price": 10.0,
+                "base_amount": 1.0,
+                "taker_side": "",
+                "user_taker_id": 2,
+                "user_maker_id": 1,
+            }
+        ],
+    )
+    with pytest.raises(ValueError, match="malformed rows"):
+        _connect_and_prepare(csv_path)
 
 
 def test_fee_sensitivity_math_and_buyer_seller_mapping(tmp_path: Path) -> None:

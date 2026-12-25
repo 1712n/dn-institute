@@ -81,7 +81,7 @@ def _connect_and_prepare(csv_path: Path) -> duckdb.DuckDBPyConnection:
         WHERE ts IS NULL
            OR price IS NULL OR price <= 0
            OR base_amount IS NULL OR base_amount <= 0
-           OR taker_side NOT IN ('buy', 'sell')
+           OR taker_side IS NULL OR taker_side NOT IN ('buy', 'sell')
            OR user_maker_id IS NULL
            OR user_taker_id IS NULL
         """
@@ -321,7 +321,7 @@ def _classify_economic_profile(stats: dict[str, Any]) -> str:
     """Data-driven economic profile classification from realized PnL and role split."""
     pnl_bps = stats["gross_pnl_bps_total"]
     ext_taker = stats["ext_taker_share_pct"]
-    if pnl_bps <= -10.0:
+    if pnl_bps <= -5.0:
         return "Loss-bearing volume generation (negative pre-fee PnL on flat ending inventory)"
     if abs(pnl_bps) < 5.0 and ext_taker >= 70.0:
         return "Break-even taker-heavy volume recycling (requires fee waiver or off-exchange incentive)"
@@ -935,7 +935,8 @@ def run_analysis(
         mm8_stats = _group_scope_stats(con, mm8_accounts, end_price)
         mm8_null = _hour_stratified_and_global_null(trades_df, mm8_accounts, n_perm=n_perm, seed=seed + 100)
         mm8_maker_pct = round(100.0 - mm8_stats["total_taker_share_pct"], 2)
-        next_rank_fills = int(parallel_df.iloc[len(mm8_accounts)]["parallel_maker_fills"]) if len(parallel_df) > len(mm8_accounts) else 0
+        non_mm8_df = parallel_df[~parallel_df["account_id"].isin(mm8_accounts)]
+        next_rank_fills = int(non_mm8_df.iloc[0]["parallel_maker_fills"]) if not non_mm8_df.empty else 0
         add_audit("MM8_control", "internal_trades", mm8_stats["internal_trades"])
         add_audit("MM8_control", "internal_quote_vol_usd", mm8_stats["internal_quote_vol"])
         add_audit("MM8_control", "per_acct_trades_range", f"{int(mm8_df['total_trades'].min())}-{int(mm8_df['total_trades'].max())}")
@@ -1105,8 +1106,9 @@ def run_analysis(
                     f"across {int(sweep_top[3])} distinct makers; peak market day {peak_day_str} ({peak_day_cnt}/{total_ge60} prints)"
                 ),
                 "clearance_rationale": (
-                    f"Market orders sweeping thin order-book levels across multiple unrelated resting makers "
-                    f"(concentrated on {peak_day_str}), not bilateral off-market pricing."
+                    f"Consistent with market-order sweeps across {int(sweep_top[3])} distinct maker IDs "
+                    f"(market-wide >=60 bps prints peak on {peak_day_str}) rather than single-pair off-market pricing; "
+                    f"book depth and maker independence cannot be verified without L2 and KYC data."
                 ),
             }
         )
@@ -1116,8 +1118,10 @@ def run_analysis(
     material_hits = 0
     if not vt_df.empty:
         top_vt = vt_df.iloc[0]
-        top_vt_usd = vt_df.sort_values("abs_net_edge_usd", ascending=False).iloc[0]
-        material_hits = int(((vt_df["abs_edge_bps"] >= 25.0) & (vt_df["abs_net_edge_usd"] >= 500.0)).sum())
+        top_vt_usd = vt_df.sort_values("raw_abs_net_edge_usd", ascending=False).iloc[0]
+        material_hits = int(
+            ((vt_df["raw_abs_edge_bps"] >= 25.0) & (vt_df["raw_abs_net_edge_usd"] >= 500.0)).sum()
+        )
         add_audit("value_transfer_scan", "qualifying_pairs", len(vt_df))
         add_audit("value_transfer_scan", "material_hits_ge25bps_and_ge500usd", material_hits)
         add_audit(
@@ -1129,6 +1133,12 @@ def run_analysis(
             "value_transfer_scan",
             "max_usd_pair",
             f"{int(top_vt_usd['acct_a'])}-{int(top_vt_usd['acct_b'])}: ${float(top_vt_usd['abs_net_edge_usd']):.2f} ({float(top_vt_usd['abs_edge_bps']):.2f} bps on ${float(top_vt_usd['pair_quote_vol']):,.2f})",
+        )
+        vt_rationale = (
+            f"0 bilateral pairs with >= $20k volume and >= 5 trades exceed both 25 bps rate "
+            f"and $500 net edge (evaluated on unrounded aggregates); negative result for material trade-based value transfer."
+            if material_hits == 0
+            else f"{material_hits} bilateral pairs exceed both 25 bps rate and $500 net edge; escalate for off-market pricing review."
         )
         neg_rows.append(
             {
@@ -1148,10 +1158,7 @@ def run_analysis(
                     f"max rate {float(top_vt['abs_edge_bps']):.2f} bps (${float(top_vt['abs_net_edge_usd']):.2f} on ${float(top_vt['pair_quote_vol']):,.2f}); "
                     f"max USD ${float(top_vt_usd['abs_net_edge_usd']):.2f} ({float(top_vt_usd['abs_edge_bps']):.2f} bps on ${float(top_vt_usd['pair_quote_vol']):,.2f})"
                 ),
-                "clearance_rationale": (
-                    f"{material_hits} bilateral pairs with >= $20k volume and >= 5 trades exceed both 25 bps rate "
-                    f"and $500 net edge; negative result for material trade-based value transfer."
-                ),
+                "clearance_rationale": vt_rationale,
             }
         )
 
