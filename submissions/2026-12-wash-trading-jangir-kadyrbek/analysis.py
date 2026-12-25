@@ -3,7 +3,6 @@
 Usage: python analysis.py --data xms-challenge-data.csv --out .
 """
 import argparse
-import math
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
@@ -61,8 +60,10 @@ def connected(pairs):
     return sorted((sorted(g) for g in groups.values()), key=len, reverse=True)
 
 
-def find_loops(seller, buyer, size, sec, window=WINDOW, tol=TOLERANCE, max_legs=MAX_LEGS):
-    """Every closed path seller -> buyer -> ... -> first seller, legs of similar size, all inside the window."""
+def find_loops(seller, buyer, size, sec, window=WINDOW, tol=TOLERANCE, max_legs=MAX_LEGS, in_order=True):
+    """Every closed path seller -> buyer -> ... -> first seller, legs of similar size, all inside the window.
+
+    in_order: an account must receive the tokens before it passes them on. Without it the trades may come in any order."""
     found = []
     for i in range(len(size)):
         end = np.searchsorted(sec, sec[i] + window, side="right")
@@ -74,6 +75,8 @@ def find_loops(seller, buyer, size, sec, window=WINDOW, tol=TOLERANCE, max_legs=
 
         def walk(path, low, high, seen):
             for x in out.get(buyer[path[-1]], ()):
+                if in_order and sec[x] < sec[path[-1]]:
+                    continue
                 a, b = min(low, size[x]), max(high, size[x])
                 if b / a - 1 > tol:
                     continue
@@ -100,31 +103,53 @@ def shuffle_nearby(sec, rng, hours=2):
     return np.lexsort((rng.random(len(sec)), sec // (hours * 3600)))
 
 
-def returned_share(t, shuffles=20, seed=0, **kw):
-    """Share of volume inside closed loops, and the same after shuffling who traded with whom.
+def shuffle_buyers(seller, buyer, sec, rng):
+    """Each seller keeps its trades and gets a random buyer from the same two hours, never itself."""
+    block, b = sec // 7200, buyer[shuffle_nearby(sec, rng)]
+    for _ in range(20):
+        for x in np.where(seller == b)[0]:
+            y = rng.choice(np.where(block == block[x])[0])
+            b[x], b[y] = b[y], b[x]
+    return b
 
-    Times and sizes stay where they were. Buyer and seller move together, so every pair keeps its trades,
-    and they move only within two hours, so a busy hour stays busy."""
+
+def returned_share(t, shuffles=20, seed=0, buyers_only=False, **kw):
+    """Share of tokens inside closed loops, and the same after shuffling.
+
+    Times and sizes stay where they were. By default the pair (seller, buyer) moves to another trade of the same
+    two hours, so every pair keeps its number of trades. With buyers_only the pairs are broken up as well."""
     s, b, v, sec = t.seller.values, t.buyer.values, t.base_amount.values, t.sec.values
     used, chosen = pick_loops(find_loops(s, b, v, sec, **kw), len(t))
     rng, chance = np.random.default_rng(seed), []
     for _ in range(shuffles):
-        p = shuffle_nearby(sec, rng)
-        u, _ = pick_loops(find_loops(s[p], b[p], v, sec, **kw), len(t))
+        if buyers_only:
+            s2, b2 = s, shuffle_buyers(s, b, sec, rng)
+        else:
+            p = shuffle_nearby(sec, rng)
+            s2, b2 = s[p], b[p]
+        u, _ = pick_loops(find_loops(s2, b2, v, sec, **kw), len(t))
         chance.append((v * u).sum() / v.sum())
-    return (v * used).sum() / v.sum(), chance, chosen
+    return used, chance, chosen
 
 
 def group_row(args):
     name, accounts, t, shuffles = args
-    share, chance, chosen = returned_share(t, shuffles)
-    return dict(group=name, accounts=" ".join(map(str, accounts)), internal_trades=len(t), internal_quote=round(t.quote.sum()),
-                returned_share=round(share, 4), chance_mean=round(np.mean(chance), 4), chance_max=round(max(chance), 4), loops=len(chosen))
+    v, q = t.base_amount.values, t.quote.values
+    used, chance, chosen = returned_share(t, shuffles)
+    _, buyers, _ = returned_share(t, shuffles, buyers_only=True)
+    loose, loose_chance, loose_chosen = returned_share(t, shuffles, in_order=False)
+    return dict(group=name, accounts=" ".join(map(str, accounts)), internal_trades=len(t), internal_quote=round(q.sum()),
+                returned_share=round((v * used).sum() / v.sum(), 4), returned_share_quote=round((q * used).sum() / q.sum(), 4),
+                chance_mean=round(np.mean(chance), 4), chance_max=round(max(chance), 4), loops=len(chosen),
+                buyers_only_chance_mean=round(np.mean(buyers), 4), buyers_only_chance_max=round(max(buyers), 4),
+                any_order_share=round((v * loose).sum() / v.sum(), 4), any_order_chance_mean=round(np.mean(loose_chance), 4),
+                any_order_chance_max=round(max(loose_chance), 4), any_order_loops=len(loose_chosen))
 
 
 def sensitivity_row(args):
     t, window, tol = args
-    share, chance, _ = returned_share(t, 5, window=window, tol=tol)
+    used, chance, _ = returned_share(t, 5, window=window, tol=tol)
+    share = (t.base_amount.values * used).sum() / t.base_amount.sum()
     return dict(window_min=window // 60, size_tolerance=tol, returned_share=round(share, 4), chance_mean=round(np.mean(chance), 4))
 
 
@@ -157,7 +182,8 @@ def main():
     assert RING in groups and PAIR in groups
 
     turnover = d.groupby("buyer").quote.sum().add(d.groupby("seller").quote.sum(), fill_value=0).sort_values(ascending=False)
-    ranked = [int(x) for x in turnover.index if x not in RING + PAIR]
+    named = set(pairs.lo) | set(pairs.hi) | {797, 1002}   # controls must not contain any account the screen or the report names
+    ranked = [int(x) for x in turnover.index if x not in named]
     jobs = [("ring of ten", RING, between(d, RING), 200)]
     jobs += [("screen: " + " ".join(map(str, g)), g, between(d, g), 20) for g in groups if g not in (RING, PAIR) and len(g) > 2]
     jobs += [(f"control: accounts ranked {k + 1} to {k + 10} by turnover", ranked[k:k + 10], between(d, ranked[k:k + 10]), 20) for k in (10, 20, 30, 40)]
@@ -174,21 +200,14 @@ def main():
 
     # loops of the ring, leg by leg
     _, chosen = pick_loops(find_loops(ring.seller.values, ring.buyer.values, ring.base_amount.values, ring.sec.values), len(ring))
-    rows, order = [], []
+    rows = []
     for n, (duration, spread, path) in enumerate(sorted(chosen, key=lambda f: min(f[2])), 1):
-        first = int(np.argmin([ring.sec.values[x] for x in path]))
-        path = path[first:] + path[:first]
-        t = ring.sec.values[path]
-        forward = bool((np.diff(t) >= 0).all())
-        order.append((len(path), forward))
         for leg, x in enumerate(path, 1):
             r = ring.iloc[x]
-            rows.append([n, leg, len(path), r.time_exchange, r.seller, r.buyer, r.base_amount, r.price, round(duration, 1), round(spread, 4), forward])
-    loops = pd.DataFrame(rows, columns="loop leg legs time seller buyer base_amount price loop_seconds size_spread legs_in_time_order".split())
+            rows.append([n, leg, len(path), r.time_exchange, r.seller, r.buyer, r.base_amount, r.price, round(duration, 1), round(spread, 4)])
+    loops = pd.DataFrame(rows, columns="loop leg legs time seller buyer base_amount price loop_seconds size_spread".split())
     loops.to_csv(out / "findings/ring_loops.csv", index=False)
-    order = pd.DataFrame(order, columns=["legs", "forward"]).groupby("legs").forward.agg(["sum", "size"])
-    order["chance"] = [1 / math.factorial(k - 1) for k in order.index]
-    print("loops whose legs follow each other in time\n", order.round(3).to_string())
+    print("tokens in loops: %.0f of %.0f" % (loops.base_amount.sum(), ring.base_amount.sum()))
     print("median loop: %.0f seconds, size spread %.1f%%" % (np.median([c[0] for c in chosen]), 100 * np.median([c[1] for c in chosen])))
     moved = {x: ring.base_amount[ring.buyer == x].sum() - ring.base_amount[ring.seller == x].sum() for x in RING}
     whole = {x: d.base_amount[d.buyer == x].sum() - d.base_amount[d.seller == x].sum() for x in RING}
@@ -229,16 +248,16 @@ def main():
     fig, ax = plt.subplots(figsize=(8.5, 3.6))
     y = np.arange(len(show))
     ax.hlines(y, show.chance_mean * 100, show.returned_share * 100, color="#d9d9d9", lw=2)
-    ax.scatter(show.chance_mean * 100, y, s=70, color=GREY, label="same trades, counterparties shuffled", zorder=3)
+    ax.scatter(show.chance_mean * 100, y, s=70, color=GREY, label="same trades, pairs shuffled in time", zorder=3)
     ax.scatter(show.returned_share * 100, y, s=70, color=BLUE, label="observed", zorder=4)
     x, yy = show.returned_share.iloc[-1] * 100, y[-1]
     ax.annotate(f"{x:.0f}%", (x, yy), xytext=(8, -4), textcoords="offset points", color=INK)
     ax.annotate(f"{show.chance_mean.iloc[-1] * 100:.0f}%", (show.chance_mean.iloc[-1] * 100, yy), xytext=(0, 9), textcoords="offset points", ha="center", color=MUTED)
     ax.set_yticks(y, ["Ring of ten" if g.startswith("ring") else "Accounts ranked " + g.split("ranked ")[1].split(" by")[0] for g in show.group], color=INK)
-    ax.set_xlim(0, 100); ax.set_ylim(-0.6, len(show) - 0.3); ax.grid(axis="x", color="#eeeeee")
-    ax.set_xlabel("% of internal volume that came back to the sender within 30 minutes", color=MUTED)
+    ax.set_xlim(0, 60); ax.set_ylim(-0.6, len(show) - 0.3); ax.grid(axis="x", color="#eeeeee")
+    ax.set_xlabel("% of tokens traded inside the group that came back to the sender within 30 minutes", color=MUTED)
     ax.legend(frameon=False, loc="lower right", labelcolor=INK)
-    style(ax, "Only the ring sends most of its volume in circles")
+    style(ax, "In the ring, tokens come back far more often than by chance")
     fig.savefig(out / "figures/returned_share.png", dpi=160, bbox_inches="tight"); plt.close(fig)
 
     fig, ax = plt.subplots(figsize=(8.5, 3.8))
@@ -249,8 +268,8 @@ def main():
     z = sens[sens.size_tolerance == 0.20]
     ax.plot(z.window_min, z.chance_mean * 100, color=GREY, lw=2, marker="o", ms=6)
     ax.annotate("20%, shuffled", (60, z.chance_mean.iloc[-1] * 100), xytext=(8, -10), textcoords="offset points", color=MUTED)
-    ax.set_xticks([5, 10, 20, 30, 60]); ax.set_xlim(3, 76); ax.set_ylim(0, 102); ax.grid(axis="y", color="#eeeeee")
-    ax.set_xlabel("time allowed for the loop to close, minutes", color=MUTED); ax.set_ylabel("% of ring volume in closed loops", color=MUTED)
+    ax.set_xticks([5, 10, 20, 30, 60]); ax.set_xlim(3, 76); ax.set_ylim(0, 70); ax.grid(axis="y", color="#eeeeee")
+    ax.set_xlabel("time allowed for the loop to close, minutes", color=MUTED); ax.set_ylabel("% of ring tokens in closed loops", color=MUTED)
     style(ax, "The loops show up only when small size differences are allowed")
     fig.savefig(out / "figures/sensitivity.png", dpi=160, bbox_inches="tight"); plt.close(fig)
 

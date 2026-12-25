@@ -6,7 +6,7 @@ Issue 1236. Author: Jangir Kadyrbek.
 
 Yes, there is evidence that deserves a review, in two places. Together they are 0.61% of the week's volume, so I would not say the whole market is inflated.
 
-1. Ten accounts (248, 1515, 1818, 2935, 4476, 6435, 6524, 7375, 9812, 10189) made 1,623 trades with each other for 2.54 million in quote currency. At least 67% of that volume went round in a circle and came back to the account that sold it within 30 minutes. If I shuffle the counterparties, only 9% does.
+1. Ten accounts (248, 1515, 1818, 2935, 4476, 6435, 6524, 7375, 9812, 10189) made 1,623 trades with each other for 2.54 million in quote currency. 41% of the tokens they traded went round in a circle and came back to the account that sold them within 30 minutes. After shuffling, only 6% does.
 2. Accounts 58 and 8240 made 474 trades with each other over two days. They form 237 couples. In every couple the second trade returns exactly the same number of tokens to the first seller, usually five minutes later.
 
 These are flags for review. The file shows what the accounts did. It does not show who owns them or why they did it.
@@ -38,9 +38,9 @@ Being close to each other is not enough for a flag. In the last four groups one 
 
 ## Step 2. The ten accounts
 
-I looked for closed loops: A sells to B, B sells to C, C sells back to A. A loop can have two to six accounts. All its trades must fit in 30 minutes, and the largest trade can be at most 12% bigger than the smallest. A trade can be used in one loop only, and the quickest loops are taken first.
+I looked for closed loops: A sells to B, B sells to C, C sells back to A. A loop can have two to six accounts. The trades must follow each other in time, so that every account receives the tokens before it passes them on. All of them must fit in 30 minutes, and the largest trade can be at most 12% bigger than the smallest. A trade can be used in one loop only, and the quickest loops are taken first.
 
-There are 318 such loops. They cover 180,980 of the 268,427 tokens the ten accounts sold to each other. An example from 21 September:
+There are 214 such loops. They cover 111,078 of the 268,427 tokens the ten accounts sold to each other, which is 41%. In quote currency it is 42%. An example from 21 September:
 
 | Time | Seller | Buyer | Tokens |
 |---|---|---|---|
@@ -51,21 +51,22 @@ There are 318 such loops. They cover 180,980 of the 268,427 tokens the ten accou
 
 After 93 seconds four accounts have traded about 760 tokens, and nobody has gained or lost more than five.
 
-To see how many loops appear by accident, I kept all times and sizes and shuffled who traded with whom, swapping only trades from the same two hours. In 200 shuffles the average share was 9% and the highest was 12%. I ran the same test, with 20 shuffles each, on the large accounts ranked 11 to 50 by turnover, in blocks of ten.
+To see how many loops appear by accident, I kept all times and sizes and moved the pairs of accounts between trades of the same two hours. Every pair keeps its number of trades, only the order changes. In 200 shuffles the average share was 6% and the highest was 9%. I also tried a harder shuffle that breaks up the pairs and gives each seller a random buyer. It gives 10% on average and 13% at most. I ran the same tests, with 20 shuffles each, on the large accounts ranked 11 to 50 by turnover, in blocks of ten. Accounts that appear in step 1 or in the case of 797 and 1002 are left out of these blocks.
 
 ![Share of internal volume that came back, ring and controls](figures/returned_share.png)
 
-One block, ranks 21 to 30, is above chance: 15% against 4%. I checked why. Accounts 2421 and 9543 send large orders that sweep about a hundred resting orders at once, and 1764 keeps quoting nearly the same size. When the large account turns around, it hits the same size again. This is what a false positive looks like here, and it is far below the 67% of the ring.
+One block, ranks 21 to 30, is above chance: 13% against 3%. I checked why. Accounts 2421 and 9543 only take. They send large orders that fill dozens of resting orders at the same moment. 1764 keeps quoting nearly the same size, and 8172 is almost always on the other side. When the large account turns around, it meets the same market makers and similar sizes again. This is what a false positive looks like here, and it is far below the 41% of the ring.
 
 The settings matter, so I changed them.
 
 ![Share of ring volume in loops for different settings](figures/sensitivity.png)
 
-With sizes within 2% the loops almost disappear (4% of volume). With sizes within 20% and one hour, 98% of the volume is in loops, against 18% after shuffling. So the sizes inside a loop differ by a few percent, 7% in the median loop. A check for equal sizes finds the pair 58 and 8240 and misses these ten.
+With sizes within 2% the loops almost disappear (3% of the tokens). With sizes within 20% and one hour, 58% of the tokens are in loops, against 12% after shuffling. So the sizes inside a loop differ by a few percent, 7% in the median loop. A check for equal sizes finds the pair 58 and 8240 and misses these ten.
 
-Three more facts fit the same picture:
+The time order also matters. If the trades of a loop may come in any order, 67% of the tokens are in loops, against 9% after shuffling. That is a weaker statement: it says the trades cancel out within 30 minutes, not that the same tokens came back.
 
-- In 188 of the 299 loops with three or more trades, the trades follow the tokens in time order. By chance I would expect about 107.
+Two more facts fit the same picture:
+
 - Over the whole week the ten accounts traded 268,427 tokens with each other, and after netting only 502 stayed in new hands.
 - Each of the ten ends the week with its own long or short position from all its trades, up to 5,849 tokens. Added together the positions are zero.
 
@@ -102,7 +103,7 @@ The pattern may come from the way this dataset was prepared. The file has no ord
 ## Limits
 
 - I picked the thresholds after looking at the data. The sensitivity table shows what happens when they change, but a second week would be a better test.
-- The loop count depends on which loops are taken first, so 67% is an estimate for these settings, not an exact amount of fake volume.
+- The loop count depends on which loops are taken first, so 41% is an estimate for these settings, not an exact amount of fake volume.
 - The file has no fees, order IDs, account owners or deposits.
 - I looked only at accounts that trade directly with each other. Accounts that offset each other through third parties are not covered.
 
