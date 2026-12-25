@@ -1,0 +1,4 @@
+case,accounts,trades,base,quote,percent_of_week_volume,strength,ordinary_explanation,what_would_settle_it
+ring of ten,248 1515 1818 2935 4476 6435 6524 7375 9812 10189,1623,268427.3,2539978,0.592,strong,one firm moving stock between its own accounts through the order book,"account owners, order IDs, fee tier or rebate of each account"
+pair,58 8240,474,8461.2,78900,0.018,strong,"a test of an execution script, or records added to the dataset","account owners, order IDs, whether the same schedule ran in other weeks"
+large swaps,797 1002,9,57126.0,543710,0.127,weak,a fast trader hitting the same resting orders twice,"a longer period, only two episodes in this week"
