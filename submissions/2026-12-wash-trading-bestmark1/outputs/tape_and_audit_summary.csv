@@ -1,0 +1,51 @@
+section,metric,value
+tape_overview,total_rows,634866
+tape_overview,distinct_timestamps,261901
+tape_overview,unique_accounts,10631
+tape_overview,unique_takers,9889
+tape_overview,unique_makers,2838
+tape_overview,direct_self_trades,0.0
+tape_overview,first_ts,2026-09-21 00:00:02.652000
+tape_overview,last_ts,2026-09-27 23:59:10.774000
+tape_overview,min_price,8.52
+tape_overview,max_price,10.95
+tape_overview,start_price,8.7389
+tape_overview,end_price,9.6747
+tape_overview,total_base_volume,45302999.9
+tape_overview,total_quote_volume,429234828.54
+RING_K10,pooled_net_base_exact_zero_within_1e_9,True
+RING_K10,pooled_ext_min_base,-1471.4
+RING_K10,pooled_ext_max_base,883.2
+RING_K10,ext_maker_trades,716
+RING_K10,ext_taker_trades,5601
+RING_K10_dup_makers,maker_5914,"rows=75, extra=58"
+RING_K10_dup_makers,maker_3074,"rows=34, extra=28"
+RING_K10_dup_makers,maker_6233,"rows=27, extra=15"
+RING_K10_dup_makers,maker_10416,"rows=18, extra=10"
+RING_K10_dup_makers,maker_8168,"rows=12, extra=7"
+PAIR_58_8240,pooled_net_base_exact_zero_within_1e_9,True
+PAIR_58_8240,pooled_ext_min_base,-2153.9
+PAIR_58_8240,pooled_ext_max_base,448.5
+PAIR_58_8240,ext_maker_trades,155
+PAIR_58_8240,ext_taker_trades,156
+PAIR_58_8240,internal_buy_split_a_vs_b,237/237
+PAIR_58_8240,internal_pnl_transfer_usd,2.67
+headline_flagged_share,flagged_internal_quote_vol_usd,2618878.69
+headline_flagged_share,flagged_internal_market_vol_pct,0.6101
+headline_flagged_share,flagged_internal_trades,2097
+headline_flagged_share,flagged_internal_market_trades_pct,0.3303
+MM8_control,internal_trades,403
+MM8_control,internal_quote_vol_usd,82638.82
+MM8_control,per_acct_trades_range,20896-21511
+MM8_control,per_acct_vol_range_usd,3877763.83-3957015.40
+MM8_control,per_acct_maker_pct_range,92.63-93.17
+MM8_control,next_non_mm8_parallel_fills,206
+price_deviation_audit,prints_ge_60_bps_total,82
+price_deviation_audit,prints_ge_60_bps_peak_day,2026-09-22 (41/82)
+value_transfer_scan,qualifying_pairs,2935
+value_transfer_scan,material_hits_ge25bps_and_ge500usd,0
+value_transfer_scan,max_rate_pair,"4023-7458: 27.87 bps ($61.22 on $21,963.65)"
+value_transfer_scan,max_usd_pair,"544-7936: $1150.05 (5.11 bps on $2,251,211.62)"
+price_dev_quantiles,RING_K10 internal,"median=1.54 bps, p90=7.76 bps, p99=22.86 bps"
+price_dev_quantiles,PAIR_58_8240 internal,"median=2.16 bps, p90=8.03 bps, p99=15.4 bps"
+price_dev_quantiles,Rest of market,"median=1.91 bps, p90=7.72 bps, p99=16.63 bps"

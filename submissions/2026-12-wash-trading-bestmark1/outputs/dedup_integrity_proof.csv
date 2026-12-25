@@ -1,0 +1,6 @@
+scope,raw_rows,dedup_rows,duplicate_groups,rows_in_dup_groups,extra_dup_rows,extra_dup_pct,group_taker_pct_in_dups,raw_pooled_net_base,dedup_pooled_net_base,dedup_inventory_error_base,dedup_inventory_error_usd
+ALL_MARKET,634866,628170,3859,10555,6696,1.0547,,,,,
+RING_K10_internal,1623,1623,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0
+RING_K10_external,6317,6192,53,178,125,1.9788,100.0,0.0,738.4,738.4,7143.8
+PAIR_58_8240_internal,474,474,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0
+PAIR_58_8240_external,311,311,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0

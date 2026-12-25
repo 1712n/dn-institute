@@ -1,0 +1,15 @@
+cluster_id,fee_schedule,maker_fee_bps,taker_fee_bps,maker_leg_vol_usd,taker_leg_vol_usd,gross_mtm_pnl_usd,estimated_fees_usd,net_pnl_after_fees_usd,net_pnl_after_fees_bps_leg,profitable_after_fees
+RING_K10,Zero-fee pair / full waiver,0.0,0.0,2703681.54,4773193.49,81.5,0.0,81.5,0.11,True
+RING_K10,Deep institutional MM rebate,-1.0,1.5,2703681.54,4773193.49,81.5,445.61,-364.11,-0.49,False
+RING_K10,Institutional MM tier,-0.5,1.5,2703681.54,4773193.49,81.5,580.79,-499.29,-0.67,False
+RING_K10,High VIP tier,0.0,1.5,2703681.54,4773193.49,81.5,715.98,-634.48,-0.85,False
+RING_K10,Mid VIP tier,0.5,2.0,2703681.54,4773193.49,81.5,1089.82,-1008.32,-1.35,False
+RING_K10,Standard Pro tier,1.0,3.0,2703681.54,4773193.49,81.5,1702.33,-1620.83,-2.17,False
+RING_K10,Retail tier,2.0,5.0,2703681.54,4773193.49,81.5,2927.33,-2845.83,-3.81,False
+PAIR_58_8240,Zero-fee pair / full waiver,0.0,0.0,171267.5,157735.51,-1927.33,0.0,-1927.33,-58.58,False
+PAIR_58_8240,Deep institutional MM rebate,-1.0,1.5,171267.5,157735.51,-1927.33,6.53,-1933.86,-58.78,False
+PAIR_58_8240,Institutional MM tier,-0.5,1.5,171267.5,157735.51,-1927.33,15.1,-1942.43,-59.04,False
+PAIR_58_8240,High VIP tier,0.0,1.5,171267.5,157735.51,-1927.33,23.66,-1950.99,-59.3,False
+PAIR_58_8240,Mid VIP tier,0.5,2.0,171267.5,157735.51,-1927.33,40.11,-1967.44,-59.8,False
+PAIR_58_8240,Standard Pro tier,1.0,3.0,171267.5,157735.51,-1927.33,64.45,-1991.78,-60.54,False
+PAIR_58_8240,Retail tier,2.0,5.0,171267.5,157735.51,-1927.33,113.12,-2040.45,-62.02,False
