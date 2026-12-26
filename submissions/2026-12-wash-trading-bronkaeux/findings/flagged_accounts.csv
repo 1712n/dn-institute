@@ -1,0 +1,15 @@
+case_id,account,trades_in_case,bought,sold,net,share_of_turnover_pct,assessment
+1,58,474,4230.6,4230.6,0.0,47.81,strong evidence
+1,8240,474,4230.6,4230.6,0.0,48.11,strong evidence
+2,248,266,22277.8,22279.3,-1.5,65.17,strong evidence
+2,1515,280,21847.4,21844.3,3.1,64.48,strong evidence
+2,1818,306,25809.5,25888.0,-78.5,65.35,strong evidence
+2,2935,284,22901.0,23107.3,-206.3,64.4,strong evidence
+2,4476,422,35954.5,35958.0,-3.5,71.11,strong evidence
+2,6435,296,23904.3,23966.7,-62.4,64.76,strong evidence
+2,6524,290,25361.1,25112.4,248.7,66.59,strong evidence
+2,7375,310,25563.5,25313.6,249.9,66.55,strong evidence
+2,9812,394,31619.5,31747.3,-127.8,73.09,strong evidence
+2,10189,398,33188.7,33210.4,-21.7,74.16,strong evidence
+3,797,9,31386.1,25739.9,5646.2,16.2,needs review
+3,1002,9,25739.9,31386.1,-5646.2,25.28,needs review
