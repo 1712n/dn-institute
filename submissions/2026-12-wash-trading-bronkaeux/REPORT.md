@@ -17,7 +17,7 @@ The trades show **how** the accounts behave. They do not show **who** owns them.
 ## 2. Data
 
 - 634,866 trades, 10,631 accounts, 21 to 27 September 2026.
-- No missing values. 6,696 rows fully repeat another row. I kept them: there is no trade ID, and they may be parts of one order.
+- No missing values. 6,696 rows fully repeat another row. I kept them: there is no trade ID, and they may be parts of one order. Section 6 shows the result without them.
 - No self-trades: no account is both buyer and seller. So any wash trading must use several accounts.
 - There is a break in trading on 22 September, about 14:15 to 16:57.
 
@@ -35,13 +35,15 @@ I asked two questions.
 
 A pair is suspicious when the partner is important to **both** accounts. If only one share is large, it is usually a small account that trades with a big market maker, and that is normal.
 
+To find groups, I then checked all partners, not only the five main ones. I call a partner **strong** if the two accounts made at least 20 trades and each makes at least 5% of the other's turnover. An account belongs to a ring if it has at least five strong partners.
+
 ## 4. Findings
 
 ### 4.1. When: large traders, not wash trading
 
 ![Price and volume](figures/1_price_and_volume.png)
 
-Volume and price range usually grow together (correlation 0.85). Out of 380 steps of 1%, 39 needed at least three times the usual volume.
+Volume and price range usually grow together (correlation 0.85). Out of 379 finished steps of 1%, 39 needed at least three times the usual volume.
 
 ![Volume per 1% price move](figures/2_volume_per_1pct.png)
 
@@ -83,7 +85,7 @@ In a single pair the volume does not always come back, because it goes on to a t
 
 On 24 September, 1002 sold 17,453 units to 797 and 2.2 seconds later bought 20,080 units back. On 22 September there was a similar episode, but only part of the volume came back.
 
-At the same moment 1002 also bought from other accounts, so it may have been closing a position after a large sale. There are only two episodes. I do not call this wash trading.
+At the same moment 1002 also bought from other accounts, so it may have been closing a position after a large sale. There are only two episodes. I do not call this wash trading. One trade in this case is a repeated row, see section 6.
 
 ### 4.6. Other observations
 
@@ -120,6 +122,16 @@ Equal buying and selling is not a sign of wash trading on its own: almost half o
 - with a minimum share of 3% the cases are the same, with 8% half of the ring is lost.
 
 The result is stable, but not for every value. So the main evidence is the check of each case, not the threshold.
+
+**Repeated rows.** I also removed all fully repeated rows and compared the cases.
+
+| Case | All rows | Without repeated rows |
+|---|---|---|
+| 1. Pair | 474 trades, 78,900 | no change |
+| 2. Ring of ten | 1,623 trades, 2,539,978 | no change, the same ten accounts |
+| 3. Fast return | 9 trades, 543,710 | 8 trades, 472,891 |
+
+In case 3 the repeated row looks like a real second trade. With it, account 797 bought 20,079.9 units in one order and sold exactly 20,079.9 units 2.2 seconds later. Without it, 797 bought only 12,529.9.
 
 ## 7. Limitations
 
