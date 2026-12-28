@@ -5,3 +5,5 @@ All 20 research stages completed in a new Python 3.12.10 virtual environment, st
 A separate `npm ci` and `npm run build` succeeded without an existing node_modules directory. The browser checks also passed for the full investigation, reusable file-upload checks, evidence downloads, author links, offline reading view, map and 320/375-pixel layouts. These checks validate execution and interfaces, not misconduct or statistical assumptions.
 
 The machine-readable research result is `reproduction.json`. Repeat the check yourself using `python scripts/reproduce.py` from this submission's directory after installing the pinned analysis dependencies and obtaining the original challenge CSV.
+
+The read-only hosted dashboard was also tested without an analysis API: all 13 findings, five pages at mobile sizes, source checksum and evidence/PDF downloads passed.

@@ -23,3 +23,9 @@ Use **Repeat the full investigation** only when you intend to run all 20 steps a
 - `outputs/extended/consolidated_findings.csv`: structured record of all 13 findings.
 
 The reading view and dashboard support the report and structured findings. The repository submission contains the research and reproduction instructions; the original source CSV is obtained from the challenge link.
+
+## Hosted dashboard
+
+The public dashboard at https://inca-investigation.vercel.app opens the verified completed findings immediately, with the same React interface as the local tool. It does not upload files or recompute the analysis. All evidence downloads, charts and account maps remain available. The plain reading view is at `/case-study/index.html`.
+
+After reproducing the research and installing frontend dependencies, build it with `python scripts/build_presentation.py`. Deploy only `data/vercel-presentation/dist` to a static host such as Vercel. The build excludes the complete normalized source tape and full pair tape from the public downloads. To analyze new data or rerun research, use the local Python service.

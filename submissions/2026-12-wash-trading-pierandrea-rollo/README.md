@@ -48,3 +48,7 @@ Open `http://127.0.0.1:8766` and choose **Open full investigation**. It verifies
 `python -m unittest discover -s tests -v` checks the reusable analysis engine. Optional browser checks require Playwright and Chromium. Research verification is part of `scripts/reproduce.py`.
 
 The initial work and subsequent checks are explicitly distinguished in the findings and reports. Methodological influences from other public investigations are cited; their code was not copied or executed. No claim of novelty is made for previously reported account leads. Research, implementation and writing were developed with AI assistance. The dashboard uses the Corbel component by Code and Chill, with attribution retained in `docs/CORBEL_INTEGRATION.md` and its source.
+
+## Host the completed dashboard
+
+`python scripts/build_presentation.py` creates a static presentation of the actual React dashboard at `data/vercel-presentation/dist`, using the verified completed research. It can be deployed to Vercel without a Python backend. The hosted version opens directly on the findings and makes no claim to analyze uploads or rerun controls. Those operations remain in the local service. The full normalized source and complete pair tape are not copied into the public build.
