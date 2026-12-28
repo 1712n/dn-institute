@@ -1,0 +1,106 @@
+{
+  "WT01": {
+    "title": "10 accounts repeatedly trading with each other",
+    "happened": "These 10 accounts traded with one another 1,623 times. About 68% of their total traded quantity involved another member of the group. Some trades form a sequence in which quantity passes through three accounts and returns to the first.",
+    "meaning": "The repeated relationships and trading sequences make this our main group to investigate. Trades within the group occurred about 8.5 times as often as in a randomized comparison that preserves time, trade direction and size categories.",
+    "alternative": "Separate trading programs could follow similar rules. Accounts may also share a legitimate trading strategy. The comparison cannot reproduce every condition of the exchange.",
+    "limit": "We do not know who controls these accounts. Trading with other accounts outside the group changes each member's position. The result also depends on the comparison settings; the estimated excess falls to about 4 times with a shorter time window.",
+    "next": "Ask the exchange for account ownership links and order records. Check whether the accounts were deliberately placing orders against each other."
+  },
+  "WT02": {
+    "title": "Accounts 58 and 8240 repeatedly reverse trades",
+    "happened": "The two accounts traded directly 474 times. Those trades form 237 pairs with exactly the same quantity moving in opposite directions. The typical time between reversals was about five minutes.",
+    "meaning": "The exact quantities and repeated timing look mechanical. This is our main two-account case for possible wash trading.",
+    "alternative": "Two programs could rebalance inventory on the same schedule. Separately, all 474 trades share their timestamp, price and trade direction with records involving other account IDs, although the quantities differ. We must check how the data was produced.",
+    "limit": "We cannot establish common ownership or intent. Each account bought and sold the same total quantity over the week, but that does not tell us its actual balance or prove it took no risk during the week.",
+    "next": "Validate the original execution IDs and data source, then check account links, order instructions and any trading rewards."
+  },
+  "EX01": {
+    "title": "Accounts 3044 and 10228 trade in opposite directions seconds apart",
+    "happened": "We found 60 instances where one account's trade was followed by an almost equal trade in the opposite direction. The typical delay was about 2.5 seconds. The two accounts never traded directly with each other.",
+    "meaning": "Their timing and quantities suggest a relationship worth investigating. This does not show them washing trades against one another.",
+    "alternative": "One account could be hedging the other, or both could respond to the same signal. Their records also share timestamp, price and direction patterns with other accounts, so the data source needs validation.",
+    "limit": "Their combined buys and sells differ by 15 units over the week; they do not cancel exactly. Timing alone cannot identify a shared owner or trading purpose.",
+    "next": "Validate the source records, then compare account relationships and the original orders."
+  },
+  "EX02": {
+    "title": "Account 5487 repeatedly switches between buying and selling",
+    "happened": "In two stretches of activity, the account switched trade direction every time: 178 and 430 consecutive grouped trading events. Most of its grouped events were exactly one unit in size.",
+    "meaning": "This regularity is consistent with an automated trading program. It is a reason to inspect the strategy, not proof of wash trading.",
+    "alternative": "A program may alternate trades to manage inventory, provide liquidity or test execution.",
+    "limit": "The two stretches nearly balance buys and sells, but over the full week the account sold 5,200.7 more units than it bought. The stretches also depend on how we define pauses between trades.",
+    "next": "Review who it traded with, how its orders were placed and whether the strategy benefited from artificial trading volume."
+  },
+  "DQ01": {
+    "title": "Account 1997 has repeated records at a single timestamp",
+    "happened": "The data lists 202 trades at the same timestamp, but only 11 distinct combinations of the original recorded fields. Removing repeated records changes the result that buys and sells cancel out.",
+    "meaning": "Check the source data before treating this as suspicious trading. The records do not tell us the order in which these trades happened.",
+    "alternative": "The export may contain repeated rows, combine trades into batches or record timestamps with too little precision. Identical-looking fills can also be genuine separate trades.",
+    "limit": "Without unique execution IDs and sequence information, we cannot tell which explanation is correct or reconstruct a buy-then-sell sequence.",
+    "next": "Request unique execution IDs and the original sequence from the exchange."
+  },
+  "CT01": {
+    "title": "A different busy group does not stand out in the comparison",
+    "happened": "Another group recorded 5,062 trades between its members. The comparison expected about 5,041, almost the same number.",
+    "meaning": "A group trading heavily with itself is not enough to call it suspicious. This example helps show why the main group needs several supporting signals.",
+    "alternative": "Active traders providing liquidity can naturally trade with one another frequently.",
+    "limit": "Passing this comparison does not prove the accounts are legitimate; the test covers only part of their behavior.",
+    "next": "Keep this as a comparison case. Escalate only if additional evidence emerges."
+  },
+  "WL01": {
+    "title": "Two smaller groups have weaker evidence",
+    "happened": "Two groups trade with their members more often than the comparison predicts, but the excess is smaller than for the main group. We found no three-account return sequence within five minutes using the implemented method.",
+    "meaning": "These are watchlist leads, with less supporting evidence. Which accounts form a group changes when we change the grouping settings.",
+    "alternative": "Traders could react to the same market events or repeatedly match because they trade at similar prices.",
+    "limit": "Finding no short three-account sequence does not rule out two-account reversals or longer sequences.",
+    "next": "Monitor further trading and check whether the relationships persist before escalating."
+  },
+  "FP01": {
+    "title": "Fast buy-sell reversals are not always suspicious",
+    "happened": "Eight other account pairs appeared in the search for reversals within one minute. Some had many fills concentrated in only 11 to 14 distinct timestamps.",
+    "meaning": "One order can be split into multiple fills. Counting those fills separately can make ordinary trading look unusually repetitive.",
+    "alternative": "Short-term trading and large orders split across several counterparties can explain these patterns.",
+    "limit": "Some comparison tests could not meaningfully change trade direction because the matched categories were too restrictive. Their results do not provide strong independent evidence.",
+    "next": "Inspect original orders and execution sequences before interpreting the fill counts as coordinated behavior."
+  },
+  "DS01": {
+    "title": "No trade has the same account ID on both sides",
+    "happened": "None of the 634,866 trades lists the same account as both buyer and seller.",
+    "meaning": "The simplest visible form of an account trading with itself is absent from the supplied data.",
+    "alternative": "One person or organization could still control multiple different account IDs.",
+    "limit": "The dataset contains no identity or ownership links, so it cannot rule out trading between accounts under common control.",
+    "next": "Obtain account ownership information to test relationships between different IDs."
+  },
+  "FP02": {
+    "title": "Equal weekly buys and sells do not prove wash trading",
+    "happened": "522 accounts with at least 30 trades bought and sold exactly the same total quantity over the week.",
+    "meaning": "This is common enough that a zero difference alone is a weak reason to flag an account.",
+    "alternative": "A trader may legitimately close its positions before the end of the week.",
+    "limit": "We do not know starting holdings or activity elsewhere. Equal buys and sells in this file do not mean the account has a zero balance.",
+    "next": "Look for supporting timing and counterparty patterns, rather than escalating on this measure alone."
+  },
+  "EX03": {
+    "title": "Accounts 1434 and 3533 appear to follow account 367",
+    "happened": "We found 95 and 90 instances where these accounts traded in the same direction shortly after account 367. Typical delays were about 1.8 and 1.1 seconds.",
+    "meaning": "Copy trading or shared software could explain this. The trades move in the same direction, so this is not evidence that the accounts cancel one another's trades.",
+    "alternative": "The accounts may use a shared trading signal or a legitimate copy-trading service.",
+    "limit": "The timing looks unusual when checking these pairs alone, but does not exceed the more conservative comparison that searches the whole eligible population.",
+    "next": "Check strategy and account links if relevant; do not classify this pattern as wash trading on its own."
+  },
+  "EX04": {
+    "title": "The 10-account group's trades with outsiders also deserve review",
+    "happened": "When members traded with accounts outside the group, their buying and selling partly offset within five-minute windows: about 39%, compared with about 32% at the upper end of the randomized comparison.",
+    "meaning": "This adds a timing-based reason to review the same 10 accounts. It is not a new group of suspects.",
+    "alternative": "A shared liquidity strategy or common response to market conditions could produce offsetting trades.",
+    "limit": "The members do not each finish with equal buys and sells. Their combined difference is zero only in the original data treatment; removing repeated records changes it. We could not form a suitable peer group to estimate how rare that endpoint is.",
+    "next": "Review outside trades alongside ownership and order records. Do not treat the group's combined zero difference as proof by itself."
+  },
+  "EX05": {
+    "title": "Most similar trading patterns weaken under broader checks",
+    "happened": "We compared all 413,595 possible pairs among 910 accounts with enough suitable activity. An initial 220 candidates narrowed to 34 in pair-level timing checks; only 7 exceeded the corresponding whole-population timing comparison.",
+    "meaning": "A correlation found after searching many accounts needs stricter checks. Seven surviving patterns do not mean seven proven wash-trading cases.",
+    "alternative": "Ordinary automated trading and traders responding to the same market can generate many similar patterns.",
+    "limit": "The comparisons are exploratory. We have no verified examples of guilty and innocent accounts, so we cannot state the true false-positive rate.",
+    "next": "Use the broader checks to prioritize manual review, and seek independent source and account evidence."
+  }
+}

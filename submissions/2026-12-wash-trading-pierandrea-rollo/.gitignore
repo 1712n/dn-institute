@@ -1,0 +1,10 @@
+data/
+.venv/
+node_modules/
+frontend-dist/
+__pycache__/
+*.pyc
+*.tsbuildinfo
+.vercel/
+output/
+tmp/

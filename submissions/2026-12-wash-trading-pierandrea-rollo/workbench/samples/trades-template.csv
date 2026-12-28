@@ -1,0 +1,7 @@
+time_exchange,price,base_amount,taker_side,user_taker_id,user_maker_id
+2026-01-01T10:00:00.000Z,101.25,0.75,BUY,account-001,account-002
+2026-01-01T10:00:02.500Z,101.30,1.25,SELL,account-003,account-002
+2026-01-01T10:01:00.000Z,101.20,0.50,BUY,account-002,account-004
+2026-01-01T10:01:05.000Z,101.15,0.25,SELL,account-001,account-004
+2026-01-01T10:02:00.000Z,101.40,2.00,BUY,account-003,account-004
+2026-01-01T10:02:03.000Z,101.35,0.80,SELL,account-002,account-001

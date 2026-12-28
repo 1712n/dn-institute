@@ -1,0 +1,8 @@
+{
+  "source_sha256": "4de240c561fbc8c87d929693bb0c2d849a7a4dc10607b1103d2ba1c05d2f4414",
+  "unit_clip_episodes": 4,
+  "accounts": [
+    5487
+  ],
+  "scope": "All taker accounts; >=50 bundles, 0.5-1.5 base per bundle, positive gap limits 5/15/30s, >=80% direction switches. Episodes repeat across gap scenarios; do not sum them. Exploratory fixed-size band, not a universal wash detector."
+}

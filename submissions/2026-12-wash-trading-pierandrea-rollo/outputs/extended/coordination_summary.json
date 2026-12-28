@@ -1,0 +1,324 @@
+{
+  "source_sha256": "4de240c561fbc8c87d929693bb0c2d849a7a4dc10607b1103d2ba1c05d2f4414",
+  "eligible_accounts": 910,
+  "all_unordered_pairs": 413595,
+  "no_direct_pairs_with_20_coactive_minutes": 5158,
+  "flow_candidates": 220,
+  "population_surrogate_runs": 39,
+  "maximum_null_absolute_cosine": 0.9872859993267726,
+  "maximum_null_same_side_matches": 118,
+  "maximum_null_opposite_size_matches": 0,
+  "temporal_confirmed_relationships": 34,
+  "confirmed_same_side": 33,
+  "confirmed_opposite": 1,
+  "global_null_definition": "Rerun both signed-minute-flow views (base quantity and bundle count), all pairs and isolated temporal candidate matching after identical account/hour shifts; same eligibility and direct-pair exclusion. Does not simulate orders or calibrate every method/window of the investigation.",
+  "temporal_null_definition": "Shift the selected follower independently within each clock hour; fixed selected orientation, conditional exploratory contrast, not a fraud probability",
+  "selected_relationships": [
+    {
+      "relationship_id": "C020",
+      "leader_account": 1659,
+      "follower_account": 8445,
+      "pattern": "same_side_following",
+      "isolated_matches": 13,
+      "median_lag_seconds": 0.606,
+      "signed_minute_flow_cosine": 0.989552400075279
+    },
+    {
+      "relationship_id": "C026",
+      "leader_account": 1904,
+      "follower_account": 2310,
+      "pattern": "same_side_following",
+      "isolated_matches": 12,
+      "median_lag_seconds": 0.935,
+      "signed_minute_flow_cosine": 0.9881443664845785
+    },
+    {
+      "relationship_id": "C028",
+      "leader_account": 260,
+      "follower_account": 341,
+      "pattern": "same_side_following",
+      "isolated_matches": 270,
+      "median_lag_seconds": 0.193,
+      "signed_minute_flow_cosine": 0.986988988312878
+    },
+    {
+      "relationship_id": "C031",
+      "leader_account": 351,
+      "follower_account": 7305,
+      "pattern": "same_side_following",
+      "isolated_matches": 15,
+      "median_lag_seconds": 1.656,
+      "signed_minute_flow_cosine": 0.9857333584934754
+    },
+    {
+      "relationship_id": "C036",
+      "leader_account": 1904,
+      "follower_account": 351,
+      "pattern": "same_side_following",
+      "isolated_matches": 15,
+      "median_lag_seconds": 0.866,
+      "signed_minute_flow_cosine": 0.9828432871704862
+    },
+    {
+      "relationship_id": "C040",
+      "leader_account": 5339,
+      "follower_account": 341,
+      "pattern": "same_side_following",
+      "isolated_matches": 278,
+      "median_lag_seconds": 0.266,
+      "signed_minute_flow_cosine": 0.98024385165103
+    },
+    {
+      "relationship_id": "C042",
+      "leader_account": 7780,
+      "follower_account": 1659,
+      "pattern": "same_side_following",
+      "isolated_matches": 14,
+      "median_lag_seconds": 0.6695,
+      "signed_minute_flow_cosine": 0.9794688488931629
+    },
+    {
+      "relationship_id": "C045",
+      "leader_account": 7780,
+      "follower_account": 8445,
+      "pattern": "same_side_following",
+      "isolated_matches": 15,
+      "median_lag_seconds": 0.746,
+      "signed_minute_flow_cosine": 0.9773984081728482
+    },
+    {
+      "relationship_id": "C047",
+      "leader_account": 4200,
+      "follower_account": 9300,
+      "pattern": "same_side_following",
+      "isolated_matches": 13,
+      "median_lag_seconds": 3.022,
+      "signed_minute_flow_cosine": 0.9739936029260714
+    },
+    {
+      "relationship_id": "C049",
+      "leader_account": 1835,
+      "follower_account": 9300,
+      "pattern": "same_side_following",
+      "isolated_matches": 14,
+      "median_lag_seconds": 3.291,
+      "signed_minute_flow_cosine": 0.9724823148670467
+    },
+    {
+      "relationship_id": "C060",
+      "leader_account": 6282,
+      "follower_account": 8270,
+      "pattern": "same_side_following",
+      "isolated_matches": 18,
+      "median_lag_seconds": 0.412,
+      "signed_minute_flow_cosine": 0.9636543098131404
+    },
+    {
+      "relationship_id": "C068",
+      "leader_account": 10622,
+      "follower_account": 8270,
+      "pattern": "same_side_following",
+      "isolated_matches": 18,
+      "median_lag_seconds": 0.643,
+      "signed_minute_flow_cosine": 0.9583472266830408
+    },
+    {
+      "relationship_id": "C069",
+      "leader_account": 367,
+      "follower_account": 1434,
+      "pattern": "same_side_following",
+      "isolated_matches": 95,
+      "median_lag_seconds": 1.834,
+      "signed_minute_flow_cosine": 0.9581473216876882
+    },
+    {
+      "relationship_id": "C072",
+      "leader_account": 582,
+      "follower_account": 7623,
+      "pattern": "same_side_following",
+      "isolated_matches": 43,
+      "median_lag_seconds": 0.812,
+      "signed_minute_flow_cosine": 0.9571900644274499
+    },
+    {
+      "relationship_id": "C077",
+      "leader_account": 1020,
+      "follower_account": 8196,
+      "pattern": "same_side_following",
+      "isolated_matches": 41,
+      "median_lag_seconds": 1.102,
+      "signed_minute_flow_cosine": 0.9536011637978896
+    },
+    {
+      "relationship_id": "C089",
+      "leader_account": 10622,
+      "follower_account": 6282,
+      "pattern": "same_side_following",
+      "isolated_matches": 15,
+      "median_lag_seconds": 0.403,
+      "signed_minute_flow_cosine": 0.9440659514542956
+    },
+    {
+      "relationship_id": "C100",
+      "leader_account": 439,
+      "follower_account": 1569,
+      "pattern": "same_side_following",
+      "isolated_matches": 22,
+      "median_lag_seconds": 0.203,
+      "signed_minute_flow_cosine": 0.9308648464053524
+    },
+    {
+      "relationship_id": "C116",
+      "leader_account": 8444,
+      "follower_account": 260,
+      "pattern": "same_side_following",
+      "isolated_matches": 321,
+      "median_lag_seconds": 1.314,
+      "signed_minute_flow_cosine": 0.9032306551636703
+    },
+    {
+      "relationship_id": "C124",
+      "leader_account": 8444,
+      "follower_account": 341,
+      "pattern": "same_side_following",
+      "isolated_matches": 323,
+      "median_lag_seconds": 1.431,
+      "signed_minute_flow_cosine": 0.8937589115113082
+    },
+    {
+      "relationship_id": "C125",
+      "leader_account": 8444,
+      "follower_account": 5339,
+      "pattern": "same_side_following",
+      "isolated_matches": 302,
+      "median_lag_seconds": 1.207,
+      "signed_minute_flow_cosine": 0.893206239328934
+    },
+    {
+      "relationship_id": "C135",
+      "leader_account": 2452,
+      "follower_account": 344,
+      "pattern": "same_side_following",
+      "isolated_matches": 80,
+      "median_lag_seconds": 1.939,
+      "signed_minute_flow_cosine": 0.8707064145363983
+    },
+    {
+      "relationship_id": "C144",
+      "leader_account": 3533,
+      "follower_account": 1434,
+      "pattern": "same_side_following",
+      "isolated_matches": 79,
+      "median_lag_seconds": 0.794,
+      "signed_minute_flow_cosine": 0.8392795981688337
+    },
+    {
+      "relationship_id": "C146",
+      "leader_account": 367,
+      "follower_account": 3533,
+      "pattern": "same_side_following",
+      "isolated_matches": 90,
+      "median_lag_seconds": 1.0910000000000002,
+      "signed_minute_flow_cosine": 0.8384226280398464
+    },
+    {
+      "relationship_id": "C149",
+      "leader_account": 3044,
+      "follower_account": 10228,
+      "pattern": "opposite_near_size_following",
+      "isolated_matches": 60,
+      "median_lag_seconds": 2.5225,
+      "signed_minute_flow_cosine": -0.8331294829045247
+    },
+    {
+      "relationship_id": "C156",
+      "leader_account": 4205,
+      "follower_account": 7970,
+      "pattern": "same_side_following",
+      "isolated_matches": 24,
+      "median_lag_seconds": 0.796,
+      "signed_minute_flow_cosine": 0.8183216243589564
+    },
+    {
+      "relationship_id": "C164",
+      "leader_account": 1020,
+      "follower_account": 7970,
+      "pattern": "same_side_following",
+      "isolated_matches": 32,
+      "median_lag_seconds": 0.4065,
+      "signed_minute_flow_cosine": 0.808857385365359
+    },
+    {
+      "relationship_id": "C175",
+      "leader_account": 1835,
+      "follower_account": 1569,
+      "pattern": "same_side_following",
+      "isolated_matches": 25,
+      "median_lag_seconds": 1.978,
+      "signed_minute_flow_cosine": 0.7904232114664878
+    },
+    {
+      "relationship_id": "C187",
+      "leader_account": 2802,
+      "follower_account": 634,
+      "pattern": "same_side_following",
+      "isolated_matches": 77,
+      "median_lag_seconds": 1.139,
+      "signed_minute_flow_cosine": 0.7720486469779559
+    },
+    {
+      "relationship_id": "C189",
+      "leader_account": 4946,
+      "follower_account": 8196,
+      "pattern": "same_side_following",
+      "isolated_matches": 34,
+      "median_lag_seconds": 0.8265,
+      "signed_minute_flow_cosine": 0.7703050799387989
+    },
+    {
+      "relationship_id": "C191",
+      "leader_account": 1569,
+      "follower_account": 9300,
+      "pattern": "same_side_following",
+      "isolated_matches": 16,
+      "median_lag_seconds": 2.685,
+      "signed_minute_flow_cosine": 0.7686568012852768
+    },
+    {
+      "relationship_id": "C196",
+      "leader_account": 8444,
+      "follower_account": 116,
+      "pattern": "same_side_following",
+      "isolated_matches": 219,
+      "median_lag_seconds": 1.563,
+      "signed_minute_flow_cosine": 0.7564695659805205
+    },
+    {
+      "relationship_id": "C207",
+      "leader_account": 1766,
+      "follower_account": 3461,
+      "pattern": "same_side_following",
+      "isolated_matches": 39,
+      "median_lag_seconds": 1.28,
+      "signed_minute_flow_cosine": 0.738018356305688
+    },
+    {
+      "relationship_id": "C208",
+      "leader_account": 7148,
+      "follower_account": 3461,
+      "pattern": "same_side_following",
+      "isolated_matches": 40,
+      "median_lag_seconds": 1.317,
+      "signed_minute_flow_cosine": 0.738018356305688
+    },
+    {
+      "relationship_id": "C218",
+      "leader_account": 2452,
+      "follower_account": 9500,
+      "pattern": "same_side_following",
+      "isolated_matches": 61,
+      "median_lag_seconds": 1.944,
+      "signed_minute_flow_cosine": 0.70634316672925
+    }
+  ]
+}

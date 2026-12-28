@@ -1,0 +1,41 @@
+{
+  "status": "PASS",
+  "source_sha256": "4de240c561fbc8c87d929693bb0c2d849a7a4dc10607b1103d2ba1c05d2f4414",
+  "research_stages": [
+    "normalize.py",
+    "context.py",
+    "check_outputs.py",
+    "investigate.py",
+    "investigate_groups.py",
+    "investigate_events.py",
+    "investigate_robustness.py",
+    "summarize_investigation.py",
+    "render_investigation.py",
+    "verify_investigation.py",
+    "peer_review_checks.py",
+    "verify_peer_review_checks.py",
+    "extended_profiles.py",
+    "extended_coordination.py",
+    "extended_bot_episodes.py",
+    "extended_compensation.py",
+    "summarize_extended.py",
+    "render_extended.py",
+    "verify_extended.py",
+    "build_trader_map.py"
+  ],
+  "verification": {
+    "core": "PASS",
+    "source": "PASS",
+    "extended": "PASS"
+  },
+  "findings_sha256": "6087d5dbf6a14cafc195c325182ab9e6a1dad639ad5c22e64e5832db28731f99",
+  "submitted_findings_match": true,
+  "python": "3.12.10",
+  "dependencies": {
+    "numpy": "2.5.3",
+    "networkx": "3.7",
+    "matplotlib": "3.11.2"
+  },
+  "elapsed_seconds": 196.47,
+  "scope": "Verifies source, reproduced research checks and findings, not ownership, intent or detector accuracy."
+}

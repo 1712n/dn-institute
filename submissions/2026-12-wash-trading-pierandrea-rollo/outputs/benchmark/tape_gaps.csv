@@ -1,0 +1,9 @@
+before_source_row,after_source_row,before_timestamp,after_timestamp,gap_seconds,explanation
+207673,207674,2026-09-22T14:14:57.950000000,2026-09-22T16:57:29.104000000,9751.154,Unobserved interval; cannot distinguish inactivity from missing data or interruption
+357862,357863,2026-09-23T14:23:07.731000000,2026-09-23T15:28:58.041000000,3950.31,Unobserved interval; cannot distinguish inactivity from missing data or interruption
+88537,88538,2026-09-21T16:04:36.865000000,2026-09-21T16:43:28.922000000,2332.057,Unobserved interval; cannot distinguish inactivity from missing data or interruption
+334184,334185,2026-09-23T10:31:37.918000000,2026-09-23T11:00:01.466000000,1703.548,Unobserved interval; cannot distinguish inactivity from missing data or interruption
+427699,427700,2026-09-24T09:32:37.550000000,2026-09-24T10:00:00.488000000,1642.938,Unobserved interval; cannot distinguish inactivity from missing data or interruption
+363926,363927,2026-09-23T16:03:25.837000000,2026-09-23T16:25:01.069000000,1295.232,Unobserved interval; cannot distinguish inactivity from missing data or interruption
+334888,334889,2026-09-23T11:06:15.764000000,2026-09-23T11:23:59.752000000,1063.988,Unobserved interval; cannot distinguish inactivity from missing data or interruption
+46299,46300,2026-09-21T09:45:33.506000000,2026-09-21T10:00:01.236000000,867.73,Unobserved interval; cannot distinguish inactivity from missing data or interruption

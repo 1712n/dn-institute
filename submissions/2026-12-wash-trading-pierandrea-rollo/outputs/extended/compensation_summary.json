@@ -1,0 +1,18 @@
+{
+  "source_sha256": "4de240c561fbc8c87d929693bb0c2d849a7a4dc10607b1103d2ba1c05d2f4414",
+  "groups": 14,
+  "same_side_components": 11,
+  "pooled_reference": {
+    "target": "G02",
+    "target_pooled_net_base": "0",
+    "successful_draws": 0,
+    "minimum_peer_pool": 2,
+    "maximum_peer_pool": 11,
+    "status": "insufficient_distinct_matched_peers",
+    "draws_exactly_zero": null,
+    "closest_absolute_net_base": "",
+    "design": "Preserve each target sign; peer calipers on turnover, fills, maker share and nonzero net magnitude; sequential draws without duplicate IDs",
+    "limit": "Target selected after exploration; peer matching and exact endpoint cannot calibrate misconduct or true false-positive rates"
+  },
+  "notes": "External-only flow offset is separate from mechanically cancelling internal trades; individually flat accounts make pooled zero uninformative"
+}

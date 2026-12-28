@@ -1,0 +1,9 @@
+{
+  "source_sha256": "4de240c561fbc8c87d929693bb0c2d849a7a4dc10607b1103d2ba1c05d2f4414",
+  "taker_bundles": 311376,
+  "eligible_accounts_20_bundles": 910,
+  "all_accounts": 10631,
+  "automation_leads": 127,
+  "zero_net_accounts": 4715,
+  "note": "Taker timestamp-side bundles reduce fill fragmentation; actual order IDs, bots and owners remain unobserved"
+}

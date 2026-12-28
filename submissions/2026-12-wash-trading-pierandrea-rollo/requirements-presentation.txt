@@ -1,0 +1,2 @@
+# Optional: recreate the PDF report after reproducing the research figures.
+reportlab==5.1.0

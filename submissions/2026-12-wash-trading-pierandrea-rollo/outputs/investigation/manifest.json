@@ -1,0 +1,27 @@
+{
+  "source_sha256": "4de240c561fbc8c87d929693bb0c2d849a7a4dc10607b1103d2ba1c05d2f4414",
+  "case_count": 8,
+  "primary_groups": [
+    "G02",
+    "G04"
+  ],
+  "primary_group_internal_quote_notional": "2618878.68693",
+  "volume_interpretation": "All internal executions of two priority groups; not an estimate of confirmed wash volume",
+  "dependency_versions": {
+    "numpy": "2.5.3",
+    "networkx": "3.7",
+    "matplotlib": "3.11.2"
+  },
+  "run_order": [
+    "investigate.py",
+    "investigate_groups.py",
+    "investigate_events.py",
+    "investigate_robustness.py",
+    "summarize_investigation.py",
+    "render_investigation.py",
+    "verify_investigation.py"
+  ],
+  "baseline": "Random maker-label pairing within time bin, taker-side and quantity-decade strata; self-pairings permitted in reference; book not simulated",
+  "multiplicity": "All findings and surrogate tail comparisons exploratory/post-selection; no calibrated fraud p-values",
+  "ownership": "No common-control conclusion from account IDs alone"
+}

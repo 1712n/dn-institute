@@ -1,0 +1,5 @@
+# Exact versions used for the investigation and static figures (Python 3.12).
+# Original normalization and offline map building use the standard library only.
+numpy==2.5.3
+networkx==3.7
+matplotlib==3.11.2
