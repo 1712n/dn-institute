@@ -1,0 +1,11 @@
+account,turnover,turnover_rank,maker_share,net_ratio,counterparties,share_inside_group,case,review_priority
+248,68269,188,0.32,0.062,99,0.653,A_closed_group,high
+1515,67670,191,0.33,-0.033,96,0.646,A_closed_group,high
+1818,79351,167,0.37,0.041,100,0.652,A_closed_group,high
+2935,71550,182,0.35,0.044,93,0.643,A_closed_group,high
+4476,101287,128,0.38,-0.054,92,0.71,A_closed_group,high
+6435,73869,178,0.33,0.079,99,0.648,A_closed_group,high
+6524,76029,176,0.36,-0.077,102,0.664,A_closed_group,high
+7375,76699,175,0.37,-0.03,101,0.663,A_closed_group,high
+9812,86768,151,0.41,0.03,102,0.73,A_closed_group,high
+10189,89605,146,0.36,-0.037,107,0.741,A_closed_group,high
