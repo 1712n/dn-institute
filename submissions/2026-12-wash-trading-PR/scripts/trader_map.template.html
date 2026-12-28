@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Account Trading Map | Challenge 1236</title>
+<style>
+:root { color-scheme:light; --bg:#ffffff; --panel:#f7f7f7; --ink:#252525; --muted:#686868; --border:#dedede; --maker:#8ab8ca; --mixed:#b6abd0; --taker:#d7b58c; --accent:#355e50; }
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,-apple-system,Segoe UI,sans-serif} button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button,input,select{border:1px solid var(--border);border-radius:7px;background:var(--panel);padding:8px 11px}button:hover{border-color:var(--muted)}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,4vw,38px);font-weight:550;letter-spacing:-1px}h2{font-size:18px;font-weight:550}h3{font-size:14px;font-weight:550}.muted{color:var(--muted)}.small{font-size:12px}.mono{font-variant-numeric:tabular-nums}.eyebrow{color:var(--accent);font-size:11px;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px}.page{max-width:1500px;margin:auto;padding:30px}.header{display:flex;justify-content:space-between;gap:24px;align-items:flex-end;margin-bottom:24px}.header p{margin-top:7px;max-width:700px}.period{text-align:right;white-space:nowrap;color:var(--muted)}.toolbar{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;border-top:1px solid var(--border);padding:18px 0}.field{display:flex;flex-direction:column;gap:6px}.field span{color:var(--muted);font-size:12px}.search{display:flex;gap:6px}.search input{width:145px;min-width:0}.workspace{display:grid;grid-template-columns:minmax(0,1fr) 310px;border:1px solid var(--border);border-radius:12px;overflow:hidden}.map-panel{min-width:0;position:relative;background:radial-gradient(ellipse at 50% 50%,#f0f1f0 0%,var(--bg) 75%)}.map-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 20px}.map-head .buttons{display:flex;gap:5px}.map-head button{padding:5px 10px}.graph{display:block;width:100%;height:600px;touch-action:none}.graph text{fill:var(--ink);font-size:11px;text-anchor:middle;pointer-events:none;font-variant-numeric:tabular-nums}.graph circle{cursor:grab}.graph circle:active{cursor:grabbing}.graph circle:focus{outline:none;stroke:var(--accent);stroke-width:3}.graph .edge{cursor:pointer}.graph .edge:hover{stroke:var(--accent)!important;opacity:1!important}.map-foot{padding:12px 20px 18px;display:flex;gap:10px;flex-direction:column}.legend{display:flex;flex-wrap:wrap;gap:15px;font-size:12px;color:var(--muted)}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}.sidebar{background:var(--panel);border-left:1px solid var(--border);padding:22px;min-width:0}.detail-title{display:flex;align-items:center;gap:10px;margin-bottom:12px}.detail-title h2{font-size:24px}.big{font-size:30px;letter-spacing:-1px;margin:3px 0}.stats{margin:18px 0;border-top:1px solid var(--border)}.stat{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--border)}.stat span:first-child{color:var(--muted)}.stat span:last-child{text-align:right}.partner{display:flex;justify-content:space-between;width:100%;margin-top:7px;text-align:left;gap:10px}.partner small{color:var(--muted)}.rank{display:grid;grid-template-columns:30px 1fr auto;gap:12px;align-items:center;width:100%;padding:10px 12px;text-align:left;border:0;border-bottom:1px solid var(--border);border-radius:0;background:transparent}.rank.active{background:#e7eee9}.rank .position{color:var(--muted);font-size:12px}.ranking{margin-top:24px}.ranking-head{display:flex;justify-content:space-between;gap:12px;margin-bottom:10px}.ranking-list{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}.notes{margin-top:20px;border-top:1px solid var(--border);padding-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:24px;color:var(--muted);font-size:12px}.error{color:#ffd1b5;min-height:20px}.linkbutton{margin-top:10px;width:100%}.empty{padding:30px;color:var(--muted)}
+@media(max-width:1000px){.page{padding:20px}.workspace{grid-template-columns:minmax(0,1fr) 280px}.graph{height:540px}.sidebar{padding:16px}.header{align-items:flex-start}.period{font-size:12px}}
+@media(max-width:760px){.workspace{grid-template-columns:1fr}.sidebar{border-left:0;border-top:1px solid var(--border)}.graph{height:500px}.header{display:block}.period{text-align:left;margin-top:12px}.ranking-list,.notes{grid-template-columns:1fr}.toolbar{gap:10px}.field{flex:1;min-width:135px}.search input{width:100%}.map-head{flex-wrap:wrap}.page{padding:14px}.map-head .buttons{margin-left:auto}.map-foot{padding:12px}.map-head{padding:12px}}
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="header"><div><div class="eyebrow">Inca / Market surveillance</div><h1>Account trading map</h1><p class="muted">Each bubble is an account. A solid line means two accounts traded together. A dashed line means they traded at related times, without trading directly with each other.</p></div><div class="period">21–27 September 2026<br><span id="universe" class="mono"></span></div></header>
+  <section class="toolbar" aria-label="Map filters">
+    <label class="field"><span>Accounts shown</span><select id="scope"><option value="20">Top 20</option><option value="50" selected>Top 50</option><option value="100">Top 100</option><option value="200">Top 200</option><option value="focus">One account and 20 accounts it traded with</option></select></label>
+    <label class="field"><span>What should larger circles mean?</span><select id="metric"><option value="quote">Total trade value</option><option value="fills">Number of trades</option><option value="partners">Number of trading partners</option></select></label>
+    <label class="field"><span id="edge-metric-label">Connections with the most trade value</span><select id="edge-limit"><option value="50">50</option><option value="150" selected>150</option><option value="300">300</option><option value="all">All in selection</option></select></label>
+    <div class="field"><label class="small muted" for="account-search">Find an account · all 10,631 IDs</label><div class="search"><input id="account-search" placeholder="e.g. 6233" inputmode="numeric" autocomplete="off" aria-label="Account ID"><button id="search-button" type="button">View</button></div></div>
+    <button id="example" type="button">View 58 ↔ 8240</button><button id="group-example" type="button" hidden>View 10-account group</button>
+  </section>
+  <div id="error" class="error small" role="status"></div>
+  <section class="workspace" aria-label="Interactive map and details">
+    <div class="map-panel">
+      <div class="map-head"><div><h2 id="map-title">Accounts with the most trade value</h2><div id="coverage" class="muted small mono" aria-live="polite"></div></div><div class="buttons"><button id="zoom-out" aria-label="Zoom out">−</button><button id="zoom-in" aria-label="Zoom in">+</button><button id="fit">Reset view</button></div></div>
+      <div id="case-context" class="small muted" style="padding:0 20px 8px" hidden></div>
+      <svg id="graph" class="graph" role="group" aria-label="Select an account or link. Drag to move; use the buttons to zoom."><g id="viewport"><g id="edges"></g><g id="nodes"></g></g></svg>
+      <div class="map-foot"><div class="legend"><span><i class="dot" style="background:var(--maker)"></i>Usually places orders</span><span><i class="dot" style="background:var(--mixed)"></i>Uses both roles</span><span><i class="dot" style="background:var(--taker)"></i>Usually accepts orders</span></div><div id="edge-scale-legend" class="muted small">Larger circles mean more activity under the measure above. Thicker lines mean more trade value. Click a circle to see its connections.</div></div>
+    </div>
+    <aside id="detail" class="sidebar" aria-live="polite"></aside>
+  </section>
+  <section class="ranking"><div class="ranking-head"><h2 id="rank-title">10 accounts with the most trade value</h2><span class="small muted">Full-week totals</span></div><div id="ranking" class="ranking-list"></div></section>
+  <footer class="notes"><p><strong>Reading the map.</strong> Colors describe how accounts trade, not whether they are suspicious. Being close on the map does not mean accounts share an owner. Circles are resized for each view. An account that places an order is called a maker; one that accepts it is called a taker.</p><p><strong>Scope.</strong> This file covers one market. The assets and timezone are not specified. Circle sizes include trades with accounts outside the view. Repeated rows are kept. Values on screen are rounded; the data files retain the exact amounts. The map works offline.</p></footer>
+</main>
+<script id="trader-data" type="application/json">/*__TRADER_DATA__*/</script>
+<script>
+(() => {
+'use strict';
+const data=JSON.parse(document.getElementById('trader-data').textContent);
+const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
+const fmt=new Intl.NumberFormat('en-US',{maximumFractionDigits:2}), integer=new Intl.NumberFormat('en-US');
+const compact=n=>n>=1e6?fmt.format(n/1e6)+' M':n>=1e3?fmt.format(n/1e3)+' K':fmt.format(n);
+const pct=n=>fmt.format(100*n)+'%';
+const nodes=data.nodes.map((n,i)=>({i,id:n[0],quote:n[1],fills:n[2],maker:n[3],partners:n[4],buy:n[5],sell:n[6],top:n[7],topShare:n[8]}));
+const edges=data.edges.map((e,i)=>({i,a:e[0],b:e[1],quote:e[2],fills:e[3],base:e[4],aBuy:e[5],bBuy:e[6]}));
+const byId=new Map(nodes.map(n=>[n.id,n]));
+const investigationGroups=new Map((data.investigationGroups||[]).map(g=>[g.id,g]));
+const behavioralEdges=(data.behavioralEdges||[]).slice().sort((a,b)=>b.matches-a.matches);
+const groupName=g=>g.id==='G02'?'10 accounts - main group to review':g.id==='G04'?'Accounts 58 and 8240':g.id==='MC149'?'Accounts 3044 and 10228':g.id==='COPY06'?'Accounts 367, 1434 and 3533':`${g.members.length} accounts - comparison group ${g.id}`;
+for(const group of investigationGroups.values()){const option=document.createElement('option');option.value='group:'+group.id;option.textContent=groupName(group); $('scope').appendChild(option)}
+const adjacency=nodes.map(()=>[]); for(const e of edges){adjacency[e.a].push(e);if(e.b!==e.a)adjacency[e.b].push(e)}
+let metric='quote', selected=0, focused=0, mode='50', limit='150', visible=[], shown=[], candidates=[], positions=new Map(), animation=0, steps=0;
+let width=800,height=600,zoom=1,panX=0,panY=0,drag=null;
+const palette=n=>n.maker/n.fills>=.8?'var(--maker)':n.maker/n.fills<=.2?'var(--taker)':'var(--mixed)';
+const role=n=>n.maker/n.fills>=.8?'Usually places orders':n.maker/n.fills<=.2?'Usually accepts orders':'Uses both roles';
+const metricLabel=()=>({quote:'total trade value',fills:'number of trades',partners:'number of trading partners'}[metric]);
+const metricValue=n=>metric==='quote'?compact(n.quote)+' quote':integer.format(n[metric]);
+const sorted=()=>[...nodes].sort((a,b)=>b[metric]-a[metric]||a.i-b.i);
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs||{}))e.setAttribute(k,v);if(parent)parent.appendChild(e);return e}
+function save(){try{localStorage.setItem('inca-trader-map-v1',JSON.stringify({metric,selected: nodes[selected].id,focused:nodes[focused].id,mode,limit}))}catch(_){}}
+function transform(){ $('viewport').setAttribute('transform',`translate(${width/2+panX},${height/2+panY}) scale(${zoom}) translate(${-width/2},${-height/2})`) }
+function frame(){for(const n of visible){n.group.setAttribute('transform',`translate(${n.x},${n.y})`)}for(const e of shown){e.element.setAttribute('x1',e.na.x);e.element.setAttribute('y1',e.na.y);e.element.setAttribute('x2',e.nb.x);e.element.setAttribute('y2',e.nb.y)}}
+function tick(){
+  steps++;
+  const cooling=Math.max(.10,1-steps/190);
+  for(const n of visible){n.fx=(width/2-n.x)*.003;n.fy=(height/2-n.y)*.003}
+  for(let i=0;i<visible.length;i++)for(let j=i+1;j<visible.length;j++){
+    const a=visible[i],b=visible[j];let dx=b.x-a.x,dy=b.y-a.y;let d=Math.hypot(dx,dy)||.1;
+    let push=Math.min(9,650/(d*d));const overlap=a.r+b.r+14-d;if(overlap>0)push+=overlap*.13;
+    a.fx-=dx/d*push;a.fy-=dy/d*push;b.fx+=dx/d*push;b.fy+=dy/d*push;
+  }
+  for(const e of shown){if(e.a===e.b)continue;const a=e.na,b=e.nb,dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1;
+    const target=a.r+b.r+55;const force=(d-target)*.0009;
+    a.fx+=dx/d*force;a.fy+=dy/d*force;b.fx-=dx/d*force;b.fy-=dy/d*force;
+  }
+  for(const n of visible){if(drag&&drag.node===n)continue;n.vx=(n.vx+n.fx*cooling)*.73;n.vy=(n.vy+n.fy*cooling)*.73;n.x=Math.max(n.r+15,Math.min(width-n.r-15,n.x+n.vx));n.y=Math.max(n.r+16,Math.min(height-n.r-16,n.y+n.vy));positions.set(n.i,{x:n.x/width,y:n.y/height})}
+  frame();if(steps<220)animation=requestAnimationFrame(tick);
+}
+function highlight(){const connected=new Set([selected]);for(const e of shown)if(e.a===selected||e.b===selected){connected.add(e.a);connected.add(e.b)}
+  for(const n of visible){n.group.setAttribute('opacity',connected.has(n.i)?1:.30);n.circle.setAttribute('stroke',n.i===selected?'var(--accent)':'none');n.circle.setAttribute('stroke-width',n.i===selected?3:0);n.circle.setAttribute('aria-pressed',n.i===selected?'true':'false');n.label.setAttribute('font-weight',n.i===selected?'650':'400')}
+  for(const e of shown){const active=e.a===selected||e.b===selected;e.element.setAttribute('stroke',active?'var(--accent)':'var(--muted)');e.element.setAttribute('opacity',active?.7:.09)}
+  for(const b of $('ranking').querySelectorAll('button'))b.classList.toggle('active',Number(b.dataset.index)===selected);
+}
+function pick(i){selected=i;detailAccount();highlight();save()}
+function inspect(i){selected=focused=i;mode='focus';$('scope').value=mode;build();save()}
+function stat(name,value){return `<div class="stat"><span>${name}</span><span class="mono">${value}</span></div>`}
+function detailAccount(){const n=nodes[selected],gross=n.buy+n.sell,top=nodes[n.top];
+  $('detail').innerHTML=`<div class="eyebrow">Account details</div><div class="detail-title"><i class="dot" style="background:${palette(n)}"></i><h2>${n.id}</h2></div><div class="small muted">Total value of trades involving this account</div><div class="big mono">${compact(n.quote)}</div><div class="small muted">units of the asset used to state prices · ${pct(n.quote/data.totalQuote)} of the total value traded in this market</div><div class="stats">${stat('Trades',integer.format(n.fills))}${stat('Role',role(n))}${stat('Share of trades placing an order',pct(n.maker/n.fills))}${stat('Number of trading partners',integer.format(n.partners))}${stat('Units bought',fmt.format(n.buy))}${stat('Units sold',fmt.format(n.sell))}${stat('Units bought minus units sold',fmt.format(n.buy-n.sell))}${stat('Buy-sell difference as a share of total',pct(gross?Math.abs(n.buy-n.sell)/gross:0))}</div><h3>Accounts it trades with most</h3><div id="partners"></div><button class="linkbutton" id="focus-account">View network for ${n.id}</button><div class="small muted" style="margin-top:12px">Account ${top.id} accounts for ${pct(n.topShare)} of this account's total traded quantity. The percentages in the list above compare trade value instead.</div>`;
+  const biggest=adjacency[n.i].slice(0,5);
+  for(const e of biggest){const other=nodes[e.a===n.i?e.b:e.a];const b=document.createElement('button');b.className='partner';b.innerHTML=`<span>${other.id}</span><small class="mono">${compact(e.quote)} · ${pct(e.quote/n.quote)}</small>`;b.setAttribute('aria-label',`Connection between ${n.id} and ${other.id}`);b.onclick=()=>detailEdge(e);$('partners').appendChild(b)}
+  $('focus-account').onclick=()=>inspect(n.i);
+}
+function detailEdge(e){const a=nodes[e.a],b=nodes[e.b];$('detail').innerHTML=`<div class="eyebrow">Direct trading relationship</div><h2>${a.id} ↔ ${b.id}</h2><div class="small muted" style="margin-top:15px">Total value traded between these accounts</div><div class="big mono">${compact(e.quote)}</div><div class="small muted">units of the asset used to state prices · ${pct(e.quote/data.totalQuote)} of the total value traded in this market</div><div class="stats">${stat('Trades',integer.format(e.fills))}${stat('Amount traded',fmt.format(e.base))}${stat(a.id+' bought units',fmt.format(e.aBuy))}${stat(b.id+' bought units',fmt.format(e.bBuy))}${stat('Difference between buying and selling',e.a===e.b?'—':pct(Math.abs(e.aBuy-e.bBuy)/e.base))}${stat('Share of all trading by '+a.id,pct(e.quote/a.quote))}${stat('Share of all trading by '+b.id,pct(e.quote/b.quote))}</div><button id="edge-a" class="linkbutton">View account ${a.id}</button><button id="edge-b" class="linkbutton">View account ${b.id}</button><p class="small muted" style="margin-top:16px">Amounts refer to the asset being traded. Equal buying and selling can be legitimate. These totals do not show the sequence of trades.</p>`;$('edge-a').onclick=()=>inspect(a.i);$('edge-b').onclick=()=>inspect(b.i)}
+function detailBehavior(e){const a=nodes[e.a],b=nodes[e.b];$('detail').innerHTML=`<div class="eyebrow">Trading close together in time</div><h2>${a.id} → ${b.id}</h2><p class="small muted" style="margin-top:14px">These accounts did not trade with each other. This connection compares their trading times. Trades at the same time, by the same accepting account and in the same direction are grouped as one event.</p><div class="stats">${stat('Events close together',integer.format(e.matches))}${stat('Typical delay',fmt.format(e.lag)+' s')}${stat('Direction',e.pattern==='same_side_following'?'Both buy or both sell':'One buys, the other sells a similar amount')}${stat('Direct trades','0')}${stat('Stands out in the broader timing comparison',e.globalReferenceExceeded?'Yes, in this reference':'No')}</div><p class="small muted">The accounts could follow a shared signal, use similar programs or trade to reduce risk. A data-processing issue could also explain it. This does not prove shared ownership or fake activity.</p><button id="behavior-a" class="linkbutton">View ${a.id}</button><button id="behavior-b" class="linkbutton">View ${b.id}</button>`;$('behavior-a').onclick=()=>inspect(a.i);$('behavior-b').onclick=()=>inspect(b.i)}
+function ranking(){const list=sorted().slice(0,10);$('rank-title').textContent='Top 10 by '+metricLabel();$('ranking').replaceChildren();for(const [i,n] of list.entries()){const b=document.createElement('button');b.className='rank';b.dataset.index=n.i;b.innerHTML=`<span class="position mono">${String(i+1).padStart(2,'0')}</span><span><i class="dot" style="background:${palette(n)}"></i>${n.id}</span><span class="mono">${metricValue(n)}</span>`;b.onclick=()=>{if(visible.some(v=>v.i===n.i))pick(n.i);else inspect(n.i)};$('ranking').appendChild(b)}}
+function build(){cancelAnimationFrame(animation);width=$('graph').clientWidth;height=$('graph').clientHeight;$('graph').setAttribute('viewBox',`0 0 ${width} ${height}`);
+  let ids;
+  const investigation=mode.startsWith('group:')?investigationGroups.get(mode.slice(6)):null;
+  const behavioral=investigation?.kind==='behavioral';
+  if(investigation){ids=new Set(investigation.members.map(id=>byId.get(id).i))}else if(mode==='focus'){ids=new Set([focused]);for(const e of adjacency[focused].slice(0,20)){ids.add(e.a);ids.add(e.b)}}else ids=new Set(sorted().slice(0,Number(mode)).map(n=>n.i));
+  if(!ids.has(selected))selected=mode==='focus'?focused:[...ids][0];
+  candidates=(behavioral?behavioralEdges:edges).filter(e=>ids.has(e.a)&&ids.has(e.b));
+  shown=(limit==='all'?candidates:candidates.slice(0,Number(limit))).map(e=>({...e}));
+  const max=Math.max(...[...ids].map(i=>nodes[i][metric]));
+  const radiusMax=Math.min(66,width*.12,height*.14);
+  visible=[...ids].map((i,k)=>{const a=k*2.399963229728653,pos=positions.get(i),rad=Math.sqrt((k+.5)/ids.size)*Math.min(width,height)*.39;
+    return {...nodes[i],x:pos?pos.x*width:width/2+Math.cos(a)*rad,y:pos?pos.y*height:height/2+Math.sin(a)*rad,vx:0,vy:0,r:radiusMax*Math.sqrt(nodes[i][metric]/max)} });
+  const local=new Map(visible.map(n=>[n.i,n]));$('edges').replaceChildren();$('nodes').replaceChildren();
+  for(const e of shown){e.na=local.get(e.a);e.nb=local.get(e.b);const weight=behavioral?'matches':'quote';const w=6*Math.sqrt(e[weight]/(shown[0]?.[weight]||1));e.element=el('line',{'class':'edge','stroke-width':w,'stroke-linecap':'round'},$('edges'));if(behavioral)e.element.setAttribute('stroke-dasharray','6 5');el('title',{},e.element).textContent=behavioral?`${nodes[e.a].id} → ${nodes[e.b].id}: ${e.matches} matches, not direct trades`:`${nodes[e.a].id} ↔ ${nodes[e.b].id}: ${fmt.format(e.quote)} quote; ${integer.format(e.fills)} trades`;e.element.addEventListener('click',()=>behavioral?detailBehavior(e):detailEdge(e))}
+  for(const n of visible){n.group=el('g',{},$('nodes'));n.circle=el('circle',{r:n.r,fill:palette(n),'fill-opacity':.78,tabindex:0,role:'button','aria-label':`Account ${n.id}, ${metricValue(n)}. Select for details.`},n.group);el('title',{},n.circle).textContent=`${n.id} · ${role(n)} · ${compact(n.quote)} quote · ${integer.format(n.fills)} trades`;
+    n.label=el('text',{y:n.r>=18?4:n.r+13},n.group);n.label.textContent=n.id;
+    n.circle.addEventListener('click',ev=>{if(!ev.detail||!n.suppressClick)pick(n.i);n.suppressClick=false});n.circle.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();pick(n.i)}});
+    n.circle.addEventListener('pointerdown',ev=>{ev.stopPropagation();drag={node:n,x:ev.clientX,y:ev.clientY,moved:false};$('graph').setPointerCapture(ev.pointerId);cancelAnimationFrame(animation)})
+  }
+  $('map-title').textContent=investigation?groupName(investigation):mode==='focus'?`Account ${nodes[focused].id} and the accounts it trades with most`:`Top ${mode} by ${metricLabel()}`;
+  $('case-context').hidden=!investigation;
+  if(investigation)$('case-context').textContent=behavioral?`Dashed lines show similar trading times, not trades between these accounts. Their combined buys minus sells total ${investigation.observedNetBase} units. Starting balances and ownership are unknown.`:`${integer.format(investigation.fills)} trades between these accounts. About ${pct(investigation.internalBaseShare)} of the members' total traded quantity involved another member. The connection does not prove shared ownership. Research reference: ${investigation.id}.`;
+  $('edge-metric-label').textContent=behavioral?'Connections with the most events close together':'Connections with the most trade value';
+  $('edge-scale-legend').textContent=behavioral?'Circle size includes all activity by the account. Dashed lines show similar timing, not direct trades. Thicker lines mean more matching events.':'Larger circles mean more activity under the measure above. Thicker lines mean more trade value. Click a circle to see its connections.';
+  const totalShown=shown.reduce((a,e)=>a+(e.quote||0),0);$('coverage').textContent=behavioral?`${visible.length} account · ${shown.length} temporal links shown · these connections do not represent direct trades`:`${visible.length} account · ${integer.format(shown.length)} / ${integer.format(candidates.length)} links in selection · ${pct(totalShown/data.totalQuote)} of the total value traded in this market is shown`;
+  ranking();detailAccount();highlight();zoom=1;panX=panY=0;transform();steps=0;frame();animation=requestAnimationFrame(tick);
+}
+$('universe').textContent=`${integer.format(nodes.length)} account · ${integer.format(data.executions)} trades`;
+$('scope').onchange=()=>{mode=$('scope').value;if(mode==='focus')focused=selected;positions=new Map();build();save()};
+$('metric').onchange=()=>{metric=$('metric').value;positions=new Map();build();save()};
+$('edge-limit').onchange=()=>{limit=$('edge-limit').value;build();save()};
+function search(){const id=$('account-search').value.trim(),n=byId.get(id);if(!n){$('error').textContent='Account not found. Enter an ID from this dataset.';return}$('error').textContent='';inspect(n.i)}
+$('search-button').onclick=search;$('account-search').onkeydown=e=>{if(e.key==='Enter')search()};
+$('example').onclick=()=>{metric='quote';$('metric').value=metric;$('error').textContent='';inspect(byId.get('58').i);const e=adjacency[byId.get('58').i].find(e=>nodes[e.a].id==='8240'||nodes[e.b].id==='8240');if(e)detailEdge(e)};
+if(investigationGroups.has('G02')){$('group-example').hidden=false;$('group-example').onclick=()=>{mode='group:G02';$('scope').value=mode;positions=new Map();build();save()}};
+$('zoom-in').onclick=()=>{zoom=Math.min(4,zoom*1.25);transform()};$('zoom-out').onclick=()=>{zoom=Math.max(.4,zoom/1.25);transform()};$('fit').onclick=()=>{zoom=1;panX=panY=0;transform()};
+$('graph').addEventListener('pointerdown',e=>{if(e.target.tagName==='circle'||e.target.tagName==='line')return;drag={node:null,x:e.clientX,y:e.clientY,px:panX,py:panY};$('graph').setPointerCapture(e.pointerId)});
+$('graph').addEventListener('pointermove',e=>{if(!drag)return;if(drag.node){const n=drag.node;n.x+=(e.clientX-drag.x)/zoom;n.y+=(e.clientY-drag.y)/zoom;if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>1)drag.moved=true;drag.x=e.clientX;drag.y=e.clientY;frame()}else{panX=drag.px+e.clientX-drag.x;panY=drag.py+e.clientY-drag.y;transform()}});
+function endDrag(){if(drag?.node){drag.node.suppressClick=drag.moved;positions.set(drag.node.i,{x:drag.node.x/width,y:drag.node.y/height});if(!drag.moved)pick(drag.node.i)}drag=null;if(steps<220){cancelAnimationFrame(animation);animation=requestAnimationFrame(tick)}}
+$('graph').addEventListener('pointerup',endDrag);$('graph').addEventListener('pointercancel',endDrag);
+let timer;new ResizeObserver(()=>{clearTimeout(timer);timer=setTimeout(build,150)}).observe($('graph'));
+try{const s=JSON.parse(localStorage.getItem('inca-trader-map-v1'));if(s){if(['quote','fills','partners'].includes(s.metric))metric=s.metric;if(['20','50','100','200','focus'].includes(s.mode)||(typeof s.mode==='string'&&s.mode.startsWith('group:')&&investigationGroups.has(s.mode.slice(6))))mode=s.mode;if(['50','150','300','all'].includes(s.limit))limit=s.limit;if(byId.has(s.selected))selected=byId.get(s.selected).i;if(byId.has(s.focused))focused=byId.get(s.focused).i}}catch(_){}
+function applyRoute(){try{const route=new URLSearchParams(location.hash.slice(1));if(investigationGroups.has(route.get('group'))){mode='group:'+route.get('group');return true}else if(byId.has(route.get('account'))){selected=focused=byId.get(route.get('account')).i;mode='focus';return true}}catch(_){}return false}
+applyRoute();
+$('scope').value=mode;$('metric').value=metric;$('edge-limit').value=limit;build();
+window.addEventListener('hashchange',()=>{if(applyRoute()){$('scope').value=mode;positions=new Map();build()}});
+window.traderMapDiagnostics=()=>({accounts:nodes.length,relationships:edges.length,visibleAccounts:visible.length,visibleEdges:shown.length,candidateEdges:candidates.length,selected:nodes[selected].id,mode,metric,layer:mode.startsWith('group:')&&investigationGroups.get(mode.slice(6))?.kind==='behavioral'?'behavioral':'executions',allVisiblePositionsFinite:visible.every(n=>[n.x,n.y,n.r].every(Number.isFinite)),visibleQuote:shown.some(e=>e.matches!==undefined)?null:shown.reduce((s,e)=>s+(e.quote||0),0),sourceSha256:data.sourceSha256});
+})();
+</script>
+</body>
+</html>

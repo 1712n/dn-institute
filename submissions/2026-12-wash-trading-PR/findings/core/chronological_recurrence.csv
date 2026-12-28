@@ -1,0 +1,13 @@
+group_id,phase,training_discovery_best_members,training_membership_jaccard,internal_executions,internal_notional_quote,sum_abs_individual_net_over_internal_gross,validation_limit
+G01,first_three_days,544|1355|1764|2284|2421|3234|5389|5914|6216|6994|7936|8063|8168|8172|9261|9543|9595,0.6666666666666666,3876,9799526.74619,0.07854115865409479,"Methods and targets already inspected on full week; temporal recurrence only, not an untouched holdout"
+G01,last_four_days,544|1355|1764|2284|2421|3234|5389|5914|6216|6994|7936|8063|8168|8172|9261|9543|9595,0.6666666666666666,1186,6526244.85405,0.06954401294733252,"Methods and targets already inspected on full week; temporal recurrence only, not an untouched holdout"
+G02,first_three_days,248|1515|1818|2935|4476|6435|6524|7375|9812|10189,1.0,1046,1607860.78724,0.0025437172117252246,"Methods and targets already inspected on full week; temporal recurrence only, not an untouched holdout"
+G02,last_four_days,248|1515|1818|2935|4476|6435|6524|7375|9812|10189,1.0,577,932117.60222,0.0030096176689850657,"Methods and targets already inspected on full week; temporal recurrence only, not an untouched holdout"
+G03,first_three_days,1226|4661|5212|7244|9971,1.0,1398,1486513.05071,0.05845708424892992,"Methods and targets already inspected on full week; temporal recurrence only, not an untouched holdout"
+G03,last_four_days,1226|4661|5212|7244|9971,1.0,508,332462.94706,0.10395742788702898,"Methods and targets already inspected on full week; temporal recurrence only, not an untouched holdout"
+G04,first_three_days,,0.0,0,0,0.0,"Methods and targets already inspected on full week; temporal recurrence only, not an untouched holdout"
+G04,last_four_days,,0.0,474,78900.29747,0.0,"Methods and targets already inspected on full week; temporal recurrence only, not an untouched holdout"
+G05,first_three_days,1295|5968,1.0,70,289291.84604,0.1977062127234949,"Methods and targets already inspected on full week; temporal recurrence only, not an untouched holdout"
+G05,last_four_days,1295|5968,1.0,0,0,0.0,"Methods and targets already inspected on full week; temporal recurrence only, not an untouched holdout"
+G06,first_three_days,,0.0,518,19012.02021,0.25270619791167737,"Methods and targets already inspected on full week; temporal recurrence only, not an untouched holdout"
+G06,last_four_days,,0.0,419,17932.34885,0.02749303474741103,"Methods and targets already inspected on full week; temporal recurrence only, not an untouched holdout"

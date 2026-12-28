@@ -1,0 +1,13 @@
+{
+  "created": "2026-12-27",
+  "purpose": "Freeze analytical files before reading competitor submission reports; subsequent peer-inspired checks must be explicitly attributed",
+  "sha256": {
+    "INVESTIGATION_REPORT.md": "7252a55308ce3a581af333fe938e57a3eb2a3c5bd450b9056c5223cd41ae5a4e",
+    "scripts\\investigate.py": "3eeac0f788d61dfd815ea962f7960cf6c07deae5db23f7b179ee9064da53e719",
+    "scripts\\investigate_events.py": "250f012d14c4e96f7e152fc7332eaa16aefef1cee8b5ff4a4373b4b7aa690f1a",
+    "scripts\\investigate_groups.py": "d407b7612029a621359950426616fb0bb4d9707bf8dfe7034163237a7ef97023",
+    "scripts\\investigate_robustness.py": "4dc8f029bd3a33f79d3ebb3b0a8caec7ffdd18dc7c7f7bb9a465509b4fb13ace",
+    "outputs\\investigation\\findings.csv": "3f65dbcdc6e7435ee87ef319b2d4c98a4a29a0637411e2a3ec908f6f46e4e5d0",
+    "outputs\\investigation\\verification.json": "4a1dd77e3ad35e5153a5b7f8adcc6281d23327e0fd00ee30774452bbbca6f80a"
+  }
+}

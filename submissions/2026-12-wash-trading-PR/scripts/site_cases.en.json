@@ -1,0 +1,102 @@
+{
+  "WT01": {
+    "title": "G02: recurring trading within ten accounts",
+    "badge": "Priority review",
+    "summary": "Internal turnover, small internal net flows and chronological cycles provide converging signs of coordinated circulation.",
+    "stats": [
+      [
+        "1,623",
+        "internal executions"
+      ],
+      [
+        "67.86%",
+        "of member base turnover is internal"
+      ],
+      [
+        "8.45×",
+        "the conditional expected trade count"
+      ]
+    ],
+    "facts": [
+      "All ten accounts remain grouped in all 27 tested graph configurations.",
+      "Quantity-constrained triangles match 11.71% of internal base volume within five minutes. This is not a confirmed wash-volume estimate.",
+      "Combined weekly net flow is zero, while individual net flows are nonzero. External-flow offset exceeds the time-shifted reference."
+    ],
+    "caution": "External trades create individual exposure. Removing repeated external row occurrences changes the group net to +738.4 base units. The conditional reference omits order-book priority.",
+    "alternative": "Similar independent algorithms, shared infrastructure or legitimate related desks could generate some of the pattern. Common ownership and manipulative intent are unverified.",
+    "source": "See the report for network, cycle and external-flow methods and their limitations.",
+    "episode": [
+      603811,
+      603831,
+      603840
+    ],
+    "episodeLabel": "Inspect the 10.251-second cycle",
+    "map": "group=G02"
+  },
+  "WT02": {
+    "title": "58–8240: exact reversals near five-minute boundaries",
+    "badge": "Validate feed first",
+    "summary": "The pair repeatedly reverses equal quantities. Systematic outside witnesses make source validation necessary before attributing the pattern to traders.",
+    "stats": [
+      [
+        "474",
+        "direct executions"
+      ],
+      [
+        "237 / 237",
+        "disjoint exact reversal pairs"
+      ],
+      [
+        "474 / 474",
+        "with an outside witness"
+      ]
+    ],
+    "facts": [
+      "468 of 474 fills occur within ten seconds of a five-minute boundary.",
+      "Every consecutive two-fill block reverses the same quantity; the median delay is 300.04 seconds.",
+      "Outside witnesses share timestamp, price and taker side, but not quantity. These are not exact duplicates."
+    ],
+    "caution": "A mechanical pattern in the file could reflect source transformations. Both accounts individually finish the week at zero net flow; external-flow offset does not add corroboration.",
+    "alternative": "Scheduled rebalancing, similar execution software, correlated processes or transformed data remain possible. Obtain execution IDs and source logs.",
+    "source": "Exact reversal blocks and outside witnesses were independently reconciled with the source rows.",
+    "episode": [
+      396323,
+      396743
+    ],
+    "episodeLabel": "Inspect an exact reversal",
+    "map": "group=G04"
+  },
+  "DQ01": {
+    "title": "1997: repeated fills at one timestamp",
+    "badge": "Data quality review",
+    "summary": "All observed activity occurs at the same timestamp. Row count alone does not reveal the number or order of trading decisions.",
+    "stats": [
+      [
+        "202",
+        "observed fills"
+      ],
+      [
+        "1",
+        "distinct timestamp"
+      ],
+      [
+        "11",
+        "distinct original row configurations"
+      ]
+    ],
+    "facts": [
+      "The full dataset records 1,432 base units bought and 1,432 sold.",
+      "Keeping one occurrence of each distinct row changes these totals to 56 bought and 71.6 sold.",
+      "A zero aggregate net at one timestamp does not establish a chronological round trip."
+    ],
+    "caution": "Without sequence information, trade order is unknown. The apparent zero depends on the meaning of repeated rows.",
+    "alternative": "Real identical fills, retransmission, batching or timestamp compression are plausible. The source must clarify whether repetitions are distinct executions.",
+    "source": "Identified in the initial investigation. Repeated rows are retained in the primary analysis.",
+    "episode": [
+      550466,
+      550711
+    ],
+    "episodeLabel": "Inspect two source rows",
+    "map": "account=1997"
+  }
+}

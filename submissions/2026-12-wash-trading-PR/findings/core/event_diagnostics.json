@@ -1,0 +1,19 @@
+{
+  "mixed_side_timestamp_bundles": 1605,
+  "mixed_side_accounts": 64,
+  "exactly_offset_timestamp_bundles": 187,
+  "single_timestamp_accounts_20_plus": 1,
+  "pair_58_8240": {
+    "executions": 474,
+    "unique_timestamps": 474,
+    "within_10_seconds_of_5minute_boundary": 468,
+    "median_gap_seconds": 300.865,
+    "gap_5th_percentile_seconds": 291.2064,
+    "gap_95th_percentile_seconds": 608.8738,
+    "most_frequent_quantity_base": "16.8",
+    "most_frequent_quantity_executions": 24,
+    "first_source_row": 396323,
+    "last_source_row": 552291,
+    "phase_note": "Period 300 seconds chosen after exploratory inspection; descriptive concentration, not a calibrated periodicity p-value"
+  }
+}

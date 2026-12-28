@@ -1,0 +1,7 @@
+column,required,description,example,format
+time_exchange,yes,Execution timestamp,2026-01-01T10:00:00.000Z,ISO 8601; use one consistent timezone policy
+price,yes,Execution price in quote units per base unit,101.25,Positive decimal with a dot; no currency symbol or thousands separator
+base_amount,yes,Executed base quantity,0.75,Positive decimal with a dot
+taker_side,yes,Aggressor side,BUY,BUY or SELL
+user_taker_id,yes,Taker account identifier,account-001,Text; leading zeros are preserved
+user_maker_id,yes,Maker account identifier,account-002,Text; leading zeros are preserved

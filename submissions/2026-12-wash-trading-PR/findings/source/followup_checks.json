@@ -1,0 +1,116 @@
+{
+  "stage": "Post-review supplementary checks; explicitly distinct from frozen pre-review analysis",
+  "source_sha256": "4de240c561fbc8c87d929693bb0c2d849a7a4dc10607b1103d2ba1c05d2f4414",
+  "provenance": "Independent implementation; no peer code imported or executed",
+  "inspiration_sources": [
+    "https://github.com/1712n/dn-institute/pull/1241",
+    "https://github.com/1712n/dn-institute/pull/1246",
+    "https://github.com/1712n/dn-institute/pull/1252"
+  ],
+  "anchor_screen": {
+    "eligible_accounts": 245,
+    "selected_accounts": [
+      58,
+      3044,
+      8240,
+      10228
+    ],
+    "minimum_rate_outside_selected": 0.08648648648648649,
+    "selected_account_rows": 1931,
+    "rows_with_outside_witness": 1454,
+    "direct_pair_rows": 474,
+    "direct_pair_rows_with_outside_witness": 474,
+    "direct_pair_rows_with_equal_quantity_witness": 0,
+    "all_selected_role_groups_have_outside_witness": true,
+    "interpretation": "Systematic event coincidence, not proof of copying, synthetic generation, common control or wash trading; quantities need not match"
+  },
+  "pooled_ledgers": [
+    {
+      "group_id": "G02",
+      "scenario": "all",
+      "internal_executions": 1623,
+      "external_executions": 6317,
+      "pooled_net_base": "0",
+      "observed_quote_cashflow": "81.50105",
+      "relative_marked_trading_result_quote": "81.50105",
+      "pooled_relative_position_min": "-1471.4",
+      "pooled_relative_position_max": "883.2",
+      "maker_leg_quote": "2703681.53569",
+      "taker_leg_quote": "4773193.49036",
+      "external_taker_share_by_execution_count": 0.8866550577805921,
+      "external_taker_share_by_quote": 0.9317026575996018,
+      "result_maker_0_taker_2_bps_quote": "-873.137648072",
+      "result_maker_2_taker_5_bps_quote": "-2845.832002318",
+      "result_maker_-1_taker_1_bps_quote": "-125.450145467"
+    },
+    {
+      "group_id": "G02",
+      "scenario": "one_per_identical_tuple",
+      "internal_executions": 1623,
+      "external_executions": 6192,
+      "pooled_net_base": "738.4",
+      "observed_quote_cashflow": "-7168.75366",
+      "relative_marked_trading_result_quote": "-24.95518",
+      "pooled_relative_position_min": "-1473.8",
+      "pooled_relative_position_max": "1524.9",
+      "maker_leg_quote": "2703681.53569",
+      "taker_leg_quote": "4761389.41113",
+      "external_taker_share_by_execution_count": 0.8843669250645995,
+      "external_taker_share_by_quote": 0.9313646497793713,
+      "result_maker_0_taker_2_bps_quote": "-977.233062226",
+      "result_maker_2_taker_5_bps_quote": "-2946.386192703",
+      "result_maker_-1_taker_1_bps_quote": "-230.725967544"
+    },
+    {
+      "group_id": "G04",
+      "scenario": "all",
+      "internal_executions": 474,
+      "external_executions": 311,
+      "pooled_net_base": "0",
+      "observed_quote_cashflow": "-1927.3332",
+      "relative_marked_trading_result_quote": "-1927.3332",
+      "pooled_relative_position_min": "-2153.9",
+      "pooled_relative_position_max": "448.5",
+      "maker_leg_quote": "171267.50332",
+      "taker_leg_quote": "157735.50864",
+      "external_taker_share_by_execution_count": 0.5016077170418006,
+      "external_taker_share_by_quote": 0.4604795454540248,
+      "result_maker_0_taker_2_bps_quote": "-1958.880301728",
+      "result_maker_2_taker_5_bps_quote": "-2040.454454984",
+      "result_maker_-1_taker_1_bps_quote": "-1925.980000532"
+    },
+    {
+      "group_id": "G04",
+      "scenario": "one_per_identical_tuple",
+      "internal_executions": 474,
+      "external_executions": 311,
+      "pooled_net_base": "0",
+      "observed_quote_cashflow": "-1927.3332",
+      "relative_marked_trading_result_quote": "-1927.3332",
+      "pooled_relative_position_min": "-2153.9",
+      "pooled_relative_position_max": "448.5",
+      "maker_leg_quote": "171267.50332",
+      "taker_leg_quote": "157735.50864",
+      "external_taker_share_by_execution_count": 0.5016077170418006,
+      "external_taker_share_by_quote": 0.4604795454540248,
+      "result_maker_0_taker_2_bps_quote": "-1958.880301728",
+      "result_maker_2_taker_5_bps_quote": "-2040.454454984",
+      "result_maker_-1_taker_1_bps_quote": "-1925.980000532"
+    }
+  ],
+  "exact_pair_reversals": {
+    "disjoint_blocks": 237,
+    "exact_opposite_blocks": 237,
+    "median_reversal_seconds": 300.04,
+    "gaps_over_10_minutes": 8,
+    "largest_gap": {
+      "before_source_row": 207673,
+      "after_source_row": 207674,
+      "before_timestamp": "2026-09-22T14:14:57.950000000",
+      "after_timestamp": "2026-09-22T16:57:29.104000000",
+      "gap_seconds": "9751.154",
+      "explanation": "Unobserved interval; cannot distinguish inactivity from missing data or interruption"
+    }
+  },
+  "interpretation": "The priority patterns remain observed, but provenance verification should precede attribution to real traders; fee scenarios are illustrative, not known venue economics"
+}

@@ -1,0 +1,2 @@
+account_id,executions,unique_timestamps,first_timestamp,last_timestamp,active_days,buy_base,sell_base,net_base,gross_base,notional_quote,abs_net_to_gross,maker_share,distinct_counterparties,exact_zero_active_days,phase_300s_resultant,median_gap_seconds,active_5minute_bins,max_abs_relative_position_base
+1997,202,1,2026-09-25T22:20:10.524000000,2026-09-25T22:20:10.524000000,1,1432,1432,0,2864,27294.07829,0.0,0.09900990099009901,4,1,0.9999999999999999,,1,0

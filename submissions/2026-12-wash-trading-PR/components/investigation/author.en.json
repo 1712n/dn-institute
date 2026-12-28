@@ -1,0 +1,20 @@
+{
+  "name": "Pierandrea Rollo",
+  "initials": "PR",
+  "role": "Investor turned builder",
+  "bio": [
+    "I spent seven years investing in early-stage crypto companies before moving into building my own ventures. My work has included backing more than 80 projects and carrying out over 300 detailed project reviews.",
+    "Today I build new ventures and work with founders as an advisor and angel investor. My portfolio includes Maneki, Agora and SIU."
+  ],
+  "experience": [
+    {"value": "7+", "label": "Years working in crypto"},
+    {"value": "80+", "label": "Early-stage projects backed"},
+    {"value": "300+", "label": "Detailed project reviews"}
+  ],
+  "website": "https://pierandrea.io",
+  "linkedin": "https://www.linkedin.com/in/pierandrearollo",
+  "email": "pierandrearollo@proton.me",
+  "source_note": "Background and experience from my personal website.",
+  "source_checked": "2026-12-28",
+  "github": "https://github.com/IlPi21"
+}

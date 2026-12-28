@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "source_sha256": "4de240c561fbc8c87d929693bb0c2d849a7a4dc10607b1103d2ba1c05d2f4414",
+  "taker_bundles_verified": 311376,
+  "relationship_matches_verified": 2733,
+  "unit_clip_scenario_episodes_verified": 4,
+  "checks": [
+    "every source fill belongs to exactly one taker/time/side bundle",
+    "bundle quantities and quote reconcile exactly",
+    "sparse flow cosine and overlap match independent dense calculation",
+    "hour shifts preserve per-account hourly totals and value multisets",
+    "isolated-match synthetic sign and chronology tests",
+    "all relationship evidence points to source fills with correct direction and sizes",
+    "no packet reuse inside a matched relationship",
+    "no direct executions for detected behavioral relationships",
+    "all pooled nets equal external-only nets",
+    "unit-clip episode chronology and net reconcile",
+    "insufficient peer reference is not represented as a zero probability"
+  ],
+  "limitation": "Computational correctness does not establish bots, common owners, true balances, synthetic data or wash intent"
+}
