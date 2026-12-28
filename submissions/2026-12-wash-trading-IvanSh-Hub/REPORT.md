@@ -94,6 +94,8 @@ Result: when makers are shuffled within the same hour, we expect 29 trades insid
 
 Conclusion: Activity at the same time does not explain why these accounts trade with each other. This is consistent with coordinated wash trading, although the data cannot establish common ownership.
 
+The group was selected by a search, so the p-value of the fixed group alone overstates the evidence. We therefore ran the whole search on 100 datasets with makers shuffled within the hour. None of them produced even a 4-core, so no dense group appears by chance.
+
 ## 9. Positions inside the group
 
 Idea: if the group mostly moves volume between its own accounts, individual positions may drift in different directions, while the combined position stays close to zero.
@@ -134,6 +136,8 @@ Conclusion: The behaviour is persistent over the week and not a single burst.
 
 - `findings/suspicious_accounts.csv`: the ten accounts and their profiles.
 - `findings/group_internal_trades.csv`: trades among them.
+
+Requires Python 3.12 or newer.
 
 Download the dataset linked in issue #1236 (https://drive.google.com/file/d/1TvQLS_0W6YV-oW1-b-FYUP-H0pt9Pjlh/view), save it as `xms-challenge-data.csv` next to the notebook, then:
 
