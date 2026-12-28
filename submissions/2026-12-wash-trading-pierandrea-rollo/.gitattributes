@@ -1,5 +1,0 @@
-# Preserve exact bytes for source and evidence checksum validation.
-* -text
-*.pdf binary
-*.zip binary
-*.png binary

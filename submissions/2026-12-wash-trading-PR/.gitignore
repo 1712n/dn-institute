@@ -1,0 +1,23 @@
+# Private inputs, working data and generated files
+/data/*
+!/data/README.md
+/outputs/
+/output/
+/.local/
+/tmp/
+/website/
+/frontend-dist/
+/node_modules/
+/.venv/
+.vercel/
+__pycache__/
+*.py[cod]
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+
+# Historical working notes are archived locally, not submission deliverables.
+/CONTESTO.md
+/INVESTIGATION_REPORT.md
+/EXTENDED_ANALYSIS.md

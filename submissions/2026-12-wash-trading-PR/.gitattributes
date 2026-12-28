@@ -1,0 +1,5 @@
+# Preserve scientific CSV and frozen snapshot bytes across operating systems.
+* -text
+*.pdf binary
+*.zip binary
+*.png binary
