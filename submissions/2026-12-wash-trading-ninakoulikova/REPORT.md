@@ -32,6 +32,8 @@ For this comparison I required trading in both directions, at least 10 events an
 
 ### Matching rule
 
+When both directions occur at the same timestamp, I discard all pending candidates for that pair and resume matching at the next distinct timestamp. No match can span this boundary.
+
 Within each pair and segment, I closed a match at the first event with an earlier opposite event at most 15 minutes away. The difference in size could be at most 1% of the larger quantity. After a match, the next interval had to start strictly after the closing timestamp. This prevents reuse and overlapping intervals. Coverage is twice the number of matches divided by the number of events. It measures the fraction the rule can pair off, without claiming that the traders intended those events to form a transaction cycle.
 
 ## 3. Market-Wide Findings
@@ -48,7 +50,7 @@ The shaded area shows the joint volume conditions after applying the execution m
 | 2224 / 3892 | 12 | 12 | 4 | 66.67% | 90.47% | 0.41% |
 | 5478 / 6233 | 973 | 972 | 131 | 26.95% | 76.39% | 0.04% |
 | 6233 / 10416 | 4,452 | 3,375 | 196 | 11.61% | 83.11% | 1.33% |
-| 965 / 10416 | 3,048 | 2,682 | 87 | 6.49% | 99.79% | 2.63% |
+| 965 / 10416 | 3,048 | 2,682 | 86 | 6.41% | 99.79% | 2.63% |
 
 These comparisons illustrate three ways a screen can mislead. Four matches put 2224 / 3892 near the top because their denominator is small. A large absolute count, such as 196 for 6233 / 10416, is possible when a pair has thousands of opportunities to interact. Finally, 965 / 10416 finished with almost perfectly balanced volume even though the rule matched only a small fraction of events. A liquidity provider trading throughout the week could display this combination. The file contains no verified labels for these cases.
 

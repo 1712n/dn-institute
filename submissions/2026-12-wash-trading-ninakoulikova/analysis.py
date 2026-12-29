@@ -46,13 +46,13 @@ def match_counts(events):
     """Count earliest non-overlapping closes. Only the existence of an opening matters."""
     counts = {}
     previous = None
-    cols = ["pair", "segment", "ms", "side", "q"]
-    for pair, segment, ms, side, size in events.loc[~events.mixed, cols].itertuples(index=False, name=None):
-        if previous != (pair, segment):
+    cols = ["pair", "segment", "ms", "side", "q", "mixed"]
+    for pair, segment, ms, side, size, mixed in events[cols].itertuples(index=False, name=None):
+        if previous != (pair, segment) or mixed:
             previous = pair, segment
             books = {True: {}, False: {}}
             closed = -1
-        if ms <= closed:
+        if mixed or ms <= closed:
             continue
         # Exact integer range for |x-y| <= 0.01 * max(x,y).
         low, high = (99*size + 99)//100, 100*size//99
